@@ -21,3 +21,15 @@ cd jaemans-pages
 node scripts/build-catalog.mjs   # after adding a card, doc, template or font
 npx serve .                      # then open /index.html
 ```
+
+## License
+
+Code, tokens, CSS and documentation: [MIT](LICENSE).
+Bundled third-party files keep their own licences, shipped next to them:
+
+| Files | Licence |
+| --- | --- |
+| `jaemans-pages/assets/fonts/Geist*`, `GeistMono*` | SIL OFL 1.1 — `Geist-LICENSE.txt`, `GeistMono-LICENSE.txt` |
+| `jaemans-pages/assets/fonts/Newsreader*` | SIL OFL 1.1 — `Newsreader-LICENSE.txt` |
+| `jaemans-pages/assets/fonts/PretendardVariable.woff2` | SIL OFL 1.1 — `Pretendard-LICENSE.txt` |
+| `jaemans-pages/vendor/*` (React, Babel standalone, Lucide) | each package's `LICENSE.txt` |
