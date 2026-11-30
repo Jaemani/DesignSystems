@@ -57,7 +57,7 @@ const m = await page.evaluate((hangulSrc) => {
   }
   // Flattened data — the shapes guidelines/data-shapes.md never adopts.
   const joined = [], idProse = [], glyphFold = [], emojiUI = [];
-  const EMOJI = /(?![\u2190-\u21FF\u25A0-\u25FF])\p{Extended_Pictographic}/u, ID = /\b[a-z0-9_.-]+:[a-z0-9_.-]+\b/gi;
+  const EMOJI = /(?![\u2190-\u21FF\u25A0-\u25FF\u00A9\u00AE\u2122])\p{Extended_Pictographic}/u, ID = /\b[a-z0-9_.-]+:[a-z0-9_.-]+\b/gi;
   const userContent = e => e.closest('.jp-tag,td,blockquote,[data-user-content]');
   for (const e of document.querySelectorAll('body *')) {
     if (e.closest('[data-measure-skip]')) continue; // specimens of what not to do

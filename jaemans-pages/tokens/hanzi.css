@@ -6,8 +6,10 @@
    1. Noto Sans SC for Hanzi in UI and body, Noto Serif SC for Hanzi in Editorial
       display. Both come from Google Fonts, sliced per glyph like Noto Serif KR, so a page
       fetches only the slices its text needs. Latin stays Geist / Newsreader.
-   2. Pretendard is left out of the Chinese stacks: it covers CJK punctuation
-      (U+3000–303F, fullwidth forms) and would draw Chinese 。，「」 with Korean metrics.
+   2. Pretendard and Noto Serif KR sit after the Chinese faces, never before: Pretendard
+      covers CJK punctuation (U+3000–303F, fullwidth forms) and in first place would draw
+      Chinese 。，「」 with Korean metrics. Behind Noto Sans SC they only receive Hangul, so a
+      Korean name on a Chinese page still gets the house Hangul faces.
    3. Under lang="zh", the same script values as Korean apply: ramp floor, closed
       display tracking, open leading, sans labels, no uppercase, no synthetic italic,
       and the low-chroma Editorial text ramp (see hangul.css for the reason).
@@ -15,9 +17,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap");
 
 [lang|="zh"]{
---font-sans:'Geist','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
---font-mono:'Geist Mono','Noto Sans SC','PingFang SC',ui-monospace,SFMono-Regular,Menlo,monospace;
---font-serif:'Newsreader','Noto Serif SC','Songti SC','SimSun',Georgia,serif;
+--font-sans:'Geist','Noto Sans SC','Pretendard Variable','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+--font-mono:'Geist Mono','Noto Sans SC','Pretendard Variable','PingFang SC',ui-monospace,SFMono-Regular,Menlo,monospace;
+--font-serif:'Newsreader','Noto Serif SC','Noto Serif KR','Songti SC','SimSun',Georgia,serif;
 --tracking-display:-0.01em;
 --tracking-tight:-0.005em;
 --tracking-snug:0em;

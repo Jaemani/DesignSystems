@@ -4,6 +4,12 @@ Semver. **Major** — a token renamed or removed, a component prop renamed, a cl
 
 An external copy of this system records its version in `tokens.json → version`. To update a copy: read the entries above that version, then replace `styles.css`, `tokens/`, `components/`, `assets/fonts/`, `guidelines/`, `scripts/` wholesale. Never merge by hand — the project's own overrides belong in its own files (`brand.css`, its components), which this replacement does not touch.
 
+## 2.4.2 — 2026-12-01
+
+**Fixed**
+- The 2.4.1 `measure-page.mjs` change for `©` / `®` / `™` was recorded here but did not reach the file. It is in the file now.
+- `tokens/hanzi.css`: Hangul on a Chinese page (a Korean project name, say) fell to an OS CJK face. Pretendard and Noto Serif KR now follow the Chinese faces in the stacks, so they receive Hangul only and the Chinese faces keep CJK punctuation.
+
 ## 2.4.1 — 2026-12-01
 
 **Fixed**
