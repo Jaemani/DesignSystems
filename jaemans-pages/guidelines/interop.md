@@ -4,7 +4,7 @@ The React components are the *convenience* layer, not the system. Three layers s
 
 | Layer | What it is | Works in |
 | --- | --- | --- |
-| **Tokens** | `styles.css` → 236 tokens, 580 scoped values across 13 scopes | Anything. Also exported as `tokens.json`. |
+| **Tokens** | `styles.css` → 240 tokens, 679 scoped values across 23 scopes | Anything. Also exported as `tokens.json`. |
 | **Classes** | `.jp-btn`, `.jp-card`, `.jp-table`, `.jp-plans`, `.jp-pagehead`, … | Anything — plain HTML, Vue, Svelte, Astro, Rails, Django, Go templates, Jekyll |
 | **Components** | `<Button>`, `<Collection>`, `<Chart>` | React only |
 

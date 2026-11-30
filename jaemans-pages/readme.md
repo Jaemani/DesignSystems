@@ -43,6 +43,7 @@ Switch with two attributes, on `<html>` or on any container: `data-theme="light|
 
 ```
 node scripts/build-catalog.mjs     # after adding a card, doc, template or font
+node scripts/build-tokens.mjs      # after editing tokens/*.css or bumping CHANGELOG (--check to verify tokens.json)
 npx serve .                        # or: python3 -m http.server — then open /index.html
 ```
 
@@ -177,7 +178,7 @@ Each kit has its own `README.md` describing the screens and the rules it demonst
 | `guidelines/new-component.md` | **Building something the system lacks** — nearest-sibling table, ten nativeness checks, API shape |
 | `guidelines/brands.md` · `brand-template.css` | Which brand for which product, what a brand may override, how to make one |
 | `scripts/check.cjs` | Zero-dependency adherence check for any repo — `node scripts/check.cjs src --strict` |
-| `scripts/measure-page.mjs` | **Looks at the rendered page** — screenshots (dark, light, 390px), smallest Hangul, Hangul set in mono, fonts that actually drew glyphs, pixel change vs a previous run |
+| `scripts/build-tokens.mjs` | Regenerates `tokens.json` from `tokens/*.css`; version comes from the top ` **Looks at the rendered page** — screenshots (dark, light, 390px), smallest Hangul, Hangul set in mono, fonts that actually drew glyphs, pixel change vs a previous run |
 | `guidelines/korean.md` | Korean + English typography — measured values and the three rules |
 | `guidelines/correction.md` | **How to ask for a correction and when it is done** |
 | `guidelines/data-shapes.md` | **The adoption gate** — which shape of data takes which pattern; what is never adopted (facts joined into sentences, unlabeled stacks, hand-typed ▶) |
@@ -232,7 +233,7 @@ The React components are the convenience layer, not the system.
 
 | Layer | What | Works in |
 | --- | --- | --- |
-| Tokens | `styles.css` — 236 tokens, 580 scoped values across 13 scopes, plus `tokens.json` | Anything |
+| Tokens | `styles.css` — 240 tokens, 679 scoped values across 23 scopes, plus `tokens.json` | Anything |
 | Classes | `.jp-btn`, `.jp-card`, `.jp-plans`, `.jp-pagehead`, … | Any stack that loads CSS |
 | Components | `<Button>`, `<Collection>`, `<Chart>` | React only |
 
