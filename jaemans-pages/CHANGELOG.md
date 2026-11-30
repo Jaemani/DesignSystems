@@ -4,6 +4,14 @@ Semver. **Major** — a token renamed or removed, a component prop renamed, a cl
 
 An external copy of this system records its version in `tokens.json → version`. To update a copy: read the entries above that version, then replace `styles.css`, `tokens/`, `components/`, `assets/fonts/`, `guidelines/`, `scripts/` wholesale. Never merge by hand — the project's own overrides belong in its own files (`brand.css`, its components), which this replacement does not touch.
 
+## 2.4.1 — 2026-12-01
+
+**Fixed**
+- `measure-page.mjs` flagged `©`, `®` and `™` as emoji. They are Extended_Pictographic but render as text; they are now exempt.
+
+**Docs**
+- `interop.md`, `korean.md`: a bundler drops the remote Google Fonts `@import` in `hangul.css` / `hanzi.css` without a warning, so Korean serif headings silently fall back to an OS Myeongjo. Link the font URLs from `<head>`.
+
 ## 2.4.0 — 2026-12-01
 
 Korean pages that do not read yellow, Chinese pages, and a language switch. Prompted by jaemani.com, where a correctly-tokened Korean Editorial page still read khaki: the warm secondary/muted greys were tuned for Latin ink density, the Korean serif fell back to an OS Myeongjo because the site's CSP blocked Google Fonts, and copper had spread from small marks to buttons, award boxes and link rows.

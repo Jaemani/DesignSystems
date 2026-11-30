@@ -55,6 +55,7 @@ Pretendard의 라틴 x-height·대문자 높이가 Geist와 거의 같습니다.
 - 큰 한글(`--text-xl` 이상)은 `--text-primary`로 씁니다. 보조 색으로 크게 쓰면 '조용한 줄'이 아니라 갈색 덩어리가 됩니다. 덜 강조하려면 색이 아니라 크기를 줄입니다(규칙 42).
 - copper는 작은 표식에만 씁니다: 워드마크의 마침표, 섹션 번호, 한 개의 강조, 활성 메뉴 밑줄, 주 버튼 하나. 카드 배경이나 링크 줄 전체를 copper로 칠하지 않습니다(규칙 3).
 - 세리프 제목의 한글은 Noto Serif KR이어야 합니다. CSP가 `fonts.googleapis.com`(style)과 `fonts.gstatic.com`(font)을 막으면 OS 명조로 떨어집니다. 맥의 AppleMyungjo는 Newsreader보다 획이 가늘고 기준선이 떠서 제목이 낡아 보입니다. `measure-page.mjs`의 글꼴 목록으로 확인합니다.
+- **번들러를 쓰면 `<link>`로 직접 불러옵니다.** `hangul.css`·`hanzi.css` 맨 위의 Google Fonts `@import`는 파일을 그대로 링크할 때만 동작합니다. Vite(Astro), webpack 같은 번들러는 중첩된 CSS 안의 원격 `@import`를 버립니다. 이때는 경고도 없이 OS 글꼴로 떨어집니다. 페이지 `<head>`에 같은 주소를 `<link rel="stylesheet">`로 넣으세요. 중국어 페이지는 Noto Sans SC·Noto Serif SC도 넣습니다.
 
 ## 중국어(간체)
 

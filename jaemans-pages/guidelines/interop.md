@@ -71,3 +71,8 @@ Do **not** use Tailwind's default palette alongside this. `bg-slate-800` is not 
 ## Production note
 
 `styles.css` is a chain of `@import`s, which in a browser means sequential requests. For production, concatenate the closure into one file — any bundler does this, or `cat` them in `@import` order. The order matters: `fonts → palette → typography → spacing → radius → elevation → motion → semantic → base → brands → syntax → breakpoints → components → layout` (the order in `styles.css` — copy it from there rather than from memory).
+
+
+## Remote fonts under a bundler (2.4.1)
+
+`tokens/fonts.css`, `tokens/hangul.css` and `tokens/hanzi.css` open with a Google Fonts `@import`. Linked directly, that works. Bundled (Vite/Astro, webpack, Parcel), a remote `@import` inside an imported file is dropped without a warning, and Hangul serif headings and every Hanzi fall back to OS fonts. Link the same URLs from the page `<head>` instead, and allow `fonts.googleapis.com` (style-src) and `fonts.gstatic.com` (font-src) in the CSP. `measure-page.mjs` lists the fonts that actually drew glyphs; `Noto Serif CJK KR` or `AppleMyungjo` there means the link is missing.
