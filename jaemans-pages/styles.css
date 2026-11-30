@@ -13,6 +13,7 @@
 @import url("./tokens/breakpoints.css");
 @import url("./tokens/density.css");
 @import url("./tokens/hangul.css");
+@import url("./tokens/hanzi.css");
 @import url("./components/components.css");
 @import url("./components/layout.css");
 @import url("./components/data-shapes.css");

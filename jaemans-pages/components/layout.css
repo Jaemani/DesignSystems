@@ -118,6 +118,21 @@
 .jp-site-foot-inner{max-width:var(--content-max);margin:0 auto;display:flex;gap:var(--space-10);align-items:flex-start;flex-wrap:wrap}
 .jp-site-foot-col{width:150px}
 .jp-site-foot-legal{max-width:var(--content-max);margin:var(--space-10) auto 0;padding-top:var(--space-4);border-top:var(--rule-width) solid var(--border-subtle);display:flex;gap:var(--space-3);flex-wrap:wrap;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--text-muted)}
+/* Language switch (2.4.0). Sits in .jp-site-head between the nav and the theme toggle.
+   Markup: <nav class="jp-langswitch" aria-label="Language"><a href hreflang="ko" lang="ko"
+   aria-current="true">KO</a><a … hreflang="en">EN</a><a … hreflang="zh-Hans">CN</a></nav>
+   The codes are identifiers, so they take the mono micro-label register (Latin only — never
+   put 한국어 / 中文 here in mono). Current language is primary; the rest muted. Each link
+   points at the same page in that language, not at the other language's home. */
+.jp-langswitch{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:var(--text-2xs);letter-spacing:.12em}
+.jp-langswitch>a{display:inline-flex;align-items:center;padding:var(--space-1) var(--space-2);color:var(--text-muted);text-decoration:none;transition:var(--transition-color)}
+.jp-langswitch>a+a{border-left:var(--rule-width) solid var(--border)}
+.jp-langswitch>a:hover{color:var(--text-primary)}
+.jp-langswitch>a[aria-current="true"],.jp-langswitch>a[aria-current="page"]{color:var(--text-primary)}
+@media (max-width:720px){
+.jp-langswitch{margin-left:auto}
+.jp-langswitch>a{min-height:var(--tap-min)}
+}
 @media (max-width:720px){
 .jp-site-head{gap:var(--space-4);flex-wrap:wrap}
 .jp-site-nav{gap:var(--space-4);order:3;width:100%;margin-left:0;overflow-x:auto;padding-bottom:2px}

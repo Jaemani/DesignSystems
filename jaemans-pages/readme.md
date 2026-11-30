@@ -164,6 +164,7 @@ Each kit has its own `README.md` describing the screens and the rules it demonst
 | `tokens/palette.css` | Raw scales — navy, slate, steel, copper, warm, semantic hues |
 | `tokens/semantic.css` | The aliases components use, per theme and mode |
 | `tokens/typography.css` | Families, size ramp, tracking, weights, measures |
+| `tokens/hanzi.css` | Hanzi layer — Noto Sans/Serif SC, the Korean script values, under `lang="zh"` |
 | `tokens/hangul.css` | Hangul layer — Pretendard for Hangul glyphs, Korean ramp floor, tracking, leading, labels (fires only under `lang="ko"`) |
 | `tokens/density.css` | `data-density` candidates — tight / balanced / airy, type ramp and spacing together |
 | `tokens/spacing.css` | Space scale + density roles |
@@ -313,6 +314,7 @@ Three families for Latin, plus one for Hangul — all **variable**, so one file 
 | Newsreader Italic | `Newsreader-Italic-Variable.ttf` | `opsz`, `wght` | `.jp-em` emphasis |
 | Pretendard | `PretendardVariable.woff2` | `wght` 45–920 | **Hangul only** (`unicode-range`) — Latin stays Geist |
 | Noto Serif KR | Google Fonts, sliced | `wght` | Hangul in Editorial display |
+| Noto Sans SC · Noto Serif SC | Google Fonts, sliced | `wght` | **Hanzi only** under `lang="zh"` (`tokens/hanzi.css`) |
 
 Newsreader carries an **optical-size axis**: glyphs thin and tighten as the size grows. `html { font-optical-sizing: auto }` drives it, which is why the serif holds at 52px and still reads at 16px without a second file. Geist italic is deliberately absent — Console emphasis is upright, and italic belongs to the serif only.
 

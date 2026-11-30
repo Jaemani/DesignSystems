@@ -1,0 +1,54 @@
+/* Simplified Chinese pages — the Hanzi layer (2.4.0).
+
+   Nothing bundled in this system draws Hanzi: Geist, Newsreader and Pretendard carry
+   none, so a Chinese page fell to whatever the OS had (PingFang SC, Microsoft YaHei,
+   Noto Sans CJK) at Latin-tuned tracking and leading. This layer mirrors hangul.css:
+   1. Noto Sans SC for Hanzi in UI and body, Noto Serif SC for Hanzi in Editorial
+      display. Both come from Google Fonts, sliced per glyph like Noto Serif KR, so a page
+      fetches only the slices its text needs. Latin stays Geist / Newsreader.
+   2. Pretendard is left out of the Chinese stacks: it covers CJK punctuation
+      (U+3000–303F, fullwidth forms) and would draw Chinese 。，「」 with Korean metrics.
+   3. Under lang="zh", the same script values as Korean apply: ramp floor, closed
+      display tracking, open leading, sans labels, no uppercase, no synthetic italic,
+      and the low-chroma Editorial text ramp (see hangul.css for the reason).
+   Chinese breaks between any two Hanzi, so word-break stays normal. */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap");
+
+[lang|="zh"]{
+--font-sans:'Geist','Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+--font-mono:'Geist Mono','Noto Sans SC','PingFang SC',ui-monospace,SFMono-Regular,Menlo,monospace;
+--font-serif:'Newsreader','Noto Serif SC','Songti SC','SimSun',Georgia,serif;
+--tracking-display:-0.01em;
+--tracking-tight:-0.005em;
+--tracking-snug:0em;
+--tracking-label:0.04em;
+--display-tracking:var(--tracking-display);
+--leading-tight:1.3;
+--leading-snug:1.45;
+--leading-normal:1.65;
+--leading-relaxed:1.8;
+--leading-loose:1.9;
+--font-label:var(--font-sans);
+/* ~38 Hanzi per line. */
+--measure-prose:38em;
+--measure-narrow:30em;
+}
+[lang|="zh"]:not([data-density]){--text-2xs:11.5px;--text-xs:12.5px}
+/* The family tokens are read where they are declared; re-point the role aliases that
+   typography.css resolved at :root so they pick up the Chinese stacks. */
+[lang|="zh"]{--font-body:var(--font-sans)}
+[lang|="zh"][data-mode="editorial"],[lang|="zh"] [data-mode="editorial"]{--font-display:var(--font-serif);--display-tracking:-0.005em}
+:lang(zh) :is(.jp-label,.jp-badge,.jp-sidenav-group,.jp-table th,.jp-stat-label,.jp-chart-labels,
+.jp-chart-readout-k,.jp-donut-center span,.jp-heatmap-scale,.jp-code-label,.jp-pagehead-eyebrow,
+.jp-figure-empty span,.jp-plan-flag){text-transform:none}
+:lang(zh) .jp-em:not(:lang(en)){font-style:normal;font-weight:var(--weight-medium)}
+
+[lang|="zh"][data-mode="editorial"],[lang|="zh"] [data-mode="editorial"],[data-mode="editorial"] [lang|="zh"]{
+--text-secondary:#D3CFC9;--text-muted:#A39F99;--code-text:#D3CFC9;
+}
+[lang|="zh"].light[data-mode="editorial"],[lang|="zh"][data-theme="light"][data-mode="editorial"],
+[lang|="zh"] .light[data-mode="editorial"],[lang|="zh"] [data-theme="light"][data-mode="editorial"],
+[lang|="zh"][data-theme="light"] [data-mode="editorial"],[lang|="zh"].light [data-mode="editorial"],
+.light[data-mode="editorial"] [lang|="zh"],[data-theme="light"][data-mode="editorial"] [lang|="zh"],.light [data-mode="editorial"] [lang|="zh"],[data-theme="light"] [data-mode="editorial"] [lang|="zh"]{
+--text-secondary:#4C4945;--text-muted:#65615C;--code-text:#4C4945;
+}

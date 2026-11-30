@@ -7,7 +7,8 @@ Hard constraints. A design that breaks one of these is wrong, not merely differe
 1. **No raw colour values.** Never a hex, `rgb()`, or named colour in a component or page. Every colour comes from a semantic token (`--text-secondary`, `--surface-1`, `--accent`). Raw palette scales (`--navy-800`) are for `tokens/semantic.css` only — pages never touch them.
 2. **No hard-coded spacing.** Padding, margin and gap come from `--space-*` or a density role (`--card-pad`, `--section-gap`, `--stack`). No `margin: 13px`.
 3. **One accent per surface.** Steel-cyan in Console, copper in Editorial. Never both on one screen, never a third hue for decoration. Semantic colours are for state only, and each mode carries its own warm or cool set — never hard-code a success green.
-4. **No new fonts.** Geist, Newsreader, Geist Mono for Latin; Pretendard and Noto Serif KR for Hangul glyphs only (`tokens/hangul.css`). Nothing else, ever.
+   **The accent is small.** It pairs large primary-white type with small marks: the wordmark period, section indices, a mono eyebrow, one `.jp-em`, the active nav rule, one primary button. In Editorial that is about three kinds of mark per view (`ui_kits/case-study/README.md`). Never fill a card, a callout box or a whole link row with it, and never set a paragraph in it.
+4. **No new fonts.** Geist, Newsreader, Geist Mono for Latin; Pretendard and Noto Serif KR for Hangul glyphs only (`tokens/hangul.css`); Noto Sans SC and Noto Serif SC for Hanzi only (`tokens/hanzi.css`). Nothing else, ever.
 5. **No emoji.** Not in UI, headings, docs, commit-message examples or empty states.
 6. **No gradients, meshes, noise, glows, or decorative illustration.** Depth is surfaces + one hairline + the shadow scale.
 7. **No bare `<img>`.** Images go through `Figure`.
@@ -65,6 +66,7 @@ Hard constraints. A design that breaks one of these is wrong, not merely differe
 39. A Korean page declares `lang="ko"` on `<html>`. That one attribute is the whole switch; never hand-tune Hangul tracking, leading or size per page.
 40. Hangul is never set in mono. Mono is for strings a machine produced — IDs, times, counts, code. `"주기 초과 0"` is sans; `"03:17"` is mono.
 41. No Hangul text below 12px in a density candidate, or below 11.5px without one — badges, table headers and sidebar group labels included.
+42. Display-sized Hangul or Hanzi (`--text-xl` and up) is `--text-primary`. A dense script set large in `--text-secondary` reads as a block of grey-brown, not as a quieter line; make it quieter with size, not colour. A Chinese page declares `lang="zh-Hans"`, which is its whole switch, as `lang="ko"` is for Korean.
 
 ## Data shapes
 

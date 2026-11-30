@@ -4,6 +4,20 @@ Semver. **Major** — a token renamed or removed, a component prop renamed, a cl
 
 An external copy of this system records its version in `tokens.json → version`. To update a copy: read the entries above that version, then replace `styles.css`, `tokens/`, `components/`, `assets/fonts/`, `guidelines/`, `scripts/` wholesale. Never merge by hand — the project's own overrides belong in its own files (`brand.css`, its components), which this replacement does not touch.
 
+## 2.4.0 — 2026-12-01
+
+Korean pages that do not read yellow, Chinese pages, and a language switch. Prompted by jaemani.com, where a correctly-tokened Korean Editorial page still read khaki: the warm secondary/muted greys were tuned for Latin ink density, the Korean serif fell back to an OS Myeongjo because the site's CSP blocked Google Fonts, and copper had spread from small marks to buttons, award boxes and link rows.
+
+**Added**
+- `tokens/hanzi.css` — Simplified Chinese layer under `lang="zh"`: Noto Sans SC / Noto Serif SC (Google Fonts, sliced) for Hanzi only, Pretendard removed from the stacks (it would draw CJK punctuation), the Korean ramp floor, tracking, leading, sans labels, no uppercase, no synthetic italic.
+- `.jp-langswitch` (`components/layout.css`) — KO / EN / CN codes in the site header, mono micro-label register, current language in primary.
+- Rule 42: display-sized Hangul and Hanzi are `--text-primary`. Rule 3 now states the accent budget (small marks, about three kinds per Editorial view).
+- `guidelines/korean.md`: why Korean Editorial reads yellow and what to do; Chinese section.
+
+**Changed**
+- `tokens/hangul.css`: under `lang="ko"`, Editorial `--text-secondary` / `--text-muted` / `--code-text` keep their lightness and drop most chroma (dark `#D3CFC9` / `#A39F99`, light `#4C4945` / `#65615C`). Latin pages are unchanged.
+- Rule 4 lists the two Hanzi faces.
+
 ## 2.3.0 — 2026-11-29
 
 Korean pages and the correction loop. Prompted by a personal ops dashboard where repeated "apply the design system" requests produced token swaps that changed no pixel, while the real problems — 10–11.5px Hangul in OS fallback fonts, an `indigo` accent — broke no rule.
