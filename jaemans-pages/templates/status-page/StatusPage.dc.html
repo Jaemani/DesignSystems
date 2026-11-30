@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Status page" description="404, 500 and offline — the states every site needs and no one designs." -->
+<helmet><script src="./ds-base.js"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script><style>body{margin:0;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}a{color:var(--accent-text);text-decoration:none}a:hover{color:var(--accent-hover)}</style></helmet>
+<header style="display:flex;align-items:center;gap:28px;padding:18px 48px;border-bottom:1px solid var(--border-subtle)">
+<a href="#" style="font-family:var(--font-display);font-size:20px;font-weight:var(--display-weight);letter-spacing:var(--display-tracking);color:var(--text-primary)">Jaeman&rsquo;s Pages</a>
+<nav style="display:flex;gap:22px;margin-left:auto;font-size:13px">
+<a href="#" style="color:var(--text-muted)">Work</a>
+<a href="#" style="color:var(--text-muted)">Writing</a>
+<a href="#" style="color:var(--text-muted)">Lab</a>
+</nav>
+<button class="jp-iconbtn" aria-label="Theme" onClick="{{ toggleTheme }}"><i data-lucide="sun"></i></button>
+</header>
+<main class="jp-page" data-width="prose" style="min-height:calc(100vh - 200px);display:grid;align-content:center">
+<div class="jp-pagehead-eyebrow" style="color:var(--accent-text)">{{ code }}</div>
+<h1 style="font-family:var(--font-display);font-size:var(--text-4xl);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);line-height:1.08;margin:0 0 16px;max-width:20ch">{{ heading }}</h1>
+<p style="font-size:17px;line-height:1.62;color:var(--text-secondary);max-width:52ch;margin:0 0 28px;text-wrap:pretty">{{ body }}</p>
+<div style="display:flex;gap:10px;align-items:center;margin-bottom:44px">
+<a class="jp-btn" data-variant="primary" href="#">Go to the homepage</a>
+<a class="jp-btn" data-variant="secondary" href="#">Search the site</a>
+</div>
+<div style="border-top:1px solid var(--border-subtle);padding-top:24px">
+<div class="jp-sidenav-group" style="margin:0 0 12px;padding:0">Recent writing</div>
+<div class="jp-collection" data-layout="ledger">
+<div class="jp-ledger-group" style="border-top:0;padding-top:0"><div class="jp-ledger-key">2026</div><div>
+<a class="jp-ledger-item" href="#"><span class="jp-ledger-date">03 · 14</span><span class="jp-ledger-title">Latency is a design material</span><span class="jp-ledger-kind">Essay</span><span class="jp-ledger-meta">12 min</span></a>
+<a class="jp-ledger-item" href="#"><span class="jp-ledger-date">02 · 28</span><span class="jp-ledger-title">On type in dense interfaces</span><span class="jp-ledger-kind">Note</span><span class="jp-ledger-meta">6 min</span></a>
+</div></div>
+</div>
+</div>
+</main>
+<footer style="border-top:1px solid var(--border-subtle);padding:24px 48px">
+<div style="display:flex;font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted)"><span>© 2026 Jaeman</span><span style="margin-left:auto">{{ ref }}</span></div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1000,&quot;height&quot;:760},&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;404&quot;,&quot;500&quot;,&quot;offline&quot;],&quot;default&quot;:&quot;404&quot;,&quot;tsType&quot;:&quot;'404'|'500'|'offline'&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;},&quot;mode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;editorial&quot;,&quot;console&quot;],&quot;default&quot;:&quot;editorial&quot;,&quot;tsType&quot;:&quot;'editorial'|'console'&quot;}}">
+const STATES = {
+  '404': {
+    code: 'Error 404',
+    heading: 'That page is not here.',
+    body: 'The link may be out of date, or the page moved when the site was rebuilt. Everything published since 2019 is still reachable from the writing index.',
+    ref: 'ref 404 · /notes/latency',
+  },
+  '500': {
+    code: 'Error 500',
+    heading: 'The server could not finish that request.',
+    body: 'This one is on me, not on you. The error is logged with the reference below — quoting it in an email gets it fixed faster.',
+    ref: 'ref 5f2a91c · 2026-07-29 14:02 KST',
+  },
+  offline: {
+    code: 'Offline',
+    heading: 'No connection.',
+    body: 'Pages you have already opened are cached and still readable. Anything new will load as soon as the connection returns.',
+    ref: 'cached 12 pages',
+  },
+};
+
+class Component extends DCLogic {
+  componentDidMount() {
+    const el = document.documentElement;
+    el.setAttribute('data-theme', this.props.theme ?? 'dark');
+    if ((this.props.mode ?? 'editorial') === 'editorial') el.setAttribute('data-mode', 'editorial');
+    else el.removeAttribute('data-mode');
+    const draw = () => window.lucide && window.lucide.createIcons({ attrs: { 'stroke-width': 1.5, width: 15, height: 15 } });
+    draw(); setTimeout(draw, 400); setTimeout(draw, 1000);
+  }
+  componentDidUpdate() { this.componentDidMount(); }
+  renderVals() {
+    const s = STATES[this.props.state ?? '404'] || STATES['404'];
+    return {
+      ...s,
+      toggleTheme: () => {
+        const el = document.documentElement;
+        el.setAttribute('data-theme', el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

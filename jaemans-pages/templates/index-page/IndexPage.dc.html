@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Index page" description="Collection page in plates, ledger or deck layout — projects, notes, lab, archives." -->
+<helmet><script src="./ds-base.js"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script><style>body{margin:0;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}a{color:inherit;text-decoration:none}</style></helmet>
+<header style="position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:18px 48px;border-bottom:1px solid var(--border-subtle);background:var(--canvas)">
+<a href="#" style="font-family:var(--font-serif);font-size:20px;font-weight:500;letter-spacing:-0.012em;color:var(--text-primary)">Jaeman&rsquo;s Pages</a>
+<nav style="display:flex;gap:22px;margin-left:auto;font-size:13px">
+<a href="#" style="color:var(--text-primary);border-bottom:1px solid var(--accent);padding-bottom:3px">Work</a>
+<a href="#" style="color:var(--text-muted)">Writing</a>
+<a href="#" style="color:var(--text-muted)">Lab</a>
+<a href="#" style="color:var(--text-muted)">About</a>
+</nav>
+<button class="jp-iconbtn" aria-label="Theme" onClick="{{ toggleTheme }}"><i data-lucide="sun"></i></button>
+</header>
+<main class="jp-page" data-width="content">
+<header class="jp-pagehead" data-size="lg">
+<div class="jp-pagehead-main">
+<div class="jp-pagehead-eyebrow">Index</div>
+<h1 class="jp-pagehead-title">Projects</h1>
+<p class="jp-pagehead-lede">Eighteen things built between 2019 and 2026. Four shown; the rest live in the archive.</p>
+</div>
+<nav class="jp-pagehead-aside" style="gap:20px;font-size:13px;flex-wrap:wrap">
+<a href="#" style="color:var(--text-primary);border-bottom:1px solid var(--accent);padding-bottom:3px">All</a>
+<a href="#" style="color:var(--text-muted)">Shipped</a>
+<a href="#" style="color:var(--text-muted)">Lab</a>
+<a href="#" style="color:var(--text-muted)">Archive</a>
+</nav>
+</header>
+<div class="jp-collection-meta"><span>18 projects</span><i>·</i><span>4 shown</span><i>·</i><span>2019 — 2026</span></div>
+
+<sc-if value="{{ isPlates }}" hint-placeholder-val="{{ true }}">
+<div class="jp-plates">
+<a class="jp-plate" href="#">
+<figure class="jp-figure"><div class="jp-figure-frame" style="aspect-ratio:4 / 3"><div class="jp-figure-empty"><span><i data-lucide="image"></i>Screenshot · 4/3</span></div></div></figure>
+<div class="jp-plate-head"><span class="jp-plate-title">Realtime sync engine</span><span class="jp-plate-key">2026</span></div>
+<p class="jp-plate-desc">A CRDT core in Rust with a 19kb client. Zero conflicts across four million writes.</p>
+<div class="jp-plate-foot"><span class="jp-badge" data-tone="success">Shipped</span><span class="jp-ledger-kind">Rust · TypeScript</span></div>
+</a>
+<a class="jp-plate" href="#">
+<figure class="jp-figure"><div class="jp-figure-frame" style="aspect-ratio:4 / 3"><div class="jp-figure-empty"><span><i data-lucide="image"></i>Screenshot · 4/3</span></div></div></figure>
+<div class="jp-plate-head"><span class="jp-plate-title">Deployment console</span><span class="jp-plate-key">2025</span></div>
+<p class="jp-plate-desc">The dashboard this design system was extracted from. Dense tables, one accent, no spinners.</p>
+<div class="jp-plate-foot"><span class="jp-badge" data-tone="success">Shipped</span><span class="jp-ledger-kind">React · Go</span></div>
+</a>
+<a class="jp-plate" href="#">
+<figure class="jp-figure"><div class="jp-figure-frame" style="aspect-ratio:4 / 3"><div class="jp-figure-empty"><span><i data-lucide="image"></i>Diagram · 4/3</span></div></div></figure>
+<div class="jp-plate-head"><span class="jp-plate-title">Edge cache rewrite</span><span class="jp-plate-key">2025</span></div>
+<p class="jp-plate-desc">Cut p95 from 1.4s to 84ms by moving invalidation to the write path.</p>
+<div class="jp-plate-foot"><span class="jp-badge" data-tone="success">Shipped</span><span class="jp-ledger-kind">Go · Redis</span></div>
+</a>
+<a class="jp-plate" href="#">
+<figure class="jp-figure"><div class="jp-figure-frame" style="aspect-ratio:4 / 3"><div class="jp-figure-empty"><span><i data-lucide="image"></i>Screenshot · 4/3</span></div></div></figure>
+<div class="jp-plate-head"><span class="jp-plate-title">Type-safe RPC</span><span class="jp-plate-key">2024</span></div>
+<p class="jp-plate-desc">Deriving clients from the server’s type graph. Archived, still useful.</p>
+<div class="jp-plate-foot"><span class="jp-badge" data-tone="neutral">Archive</span><span class="jp-ledger-kind">TypeScript</span></div>
+</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLedger }}" hint-placeholder-val="{{ false }}">
+<div class="jp-collection" data-layout="ledger">
+<div class="jp-ledger-group"><div class="jp-ledger-key">2026</div><div>
+<a class="jp-ledger-item" href="#"><span class="jp-ledger-date">03 · 14</span><span class="jp-ledger-title">Latency is a design material</span><span class="jp-ledger-kind">Essay</span><span class="jp-ledger-meta">12 min</span></a>
+<a class="jp-ledger-item" href="#"><span class="jp-ledger-date">02 · 28</span><span class="jp-ledger-title">On type in dense interfaces</span><span class="jp-ledger-kind">Note</span><span class="jp-ledger-meta">6 min</span></a>
+<a class="jp-ledger-item" href="#"><span class="jp-ledger-date">01 · 09</span><span class="jp-ledger-title">Tokens that survive a redesign</span><span class="jp-ledger-kind">Essay</span><span class="jp-ledger-meta">9 min</span></a>
+</div></div>
+<div class="jp-ledger-group"><div class="jp-ledger-key">2025</div><div>
+<a class="jp-ledger-item" href="#"><span class="jp-ledger-date">11 · 22</span><span class="jp-ledger-title">The case against the spinner</span><span class="jp-ledger-kind">Note</span><span class="jp-ledger-meta">4 min</span></a>
+<a class="jp-ledger-item" href="#"><span class="jp-ledger-date">09 · 03</span><span class="jp-ledger-title">Reading Postgres query plans</span><span class="jp-ledger-kind">Note</span><span class="jp-ledger-meta">11 min</span></a>
+</div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDeck }}" hint-placeholder-val="{{ false }}">
+<div class="jp-deck">
+<a class="jp-deck-item" href="#">
+<div class="jp-deck-head"><span class="jp-deck-index">01</span><span class="jp-deck-title">Streaming diff viewer</span><span class="jp-deck-key">2026 · Web</span></div>
+<p class="jp-deck-desc">Rendering a 200k-line diff without a virtual list, using content-visibility and nothing else.</p>
+<div class="jp-deck-foot"><span class="jp-tag">Experiment</span><span class="jp-tag">Open source</span><span style="margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--accent-text)">Read the write-up <i data-lucide="arrow-right"></i></span></div>
+</a>
+<a class="jp-deck-item" href="#">
+<div class="jp-deck-head"><span class="jp-deck-index">02</span><span class="jp-deck-title">Terminal in the browser</span><span class="jp-deck-key">2026 · Rust</span></div>
+<p class="jp-deck-desc">A pty bridge over WebTransport. Fast enough to forget it is remote.</p>
+</a>
+<a class="jp-deck-item" href="#">
+<div class="jp-deck-head"><span class="jp-deck-index">03</span><span class="jp-deck-title">Type-directed forms</span><span class="jp-deck-key">2025 · TypeScript</span></div>
+<p class="jp-deck-desc">Generating a whole settings screen from a Zod schema, then throwing away the generator.</p>
+</a>
+</div>
+</sc-if>
+
+<nav class="jp-pagination"><span class="jp-pagination-status">4 of 18</span><button class="jp-btn" data-variant="secondary">Load 14 more</button></nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1140,&quot;height&quot;:900},&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;plates&quot;,&quot;ledger&quot;,&quot;deck&quot;],&quot;default&quot;:&quot;plates&quot;,&quot;tsType&quot;:&quot;'plates'|'ledger'|'deck'&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;},&quot;mode&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;editorial&quot;,&quot;console&quot;],&quot;default&quot;:&quot;editorial&quot;,&quot;tsType&quot;:&quot;'editorial'|'console'&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const el = document.documentElement;
+    el.setAttribute('data-theme', this.props.theme ?? 'dark');
+    if ((this.props.mode ?? 'editorial') === 'editorial') el.setAttribute('data-mode', 'editorial');
+    else el.removeAttribute('data-mode');
+    const draw = () => window.lucide && window.lucide.createIcons({ attrs: { 'stroke-width': 1.5, width: 15, height: 15 } });
+    draw(); setTimeout(draw, 400); setTimeout(draw, 1000);
+  }
+  componentDidUpdate() { this.componentDidMount(); }
+  renderVals() {
+    const layout = this.props.layout ?? 'plates';
+    return {
+      isPlates: layout === 'plates',
+      isLedger: layout === 'ledger',
+      isDeck: layout === 'deck',
+      toggleTheme: () => {
+        const el = document.documentElement;
+        el.setAttribute('data-theme', el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

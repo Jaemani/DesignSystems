@@ -1,0 +1,89 @@
+/* Semantic aliases — the only colour tokens components should touch.
+   Dark is the default. Themes: [data-theme="light"]. Modes: [data-mode="editorial"] (default mode is console). */
+:root{
+--text-on-danger:#FFFFFF;
+--canvas:#0B121B;--canvas-inset:#070E15;
+--surface-1:#16212E;--surface-2:#1B2735;--surface-3:#121C28;
+--border-subtle:rgba(233,238,243,.07);--border:rgba(233,238,243,.11);--border-strong:rgba(233,238,243,.18);
+--text-primary:#E9EEF3;--text-secondary:#B2BECB;--text-muted:#7C8EA1;--text-faint:#5E7387;--text-inverse:#0E1621;
+--accent:#5497B1;--accent-hover:#6FAAC0;--accent-active:#3D7B94;--accent-text:#8FC2D4;
+--accent-quiet:rgba(84,151,177,.14);--accent-border:rgba(84,151,177,.35);--text-on-accent:#08131A;
+--link:#8FC2D4;--link-hover:#C3DDE7;--link-underline:rgba(143,194,212,.4);
+--accent-emphasis:#8FC2D4;
+--focus-ring:rgba(84,151,177,.45);
+--neutral-quiet:rgba(233,238,243,.085);
+--success:#3E9E80;--success-text:#5FBF9E;--success-quiet:rgba(95,191,158,.13);
+--warning:#C99A38;--warning-text:#E0B65C;--warning-quiet:rgba(224,182,92,.13);
+--danger:#CE6A5F;--danger-text:#E08A80;--danger-quiet:rgba(224,138,128,.13);
+--info:#5497B1;--info-text:#8FC2D4;--info-quiet:rgba(84,151,177,.13);
+--overlay:rgba(6,10,15,.66);
+--selection-bg:rgba(84,151,177,.30);--selection-fg:#E9EEF3;
+--code-bg:#121C28;--code-text:#C6D0DA;
+--chart-1:#5497B1;--chart-2:#5FBF9E;--chart-3:#E0A468;--chart-4:#9B8FD6;--chart-5:#7C8EA1;
+}
+/* Class-strategy alias. Tailwind's darkMode:'class', next-themes and most Vue/Svelte
+   theme plugins toggle a class on <html> rather than an attribute. Both work; pick one
+   per project and do not mix them on the same page. */
+.light,[data-theme="light"]{
+--canvas:#F4F7F9;--canvas-inset:#E9EEF3;
+--surface-1:#FFFFFF;--surface-2:#FFFFFF;--surface-3:#F4F7F9;
+--border-subtle:rgba(14,22,33,.07);--border:rgba(14,22,33,.12);--border-strong:rgba(14,22,33,.20);
+--text-primary:#0E1621;--text-secondary:#435566;--text-muted:#5E7387;--text-faint:#7C8EA1;--text-inverse:#FFFFFF;
+--accent:#2C6C86;--accent-hover:#3D7B94;--accent-active:#20586E;--accent-text:#26647D;
+--accent-quiet:rgba(44,108,134,.09);--accent-border:rgba(44,108,134,.28);--text-on-accent:#FFFFFF;
+--link:#26647D;--link-hover:#173F50;--link-underline:rgba(38,100,125,.35);
+--accent-emphasis:#26647D;
+--focus-ring:rgba(44,108,134,.35);
+--neutral-quiet:rgba(14,22,33,.055);
+--success:#12876A;--success-text:#0F7358;--success-quiet:rgba(18,135,106,.10);
+--warning:#8A650E;--warning-text:#7A590C;--warning-quiet:rgba(201,154,56,.16);
+--danger:#B23F34;--danger-text:#A5382E;--danger-quiet:rgba(178,63,52,.09);
+--info:#2C6C86;--info-text:#26647D;--info-quiet:rgba(44,108,134,.09);
+--overlay:rgba(14,22,33,.38);
+--selection-bg:rgba(44,108,134,.20);--selection-fg:#0E1621;
+--code-bg:#F4F7F9;--code-text:#435566;
+--chart-1:#2C6C86;--chart-2:#12876A;--chart-3:#9A5820;--chart-4:#5B4FA8;--chart-5:#5E7387;
+}
+/* Editorial on dark — warm text over the same navy, copper accent. */
+[data-mode="editorial"]{
+--canvas:#0B131C;--canvas-inset:#070E15;
+--surface-1:#141F2A;--surface-2:#1A2632;--surface-3:#121C26;
+--border-subtle:rgba(244,239,231,.09);--border:rgba(244,239,231,.14);--border-strong:rgba(244,239,231,.22);
+--text-primary:#FAF6F0;--text-secondary:#C4BCAF;--text-muted:#A79E92;--text-faint:#7A7264;--text-inverse:#0E1721;
+--accent:#D99A55;--accent-hover:#E8AE6F;--accent-active:#B57838;--accent-text:#E0A468;
+--accent-quiet:rgba(224,164,104,.13);--accent-border:rgba(224,164,104,.40);--text-on-accent:#1A1206;
+--accent-emphasis:#E0A468;
+--link:#FAF6F0;--link-hover:#E0A468;--link-underline:#E0A468;
+--focus-ring:rgba(224,164,104,.45);
+--selection-bg:rgba(224,164,104,.28);--selection-fg:#FAF6F0;
+--code-bg:#121C26;--code-text:#C4BCAF;
+--overlay:rgba(8,12,18,.68);
+/* Semantics re-derived warm — Console's steel-cyan must never appear beside copper. */
+--neutral-quiet:rgba(244,239,231,.09);
+--success:#4E9B7C;--success-text:#74BB9C;--success-quiet:rgba(116,187,156,.13);
+--warning:#C9A227;--warning-text:#E3C558;--warning-quiet:rgba(227,197,88,.13);
+--danger:#C6685A;--danger-text:#DC8B7D;--danger-quiet:rgba(220,139,125,.13);
+--info:#C98748;--info-text:#E0A468;--info-quiet:rgba(224,164,104,.13);
+--chart-1:#C98748;--chart-2:#74BB9C;--chart-3:#A79E92;--chart-4:#B08AA8;--chart-5:#7A7264;
+}
+/* Editorial on light — warm paper. */
+.light[data-mode="editorial"],[data-theme="light"][data-mode="editorial"]{
+--canvas:#FBF8F3;--canvas-inset:#F4EFE7;
+--surface-1:#FFFDFA;--surface-2:#FFFFFF;--surface-3:#F4EFE7;
+--border-subtle:rgba(23,19,16,.08);--border:rgba(23,19,16,.14);--border-strong:rgba(23,19,16,.24);
+--text-primary:#171310;--text-secondary:#57503F;--text-muted:#6E655A;--text-faint:#8E8578;--text-inverse:#FBF8F3;
+--accent:#9A5820;--accent-hover:#7A4517;--accent-active:#7A4517;--accent-text:#9A5820;
+--accent-quiet:rgba(154,88,32,.08);--accent-border:rgba(154,88,32,.30);--text-on-accent:#FBF8F3;
+--accent-emphasis:#9A5820;
+--link:#171310;--link-hover:#9A5820;--link-underline:#9A5820;
+--focus-ring:rgba(154,88,32,.35);
+--selection-bg:rgba(154,88,32,.18);--selection-fg:#171310;
+--code-bg:#F4EFE7;--code-text:#57503F;
+--overlay:rgba(23,19,16,.34);
+--neutral-quiet:rgba(23,19,16,.05);
+--success:#2C7B5D;--success-text:#26694F;--success-quiet:rgba(44,123,93,.10);
+--warning:#8A650E;--warning-text:#7A590C;--warning-quiet:rgba(198,143,60,.16);
+--danger:#A94A3B;--danger-text:#9A4133;--danger-quiet:rgba(169,74,59,.09);
+--info:#9A5820;--info-text:#9A5820;--info-quiet:rgba(154,88,32,.08);
+--chart-1:#9A5820;--chart-2:#2C7B5D;--chart-3:#7A7264;--chart-4:#7E5470;--chart-5:#A79E92;
+}

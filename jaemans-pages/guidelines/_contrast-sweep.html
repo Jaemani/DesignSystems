@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Contrast sweep</title>
+<link rel="stylesheet" href="../styles.css">
+<script>
+/* ?css=path/to/brand.css&brand=name — load a project's own brand file and sweep only it.
+   A pending stylesheet blocks the sweep script below, so the values are there in time. */
+(function(){var q=new URLSearchParams(location.search),c=q.get('css');if(c)document.write('<link rel="stylesheet" href="'+c.replace(/"/g,'')+'">');})();
+</script>
+<style>body{margin:0;padding:20px 22px;background:var(--canvas);color:var(--text-primary);font-family:var(--font-body)}
+h1{font-size:var(--text-xl);margin:0 0 6px}
+p.n{font-size:12.5px;color:var(--text-muted);margin:0 0 18px;line-height:1.55;max-width:80ch}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:22px}
+th{padding:6px 8px;text-align:left;font-family:var(--font-label);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border)}
+td{padding:5px 8px;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:11px;color:var(--text-secondary)}
+td.r{text-align:right}
+tr[data-fail="true"] td{color:var(--danger-text)}
+tr[data-warn="true"] td{color:var(--warning-text)}
+.sum{display:flex;gap:18px;margin-bottom:18px;font-family:var(--font-mono);font-size:11px}
+.sum b{color:var(--text-primary)}
+.probe{position:absolute;left:-9999px}
+</style></head><body>
+<h1>Contrast sweep</h1>
+<p class="n">Every text token measured against every surface token it can legitimately sit on, in all 12 theme × mode × brand combinations. Computed from the live cascade, not from the source — so aliases, <code>color-mix</code> and brand overrides all resolve the way a browser resolves them. WCAG AA needs 4.5:1 for body text and 3:1 for large text and non-text marks.</p>
+<p class="n">Checking a new brand: open this page with <code>?brand=yourname&amp;css=/path/to/brand.css</code> and only that brand is swept, in all four theme × mode combinations.</p>
+<div id="out"></div>
+<script>
+const TEXT = ['--text-primary','--text-secondary','--text-muted','--text-faint','--accent-text','--accent-emphasis','--link','--success-text','--warning-text','--danger-text','--info-text','--code-text','--syn-comment','--syn-keyword','--syn-string','--syn-number','--syn-name','--syn-punct','--syn-line'];
+const SURFACE = ['--canvas','--surface-1','--surface-2','--surface-3','--code-bg'];
+const QB = new URLSearchParams(location.search).get('brand');
+const SCOPES = QB ? [
+  ['dark · console · '+QB,{'data-brand':QB}],
+  ['light · console · '+QB,{'data-theme':'light','data-brand':QB}],
+  ['dark · editorial · '+QB,{'data-mode':'editorial','data-brand':QB}],
+  ['light · editorial · '+QB,{'data-theme':'light','data-mode':'editorial','data-brand':QB}],
+] : [
+  ['dark · console',{}],
+  ['light · console',{'data-theme':'light'}],
+  ['dark · editorial',{'data-mode':'editorial'}],
+  ['light · editorial',{'data-theme':'light','data-mode':'editorial'}],
+  ...['indigo','moss','plum','graphite'].flatMap(b=>[
+    ['dark · '+b,{'data-brand':b}],
+    ['light · '+b,{'data-theme':'light','data-brand':b}],
+  ]),
+];
+/* --syn-* only ever appear on --code-bg; semantic text only on canvas/surfaces. */
+const ONLY_CODE = new Set(['--syn-comment','--syn-keyword','--syn-string','--syn-number','--syn-name','--syn-punct','--syn-line','--code-text']);
+
+function rgb(str){
+  const d=document.createElement('div');d.style.color=str;document.body.appendChild(d);
+  const m=getComputedStyle(d).color.match(/[\d.]+/g).map(Number);d.remove();return m;
+}
+function lum([r,g,b]){const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)}
+function ratio(a,b){const l1=lum(a),l2=lum(b);return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05)}
+
+const root=document.documentElement;
+const saved={theme:root.getAttribute('data-theme'),mode:root.getAttribute('data-mode'),brand:root.getAttribute('data-brand')};
+const rows=[];
+for(const [label,attrs] of SCOPES){
+  root.removeAttribute('data-theme');root.removeAttribute('data-mode');root.removeAttribute('data-brand');
+  for(const [k,v] of Object.entries(attrs)) root.setAttribute(k,v);
+  const cs=getComputedStyle(root);
+  const val=(t)=>cs.getPropertyValue(t).trim();
+  for(const t of TEXT){
+    const tv=val(t); if(!tv) continue;
+    const surfaces = ONLY_CODE.has(t) ? ['--code-bg'] : SURFACE.filter(s=>s!=='--code-bg');
+    for(const s of surfaces){
+      const sv=val(s); if(!sv) continue;
+      let r; try{ r=ratio(rgb(tv),rgb(sv)); }catch(e){ continue }
+      rows.push({scope:label,text:t,surf:s,tv,sv,r:+r.toFixed(2)});
+    }
+  }
+}
+root.removeAttribute('data-theme');root.removeAttribute('data-mode');root.removeAttribute('data-brand');
+if(saved.theme)root.setAttribute('data-theme',saved.theme);
+if(saved.mode)root.setAttribute('data-mode',saved.mode);
+if(saved.brand)root.setAttribute('data-brand',saved.brand);
+
+/* --text-faint is allowed to be low: rules, separators, placeholders, decorative icons. */
+const EXEMPT=new Set(['--text-faint','--syn-line']);
+const fails=rows.filter(x=>!EXEMPT.has(x.text)&&x.r<4.5);
+const warns=rows.filter(x=>EXEMPT.has(x.text)&&x.r<3);
+const out=document.getElementById('out');
+out.innerHTML=
+ '<div class="sum"><span>checked <b>'+rows.length+'</b></span>'+
+ '<span>below 4.5:1 <b style="color:var(--danger-text)">'+fails.length+'</b></span>'+
+ '<span>exempt below 3:1 <b style="color:var(--warning-text)">'+warns.length+'</b></span>'+
+ '<span>scopes <b>'+SCOPES.length+'</b></span></div>'+
+ (fails.length||warns.length
+  ? '<table><thead><tr><th>Scope</th><th>Text token</th><th>Surface</th><th class="r">Ratio</th><th>Values</th></tr></thead><tbody>'+
+    [...fails.map(x=>[x,'fail']),...warns.map(x=>[x,'warn'])]
+    .sort((a,b)=>a[0].r-b[0].r)
+    .map(([x,k])=>'<tr data-'+(k==='fail'?'fail':'warn')+'="true"><td>'+x.scope+'</td><td>'+x.text+'</td><td>'+x.surf+'</td><td class="r">'+x.r+'</td><td>'+x.tv+' on '+x.sv+'</td></tr>').join('')+
+    '</tbody></table>'
+  : '<p class="n" style="color:var(--success-text)">No combination below threshold.</p>');
+window.__sweep={rows,fails,warns};
+</script>
+</body></html>

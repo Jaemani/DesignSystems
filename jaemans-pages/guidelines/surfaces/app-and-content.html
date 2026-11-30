@@ -1,0 +1,338 @@
+<!-- @dsCard group="Surfaces" viewport="1240x900" name="App & content surfaces" subtitle="Settings, onboarding, palette, diff, feed, board, changelog, pricing, repo, billing." -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Surface archetypes II</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>body{margin:0;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary);width:1240px}
+.hd{padding:32px 40px 24px;border-bottom:1px solid var(--border-subtle)}
+.hd h1{font-size:var(--text-2xl);margin:0 0 8px}
+.hd p{margin:0;font-size:var(--text-sm);color:var(--text-muted);max-width:88ch;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr}
+.tile{padding:24px 32px 30px;border-right:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)}
+.tile:nth-child(2n){border-right:0}
+.th{display:flex;align-items:baseline;gap:9px;margin-bottom:14px;flex-wrap:wrap}
+.tn{font-family:var(--font-mono);font-size:10.5px;color:var(--accent-text)}
+.th b{font-size:15px;font-weight:500;letter-spacing:-.01em}
+.tw{font-size:11.5px;color:var(--text-muted);flex-basis:100%;line-height:1.5}
+.band{padding:9px 40px;background:var(--surface-3);border-bottom:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+</style></head><body>
+<div class="hd"><h1>Ten more template types</h1><p>Same rule as the first sheet: existing components and tokens only, no new colour. 07–12 are Console (product), 13–14 Editorial (content), 15–16 Console again.</p></div>
+<div class="band">Console · product surfaces</div>
+<div class="grid">
+
+<section class="tile">
+<div class="th"><span class="tn">07</span><b>Settings</b><span class="tw">A multi-section form. Label and description left, control right — the reference for the form layout that was previously undefined.</span></div>
+<div class="tb">
+<div class="jp-section" style="margin-bottom:20px">
+<div class="jp-section-head" data-rule="true" style="padding-bottom:10px;border-bottom:1px solid var(--border-subtle);margin-bottom:14px"><h3 class="jp-section-title" style="font-size:var(--text-md)">Workspace</h3></div>
+<div class="jp-setting-row" style="padding-bottom:14px">
+<div><div style="font-size:13px;margin-bottom:3px">Name</div><div style="font-size:11.5px;color:var(--text-muted);line-height:1.5">Shown in the sidebar and on invites.</div></div>
+<input class="jp-input" value="Jaeman’s Pages"></div>
+<div class="jp-setting-row" style="padding:14px 0">
+<div><div style="font-size:13px;margin-bottom:3px">Default region</div><div style="font-size:11.5px;color:var(--text-muted);line-height:1.5">New services deploy here first.</div></div>
+<span class="jp-select"><select class="jp-input"><option>icn1 · Seoul</option><option>nrt1 · Tokyo</option><option>iad1 · Virginia</option></select><span class="jp-select-caret"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5L6 7.5L9 4.5"></path></svg></span></span></div>
+</div>
+<div class="jp-section">
+<div class="jp-section-head" style="padding-bottom:10px;border-bottom:1px solid var(--border-subtle);margin-bottom:14px"><h3 class="jp-section-title" style="font-size:var(--text-md)">Notifications</h3></div>
+<div class="jp-setting-row" style="padding-bottom:12px">
+<div><div style="font-size:13px;margin-bottom:3px">Deploy failures</div><div style="font-size:11.5px;color:var(--text-muted);line-height:1.5">Email within one minute.</div></div>
+<label class="jp-switch"><input type="checkbox" checked><span class="jp-track"><span class="jp-thumb"></span></span></label></div>
+<div class="jp-setting-row" style="padding:12px 0">
+<div><div style="font-size:13px;margin-bottom:3px">Weekly digest</div><div style="font-size:11.5px;color:var(--text-muted);line-height:1.5">Monday, 09:00 KST.</div></div>
+<label class="jp-switch"><input type="checkbox"><span class="jp-track"><span class="jp-thumb"></span></span></label></div>
+<div style="display:flex;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)"><button class="jp-btn" data-variant="primary" data-size="sm">Save changes</button><button class="jp-btn" data-variant="ghost" data-size="sm">Discard</button></div>
+</div></div>
+</section>
+
+<section class="tile">
+<div class="th"><span class="tn">08</span><b>Onboarding wizard</b><span class="tw">Stepper plus inline validation. Done, current and pending are separated by one accent, no second colour.</span></div>
+<div class="tb">
+<div style="display:flex;align-items:center;gap:0;margin-bottom:22px">
+
+<div style="display:flex;align-items:center;gap:9px;flex:1">
+<span style="width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;background:var(--accent);color:var(--text-on-accent)">✓</span>
+<span style="font-size:12.5px;color:var(--text-primary)">Account</span>
+<span style="flex:1;height:1px;background:var(--border-subtle);margin:0 4px"></span>
+</div>
+<div style="display:flex;align-items:center;gap:9px;flex:1">
+<span style="width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;border:1px solid var(--accent);color:var(--accent-text)">2</span>
+<span style="font-size:12.5px;color:var(--text-primary)">Workspace</span>
+<span style="flex:1;height:1px;background:var(--border-subtle);margin:0 4px"></span>
+</div>
+<div style="display:flex;align-items:center;gap:9px;">
+<span style="width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;border:1px solid var(--border);color:var(--text-faint)">3</span>
+<span style="font-size:12.5px;color:var(--text-faint)">Deploy</span>
+
+</div>
+</div>
+<div style="font-family:var(--font-display);font-size:20px;font-weight:var(--display-weight);letter-spacing:var(--display-tracking);margin-bottom:6px">Name your workspace</div>
+<p style="font-size:13px;color:var(--text-muted);line-height:1.55;margin:0 0 18px;max-width:46ch">You can change this later. The slug becomes part of your deploy URLs.</p>
+<label style="display:block;font-size:11.5px;color:var(--text-muted);margin-bottom:5px">Workspace name</label><input class="jp-input" value="Pages" style="margin-bottom:12px">
+<label style="display:block;font-size:11.5px;color:var(--text-muted);margin-bottom:5px">Slug</label><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-family:var(--font-mono);font-size:12px;color:var(--text-faint)">jaeman.dev/</span><input class="jp-input" value="pages" style="flex:1"></div>
+<p style="font-size:11.5px;color:var(--success-text);margin:0 0 20px;display:flex;align-items:center;gap:6px"><i data-lucide="check"></i>Available</p>
+<div style="display:flex;gap:8px;padding-top:16px;border-top:1px solid var(--border)"><button class="jp-btn" data-variant="ghost" data-size="sm">Back</button><button class="jp-btn" data-variant="primary" data-size="sm" style="margin-left:auto">Continue</button></div></div>
+</section>
+
+<section class="tile">
+<div class="th"><span class="tn">09</span><b>Command palette</b><span class="tw">An overlay — the only screen where --overlay, shadow-3 and Kbd appear together. Click the field: ↑↓ ↵ Esc actually work.</span></div>
+<div class="tb" id="palette">
+<div style="position:relative;background:var(--canvas-inset);border-radius:var(--radius-card);padding:26px 22px;overflow:hidden">
+<div style="position:absolute;inset:0;background:var(--overlay)"></div>
+<div class="jp-card" style="position:relative;box-shadow:var(--shadow-3);border-color:var(--border-strong)">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border-subtle)">
+<i data-lucide="search" style="color:var(--text-faint)"></i>
+<input style="flex:1;background:none;border:0;outline:0;font-family:inherit;font-size:14px;color:var(--text-primary)" value="deploy">
+<kbd class="jp-kbd">esc</kbd></div>
+<div style="padding:6px">
+<div class="jp-sidenav-group" style="margin:6px 0 4px">Actions</div>
+<a class="jp-navitem" data-active="true" href="#"><i data-lucide="rocket"></i>Deploy api-gateway<kbd class="jp-kbd" style="margin-left:auto">↵</kbd></a>
+<a class="jp-navitem" href="#"><i data-lucide="history"></i>Rollback last deploy</a>
+<div class="jp-sidenav-group" style="margin:10px 0 4px">Services</div>
+<a class="jp-navitem" href="#"><i data-lucide="box"></i>worker-pool<span style="margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint)">icn1</span></a>
+<a class="jp-navitem" href="#"><i data-lucide="box"></i>edge-cache<span style="margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint)">icn1</span></a>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:10px;color:var(--text-faint)">
+<span><kbd class="jp-kbd">↑</kbd><kbd class="jp-kbd">↓</kbd> navigate</span><span><kbd class="jp-kbd">↵</kbd> run</span><span style="margin-left:auto;color:var(--text-muted)" data-palette-status>4 results</span></div>
+</div></div></div>
+</section>
+
+<section class="tile">
+<div class="th"><span class="tn">10</span><b>Diff · code review</b><span class="tw">Where the syntax add/del backgrounds are used, with an inline review comment.</span></div>
+<div class="tb">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:12px;flex-wrap:wrap">
+<span class="jp-badge" data-tone="accent">#412</span>
+<span style="font-size:13.5px">Move invalidation to the write path</span>
+<span class="jp-badge" data-tone="success" style="margin-left:auto"><i class="jp-dot"></i>Approved</span></div>
+<div style="display:flex;gap:14px;margin-bottom:12px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">
+<span>3 files</span><span style="color:var(--success-text)">+128</span><span style="color:var(--danger-text)">−41</span><span style="margin-left:auto">2 comments</span></div>
+<div class="jp-code"><div class="jp-code-head"><i data-lucide="file-code" style="width:12px;height:12px"></i>store/write.go<span style="margin-left:auto"><span style="color:var(--success-text)">+12</span> <span style="color:var(--danger-text)">−4</span></span></div>
+<pre><code><span class="jp-code-line" data-line="41"><span class="tok-k">func</span> <span class="tok-f">(s *Store)</span> <span class="tok-f">Write</span><span class="tok-p">(</span><span class="tok-f">b</span> <span class="tok-f">Batch</span><span class="tok-p">) {</span></span>
+<span class="jp-code-line" data-line="42" data-del="true">  <span class="tok-f">s</span><span class="tok-p">.</span><span class="tok-f">cache</span><span class="tok-p">.</span><span class="tok-f">Invalidate</span><span class="tok-p">()</span> <span class="tok-c">// on read</span></span>
+<span class="jp-code-line" data-line="42" data-add="true">  <span class="tok-k">defer</span> <span class="tok-f">s</span><span class="tok-p">.</span><span class="tok-f">cache</span><span class="tok-p">.</span><span class="tok-f">Evict</span><span class="tok-p">(</span><span class="tok-f">b</span><span class="tok-p">.</span><span class="tok-f">Keys</span><span class="tok-p">())</span></span>
+<span class="jp-code-line" data-line="43" data-add="true">  <span class="tok-f">s</span><span class="tok-p">.</span><span class="tok-f">clock</span><span class="tok-p">.</span><span class="tok-f">Tick</span><span class="tok-p">(</span><span class="tok-n">1</span><span class="tok-p">)</span></span>
+<span class="jp-code-line" data-line="44">  <span class="tok-k">return</span> <span class="tok-f">s</span><span class="tok-p">.</span><span class="tok-f">commit</span><span class="tok-p">(</span><span class="tok-f">b</span><span class="tok-p">)</span></span></code></pre></div>
+<div class="jp-card" style="margin-top:10px"><div class="jp-card-body" style="padding:12px 14px">
+<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><span style="font-size:12.5px;color:var(--text-primary)">sora</span><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint)">line 42</span></div>
+<p style="font-size:12.5px;line-height:1.55;color:var(--text-secondary);margin:0">Evict is async — does the deferred call still run before the response is written?</p>
+</div></div></div>
+</section>
+
+<section class="tile">
+<div class="th"><span class="tn">11</span><b>Activity feed</b><span class="tw">Unread is an accent-quiet row background; the icon chips take the semantic quiet fills.</span></div>
+<div class="tb">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+<div class="jp-tabs" data-variant="pill"><button class="jp-tab" data-active="true">All</button><button class="jp-tab">Deploys</button><button class="jp-tab">Alerts</button></div>
+<button class="jp-btn" data-variant="ghost" data-size="sm" style="margin-left:auto">Mark all read</button></div>
+
+<div style="display:flex;gap:11px;padding:11px 12px;margin:0 -12px;border-top:1px solid var(--border-subtle);background:var(--accent-quiet)">
+<span style="width:26px;height:26px;flex:none;border-radius:var(--radius-chip);display:grid;place-items:center;background:var(--accent-quiet);color:var(--accent-text)"><i data-lucide="rocket" style="width:13px;height:13px"></i></span>
+<div style="min-width:0"><div style="font-size:12.5px;color:var(--text-primary);line-height:1.4">api-gateway deployed</div>
+<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);margin-top:3px">sora · 2m ago</div></div>
+<span style="width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:auto;align-self:center;flex:none"></span>
+</div>
+<div style="display:flex;gap:11px;padding:11px 12px;margin:0 -12px;border-top:1px solid var(--border-subtle);background:var(--accent-quiet)">
+<span style="width:26px;height:26px;flex:none;border-radius:var(--radius-chip);display:grid;place-items:center;background:var(--warning-quiet);color:var(--warning-text)"><i data-lucide="triangle-alert" style="width:13px;height:13px"></i></span>
+<div style="min-width:0"><div style="font-size:12.5px;color:var(--text-primary);line-height:1.4">edge-cache served stale entries</div>
+<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);margin-top:3px">system · 14m ago</div></div>
+<span style="width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:auto;align-self:center;flex:none"></span>
+</div>
+<div style="display:flex;gap:11px;padding:11px 12px;margin:0 -12px;border-top:1px solid var(--border-subtle);">
+<span style="width:26px;height:26px;flex:none;border-radius:var(--radius-chip);display:grid;place-items:center;background:var(--success-quiet);color:var(--success-text)"><i data-lucide="circle-check" style="width:13px;height:13px"></i></span>
+<div style="min-width:0"><div style="font-size:12.5px;color:var(--text-primary);line-height:1.4">Build #1284 passed</div>
+<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);margin-top:3px">ci · 1h ago</div></div>
+
+</div>
+<div style="display:flex;gap:11px;padding:11px 12px;margin:0 -12px;border-top:1px solid var(--border-subtle);">
+<span style="width:26px;height:26px;flex:none;border-radius:var(--radius-chip);display:grid;place-items:center;background:var(--surface-2);color:var(--text-muted)"><i data-lucide="user-plus" style="width:13px;height:13px"></i></span>
+<div style="min-width:0"><div style="font-size:12.5px;color:var(--text-primary);line-height:1.4">minjun accepted an invite</div>
+<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);margin-top:3px">system · 3h ago</div></div>
+
+</div>
+<div style="display:flex;gap:11px;padding:11px 12px;margin:0 -12px;border-top:1px solid var(--border-subtle);">
+<span style="width:26px;height:26px;flex:none;border-radius:var(--radius-chip);display:grid;place-items:center;background:var(--surface-2);color:var(--text-muted)"><i data-lucide="git-merge" style="width:13px;height:13px"></i></span>
+<div style="min-width:0"><div style="font-size:12.5px;color:var(--text-primary);line-height:1.4">#412 merged into main</div>
+<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);margin-top:3px">sora · 5h ago</div></div>
+
+</div></div>
+</section>
+
+<section class="tile">
+<div class="th"><span class="tn">12</span><b>Board</b><span class="tw">Kanban — the card at its smallest useful size. Padding drops and only a badge survives.</span></div>
+<div class="tb">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+
+<div>
+<div style="display:flex;align-items:center;gap:7px;padding:0 2px 9px"><span style="font-family:var(--font-label);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">Backlog</span><span style="font-family:var(--font-mono);font-size:10px;color:var(--text-faint)">3</span></div>
+<div class="jp-card" style="margin-bottom:8px"><div class="jp-card-body" style="padding:11px 12px">
+<div style="font-size:12.5px;line-height:1.4;color:var(--text-primary);margin-bottom:8px">Retry budget per route</div>
+<div style="display:flex;align-items:center;gap:6px">
+<span class="jp-badge" data-tone="neutral" style="font-size:9.5px">P2</span>
+<span style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text-faint)">JM</span></div>
+</div></div><div class="jp-card" style="margin-bottom:8px"><div class="jp-card-body" style="padding:11px 12px">
+<div style="font-size:12.5px;line-height:1.4;color:var(--text-primary);margin-bottom:8px">Trace sampling</div>
+<div style="display:flex;align-items:center;gap:6px">
+<span class="jp-badge" data-tone="neutral" style="font-size:9.5px">P1</span>
+<span style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text-faint)">JM</span></div>
+</div></div><div class="jp-card" style="margin-bottom:8px"><div class="jp-card-body" style="padding:11px 12px">
+<div style="font-size:12.5px;line-height:1.4;color:var(--text-primary);margin-bottom:8px">Cold-start audit</div>
+<div style="display:flex;align-items:center;gap:6px">
+<span class="jp-badge" data-tone="neutral" style="font-size:9.5px">P0</span>
+<span style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text-faint)">JM</span></div>
+</div></div>
+</div>
+<div>
+<div style="display:flex;align-items:center;gap:7px;padding:0 2px 9px"><span style="font-family:var(--font-label);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">In progress</span><span style="font-family:var(--font-mono);font-size:10px;color:var(--text-faint)">2</span></div>
+<div class="jp-card" style="margin-bottom:8px"><div class="jp-card-body" style="padding:11px 12px">
+<div style="font-size:12.5px;line-height:1.4;color:var(--text-primary);margin-bottom:8px">CRDT merge fuzzing</div>
+<div style="display:flex;align-items:center;gap:6px">
+<span class="jp-badge" data-tone="accent" style="font-size:9.5px">P1</span>
+<span style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text-faint)">JM</span></div>
+</div></div><div class="jp-card" style="margin-bottom:8px"><div class="jp-card-body" style="padding:11px 12px">
+<div style="font-size:12.5px;line-height:1.4;color:var(--text-primary);margin-bottom:8px">Docs: token roles</div>
+<div style="display:flex;align-items:center;gap:6px">
+<span class="jp-badge" data-tone="warning" style="font-size:9.5px">P0</span>
+<span style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text-faint)">JM</span></div>
+</div></div>
+</div>
+<div>
+<div style="display:flex;align-items:center;gap:7px;padding:0 2px 9px"><span style="font-family:var(--font-label);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">Shipped</span><span style="font-family:var(--font-mono);font-size:10px;color:var(--text-faint)">2</span></div>
+<div class="jp-card" style="margin-bottom:8px"><div class="jp-card-body" style="padding:11px 12px">
+<div style="font-size:12.5px;line-height:1.4;color:var(--text-primary);margin-bottom:8px">Edge cache rewrite</div>
+<div style="display:flex;align-items:center;gap:6px">
+<span class="jp-badge" data-tone="success" style="font-size:9.5px">P0</span>
+<span style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text-faint)">JM</span></div>
+</div></div><div class="jp-card" style="margin-bottom:8px"><div class="jp-card-body" style="padding:11px 12px">
+<div style="font-size:12.5px;line-height:1.4;color:var(--text-primary);margin-bottom:8px">Deploy console v2</div>
+<div style="display:flex;align-items:center;gap:6px">
+<span class="jp-badge" data-tone="success" style="font-size:9.5px">P2</span>
+<span style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--text-faint)">JM</span></div>
+</div></div>
+</div>
+</div></div>
+</section>
+</div>
+<div class="band">Editorial · content surfaces</div>
+<div class="grid">
+
+<section class="tile" data-mode="editorial">
+<div class="th"><span class="tn">13</span><b>Changelog</b><span class="tw">A version rail and serif titles — the form that sits between documentation and a blog.</span></div>
+<div class="tb">
+
+<article style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:22px;padding:0 0 20px;">
+<div><div style="font-family:var(--font-mono);font-size:12px;color:var(--accent-text)">2.1.0</div>
+<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);margin-top:4px">August 2026</div>
+<span class="jp-badge" data-tone="neutral" style="margin-top:8px;font-size:9.5px">minor</span></div>
+<div><h3 style="font-family:var(--font-serif);font-size:21px;font-weight:500;letter-spacing:-.01em;margin:0 0 7px">Radius roles</h3>
+<p style="font-size:14.5px;line-height:1.65;color:var(--text-secondary);margin:0;max-width:52ch">Components now read radius roles instead of the raw scale, so Editorial squares every corner including tooltips and key caps.</p></div>
+</article>
+<article style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:22px;padding:20px 0 20px;border-top:1px solid var(--border-subtle)">
+<div><div style="font-family:var(--font-mono);font-size:12px;color:var(--accent-text)">2.0.0</div>
+<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);margin-top:4px">July 2026</div>
+<span class="jp-badge" data-tone="accent" style="margin-top:8px;font-size:9.5px">major</span></div>
+<div><h3 style="font-family:var(--font-serif);font-size:21px;font-weight:500;letter-spacing:-.01em;margin:0 0 7px">Brand variants</h3>
+<p style="font-size:14.5px;line-height:1.65;color:var(--text-secondary);margin:0;max-width:52ch">A brand is now an accent family and nothing else. Five ship; adding one is six hue values.</p></div>
+</article>
+<article style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:22px;padding:20px 0 20px;border-top:1px solid var(--border-subtle)">
+<div><div style="font-family:var(--font-mono);font-size:12px;color:var(--accent-text)">1.4.0</div>
+<div style="font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);margin-top:4px">June 2026</div>
+<span class="jp-badge" data-tone="neutral" style="margin-top:8px;font-size:9.5px">minor</span></div>
+<div><h3 style="font-family:var(--font-serif);font-size:21px;font-weight:500;letter-spacing:-.01em;margin:0 0 7px">Layout tier</h3>
+<p style="font-size:14.5px;line-height:1.65;color:var(--text-secondary);margin:0;max-width:52ch">PageHeader, Section, Collection, Figure, EmptyState and Pagination.</p></div>
+</article></div>
+</section>
+
+<section class="tile" data-mode="editorial">
+<div class="th"><span class="tn">14</span><b>Pricing</b><span class="tw">Three columns compared. Subgrid aligns every internal row whether a card carries the flag or not. The emphasis is a mono label and a rule, not a filled chip.</span></div>
+<div class="tb">
+<div class="jp-plans">
+<div class="jp-plan">
+<div class="jp-plan-flag"></div>
+<div class="jp-plan-name">Solo</div>
+<div class="jp-plan-price">$0</div>
+<div class="jp-plan-unit"></div>
+<p class="jp-plan-body">For one person and one project.</p>
+<div class="jp-plan-action"><button class="jp-btn" data-variant="secondary" data-size="sm">Start</button></div>
+<div class="jp-plan-features"><div><i data-lucide="check" style="width:12px;height:12px"></i>1 workspace</div><div><i data-lucide="check" style="width:12px;height:12px"></i>2 services</div><div><i data-lucide="check" style="width:12px;height:12px"></i>Community support</div></div>
+</div><div class="jp-plan" data-featured="true">
+<div class="jp-plan-flag">Most chosen</div>
+<div class="jp-plan-name">Team</div>
+<div class="jp-plan-price">$24</div>
+<div class="jp-plan-unit">per member / month</div>
+<p class="jp-plan-body">Everything you need to ship together.</p>
+<div class="jp-plan-action"><button class="jp-btn" data-variant="primary" data-size="sm">Start</button></div>
+<div class="jp-plan-features"><div><i data-lucide="check" style="width:12px;height:12px"></i>Unlimited workspaces</div><div><i data-lucide="check" style="width:12px;height:12px"></i>Preview deploys</div><div><i data-lucide="check" style="width:12px;height:12px"></i>Audit log</div><div><i data-lucide="check" style="width:12px;height:12px"></i>Priority support</div></div>
+</div><div class="jp-plan">
+<div class="jp-plan-flag"></div>
+<div class="jp-plan-name">Self-host</div>
+<div class="jp-plan-price">Custom</div>
+<div class="jp-plan-unit"></div>
+<p class="jp-plan-body">Run it on your own infrastructure.</p>
+<div class="jp-plan-action"><button class="jp-btn" data-variant="secondary" data-size="sm">Contact</button></div>
+<div class="jp-plan-features"><div><i data-lucide="check" style="width:12px;height:12px"></i>Air-gapped install</div><div><i data-lucide="check" style="width:12px;height:12px"></i>SSO / SAML</div><div><i data-lucide="check" style="width:12px;height:12px"></i>Dedicated support</div></div>
+</div>
+</div></div>
+</div></div>
+</section>
+</div>
+<div class="band">Console · developer surfaces</div>
+<div class="grid">
+
+<section class="tile">
+<div class="th"><span class="tn">15</span><b>File tree · repo</b><span class="tw">A tree and a code viewer. Indented navitems, verbatim mono filenames.</span></div>
+<div class="tb">
+<div style="display:grid;grid-template-columns:186px minmax(0,1fr);gap:14px">
+<div>
+<div style="display:flex;align-items:center;gap:7px;margin-bottom:8px"><i data-lucide="git-branch" style="width:12px;height:12px;color:var(--text-faint)"></i><span style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">main</span></div>
+<a class="jp-navitem" href="#" style="padding-left:8px"><i data-lucide="folder" style="width:13px;height:13px;color:var(--text-muted)"></i><span style="font-family:var(--font-mono);font-size:11.5px">tokens</span></a><a class="jp-navitem" href="#" style="padding-left:22px"><i data-lucide="file-text" style="width:13px;height:13px;"></i><span style="font-family:var(--font-mono);font-size:11.5px">semantic.css</span></a><a class="jp-navitem" data-active="true" href="#" style="padding-left:22px"><i data-lucide="file-text" style="width:13px;height:13px;"></i><span style="font-family:var(--font-mono);font-size:11.5px">brands.css</span></a><a class="jp-navitem" href="#" style="padding-left:8px"><i data-lucide="folder" style="width:13px;height:13px;color:var(--text-muted)"></i><span style="font-family:var(--font-mono);font-size:11.5px">components</span></a><a class="jp-navitem" href="#" style="padding-left:22px"><i data-lucide="file-text" style="width:13px;height:13px;"></i><span style="font-family:var(--font-mono);font-size:11.5px">layout.css</span></a><a class="jp-navitem" href="#" style="padding-left:8px"><i data-lucide="file-text" style="width:13px;height:13px;"></i><span style="font-family:var(--font-mono);font-size:11.5px">styles.css</span></a><a class="jp-navitem" href="#" style="padding-left:8px"><i data-lucide="file-text" style="width:13px;height:13px;"></i><span style="font-family:var(--font-mono);font-size:11.5px">readme.md</span></a>
+</div>
+<div class="jp-code"><div class="jp-code-head">brands.css<span style="margin-left:auto;color:var(--text-faint)">128 lines · 4.1 KB</span></div>
+<pre><code><span class="jp-code-line" data-line="1"><span class="tok-c">/* Brand variants. */</span></span>
+<span class="jp-code-line" data-line="2"><span class="tok-p">[</span><span class="tok-f">data-brand</span><span class="tok-p">=</span><span class="tok-s">"indigo"</span><span class="tok-p">] {</span></span>
+<span class="jp-code-line" data-line="3">  <span class="tok-k">--accent</span><span class="tok-p">:</span> <span class="tok-n">#5B6FC9</span><span class="tok-p">;</span></span>
+<span class="jp-code-line" data-line="4">  <span class="tok-k">--accent-text</span><span class="tok-p">:</span> <span class="tok-n">#94A4E8</span><span class="tok-p">;</span></span>
+<span class="jp-code-line" data-line="5"><span class="tok-p">}</span></span></code></pre></div>
+</div></div>
+</section>
+
+<section class="tile">
+<div class="th"><span class="tn">16</span><b>Billing · invoices</b><span class="tw">Numbers right-aligned, state in a callout. A screen about money should carry the least decoration of any.</span></div>
+<div class="tb">
+<div class="jp-cols" data-cols="2" style="margin-bottom:14px">
+<div class="jp-stat"><span class="jp-stat-label">Current period</span><span class="jp-stat-value">$312</span><span class="jp-stat-foot">renews 1 Sep</span></div>
+<div class="jp-stat"><span class="jp-stat-label">Seats</span><span class="jp-stat-value">13<span style="font-size:var(--text-md);color:var(--text-muted)"> / 20</span></span><span class="jp-stat-foot">$24 per seat</span></div>
+</div>
+<div class="jp-callout" data-tone="warning" style="margin-bottom:14px"><span class="jp-callout-icon"><i data-lucide="credit-card"></i></span><div><div class="jp-callout-title">Card expires next month</div><p class="jp-callout-body">Visa ending 4021. Update it before 1 September to avoid a failed charge.</p></div></div>
+<table class="jp-table"><thead><tr><th>Invoice</th><th>Period</th><th data-numeric="true">Amount</th><th data-numeric="true"></th></tr></thead>
+<tbody><tr><td><code style="font-size:11px">INV-0114</code></td><td>Aug 2026</td><td data-numeric="true">$312</td><td data-numeric="true"><a href="#" style="font-size:12px;color:var(--link)">PDF</a></td></tr><tr><td><code style="font-size:11px">INV-0113</code></td><td>Jul 2026</td><td data-numeric="true">$288</td><td data-numeric="true"><a href="#" style="font-size:12px;color:var(--link)">PDF</a></td></tr><tr><td><code style="font-size:11px">INV-0112</code></td><td>Jun 2026</td><td data-numeric="true">$288</td><td data-numeric="true"><a href="#" style="font-size:12px;color:var(--link)">PDF</a></td></tr></tbody></table></div>
+</section>
+</div>
+<script>
+window.addEventListener('load',()=>lucide.createIcons({attrs:{'stroke-width':1.5,width:15,height:15}}));
+/* The palette tile is a real control, not a picture of one: ↑↓ move the selection,
+   ↵ runs it, Esc clears. Scoped to the tile so the rest of the sheet still scrolls. */
+(function(){
+  const scope=document.querySelector('#palette');
+  if(!scope)return;
+  const items=[...scope.querySelectorAll('.jp-navitem')];
+  const input=scope.querySelector('input');
+  const out=scope.querySelector('[data-palette-status]');
+  let i=items.findIndex(el=>el.dataset.active==='true');
+  if(i<0)i=0;
+  const paint=()=>items.forEach((el,n)=>{n===i?el.setAttribute('data-active','true'):el.removeAttribute('data-active')});
+  const say=(t)=>{if(out)out.textContent=t};
+  const name=(el)=>el.textContent.replace(/[↵]/g,'').trim();
+  const move=(d)=>{i=(i+d+items.length)%items.length;paint();say(name(items[i]))};
+  function onKey(e){
+    if(e.key==='ArrowDown'){e.preventDefault();move(1)}
+    else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}
+    else if(e.key==='Enter'){e.preventDefault();say('Ran · '+name(items[i]))}
+    else if(e.key==='Escape'){e.preventDefault();if(input){input.value='';input.blur()}say('Cleared')}
+  }
+  /* Bound once, on the scope — the input's events bubble here, so binding both would
+     move the selection two rows per press. */
+  scope.addEventListener('keydown',onKey);
+  scope.setAttribute('tabindex','0');
+  items.forEach((el,n)=>{el.addEventListener('mouseenter',()=>{i=n;paint()});el.addEventListener('click',e=>{e.preventDefault();i=n;paint();say('Ran · '+name(el))})});
+  paint();
+})();
+</script>
+</body></html>

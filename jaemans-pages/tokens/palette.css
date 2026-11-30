@@ -1,0 +1,28 @@
+/* Raw palette. Never reference these directly in components — use semantic.css aliases. */
+:root{
+/* Navy — the spine of the system. Cool, blue-cast, never neutral grey. */
+--navy-1000:#080E15;--navy-950:#0A121A;--navy-900:#0E1621;--navy-850:#121C28;--navy-800:#16212E;
+--navy-750:#1B2735;--navy-700:#22303F;--navy-650:#2A3949;--navy-600:#334455;
+
+/* Cool greys — text and lines on navy, surfaces in light mode. */
+--slate-500:#5E7387;--slate-450:#6E8397;--slate-400:#7C8EA1;--slate-300:#9BAABA;--slate-250:#B2BECB;
+--slate-200:#C6D0DA;--slate-150:#DBE2E9;--slate-100:#E9EEF3;--slate-50:#F4F7F9;--white:#FFFFFF;
+
+/* Steel-cyan — the Console accent. Chosen value is --steel-500. */
+--steel-200:#C3DDE7;--steel-300:#8FC2D4;--steel-400:#6FAAC0;--steel-500:#5497B1;
+--steel-600:#3D7B94;--steel-700:#2C6C86;--steel-800:#20586E;--steel-900:#173F50;
+
+/* Copper — the Editorial accent. */
+--copper-300:#EEC098;--copper-400:#E0A468;--copper-500:#C98748;--copper-600:#9A5820;--copper-700:#7A4517;
+
+/* Warm neutrals — Editorial text on navy, and Editorial paper in light mode. */
+--warm-50:#FBF8F3;--warm-100:#F4EFE7;--warm-200:#E6DFD3;--warm-300:#CFC6B8;--warm-400:#C4BCAF;
+--warm-500:#A79E92;--warm-550:#8E8578;--warm-600:#6E655A;--warm-650:#665D52;--warm-700:#57503F;--warm-900:#171310;
+
+/* Semantic hues — muted on purpose; they signal, they don't shout. */
+--green-400:#5FBF9E;--green-500:#3E9E80;--green-700:#12876A;
+--amber-400:#E0B65C;--amber-500:#C99A38;--amber-700:#8A650E;
+--gold-400:#E3C558;--gold-500:#C9A227;
+--red-400:#E08A80;--red-500:#CE6A5F;--red-700:#B23F34;
+--violet-400:#9B8FD6;--violet-700:#5B4FA8;
+}

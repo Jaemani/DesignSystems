@@ -1,0 +1,42 @@
+/* Density candidates — one attribute sets the type ramp AND the spacing roles together,
+   so size and air never drift apart.
+
+     <html data-density="tight">     data first: ops consoles, logs, 300-row tables
+     <html data-density="balanced">  the default recommendation for a personal app
+     <html data-density="airy">      a screen read more than scanned: briefings, settings, blog admin
+
+   No attribute = the original Console values (kept for compatibility).
+   Editorial mode ignores these; it has its own comfortable/compact pair in typography.css.
+
+   The three were set against real Korean + English content (guidelines/ko-en-candidates.html).
+   Each step of the ramp is ≥ 1px apart at the small end, so two adjacent roles can never be
+   confused; each candidate's smallest size is ≥ 11.5px, the Hangul floor. */
+
+[data-density="tight"]{
+--text-2xs:11.5px;--text-xs:12px;--text-sm:13px;--text-base:14px;--text-md:15px;
+--text-lg:17px;--text-xl:20px;--text-2xl:24px;
+--control-height-sm:28px;--control-height:32px;--control-height-lg:38px;--control-pad-x:12px;
+--card-pad:16px;--section-gap:24px;--page-pad-x:24px;--page-pad-y:24px;
+--stack-tight:6px;--stack:12px;--stack-loose:20px;
+--row-pad-y:6px;--nav-item-height:28px;
+}
+[data-density="balanced"]{
+--text-2xs:12px;--text-xs:13px;--text-sm:14px;--text-base:15px;--text-md:16px;
+--text-lg:18px;--text-xl:22px;--text-2xl:26px;
+--control-height-sm:30px;--control-height:36px;--control-height-lg:42px;--control-pad-x:14px;
+--card-pad:20px;--section-gap:36px;--page-pad-x:32px;--page-pad-y:32px;
+--stack-tight:8px;--stack:16px;--stack-loose:28px;
+--row-pad-y:9px;--nav-item-height:32px;
+}
+[data-density="airy"]{
+--text-2xs:12.5px;--text-xs:13.5px;--text-sm:15px;--text-base:16px;--text-md:17px;
+--text-lg:20px;--text-xl:24px;--text-2xl:30px;
+--control-height-sm:32px;--control-height:40px;--control-height-lg:46px;--control-pad-x:18px;
+--card-pad:24px;--section-gap:48px;--page-pad-x:40px;--page-pad-y:40px;
+--stack-tight:12px;--stack:20px;--stack-loose:36px;
+--row-pad-y:12px;--nav-item-height:36px;
+}
+/* Phones: whatever the candidate, tap targets and the floor from breakpoints.css win. */
+@media (max-width:720px){
+[data-density]{--page-pad-x:20px}
+}

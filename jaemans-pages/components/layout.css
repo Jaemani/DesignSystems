@@ -1,0 +1,255 @@
+/* Layout tier — page-level structure. Everything here reads density roles so Console and Editorial
+   stay consistent without a single override at the page level. */
+
+/* Page ------------------------------------------------------------------ */
+.jp-page{padding:var(--page-pad-y) var(--page-pad-x);margin:0 auto;width:100%}
+.jp-page[data-width="prose"]{max-width:calc(var(--prose-max) + var(--page-pad-x) * 2)}
+.jp-page[data-width="content"]{max-width:calc(var(--content-max) + var(--page-pad-x) * 2)}
+.jp-page[data-width="full"]{max-width:none}
+
+/* PageHeader ------------------------------------------------------------ */
+.jp-pagehead{display:flex;align-items:flex-end;gap:var(--space-6);margin-bottom:var(--stack-loose)}
+.jp-pagehead-main{min-width:0}
+.jp-pagehead-eyebrow{font-family:var(--font-label);font-size:var(--text-2xs);font-weight:var(--weight-regular);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--text-muted);margin-bottom:var(--space-3)}
+.jp-pagehead-title{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);line-height:var(--leading-tight);color:var(--text-primary);margin:0}
+.jp-pagehead[data-size="sm"] .jp-pagehead-title{font-size:var(--text-2xl)}
+.jp-pagehead[data-size="md"] .jp-pagehead-title{font-size:var(--text-3xl)}
+.jp-pagehead[data-size="lg"] .jp-pagehead-title{font-size:var(--text-4xl)}
+.jp-pagehead-title em{font-style:var(--emphasis-style);font-weight:var(--emphasis-weight);color:var(--accent-emphasis)}
+.jp-pagehead-lede{margin:var(--space-4) 0 0;font-size:var(--text-md);line-height:var(--leading-relaxed);color:var(--text-secondary);max-width:var(--measure-narrow);text-wrap:pretty}
+.jp-pagehead-aside{margin-left:auto;display:flex;align-items:center;gap:var(--space-2);flex:none}
+.jp-pagehead-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);margin-top:var(--space-4);font-size:var(--text-xs);color:var(--text-muted)}
+.jp-pagehead-meta i{font-style:normal;color:var(--text-faint)} /* jp-allow faint-text — meta separator */
+.jp-pagehead[data-divider="true"]{padding-bottom:var(--stack);border-bottom:var(--rule-width) solid var(--border-subtle)}
+
+/* Section --------------------------------------------------------------- */
+.jp-section{margin-bottom:var(--section-gap)}
+.jp-section:last-child{margin-bottom:0}
+.jp-section-head{display:flex;align-items:baseline;gap:var(--space-3);margin-bottom:var(--stack)}
+.jp-section-index{font-family:var(--font-label);font-size:var(--text-xs);color:var(--accent-text);flex:none}
+.jp-section-title{font-family:var(--font-display);font-size:var(--text-xl);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);color:var(--text-primary);margin:0}
+.jp-section[data-size="sm"] .jp-section-title{font-size:var(--text-lg)}
+.jp-section[data-size="lg"] .jp-section-title{font-size:var(--text-2xl)}
+.jp-section-aside{margin-left:auto;display:flex;align-items:center;gap:var(--space-2)}
+.jp-section-lede{margin:calc(var(--stack) * -1 + var(--space-1)) 0 var(--stack);font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--text-muted);max-width:var(--measure-narrow)}
+.jp-section[data-rule="true"] .jp-section-head{padding-bottom:var(--space-3);border-bottom:var(--rule-width) solid var(--border-subtle)}
+
+/* Figure ---------------------------------------------------------------- */
+.jp-figure{margin:0 0 var(--stack-loose)}
+.jp-figure-frame{position:relative;overflow:hidden;background:var(--surface-3);border:var(--border-width) solid var(--border-subtle);border-radius:var(--radius-media)}
+.jp-figure-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.jp-figure[data-bleed="true"]{margin-left:calc(var(--page-pad-x) * -1);margin-right:calc(var(--page-pad-x) * -1)}
+.jp-figure[data-bleed="true"] .jp-figure-frame{border-left:0;border-right:0;border-radius:0}
+.jp-figure-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-faint);gap:var(--space-2)} /* jp-allow faint-text — empty Figure label */
+.jp-figure-empty span{display:grid;justify-items:center;gap:var(--space-2);font-family:var(--font-label);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase}
+.jp-figure figcaption{margin-top:var(--space-2-5);font-size:var(--text-xs);line-height:var(--leading-normal);color:var(--text-muted);max-width:var(--measure-caption)}
+
+/* Collection ------------------------------------------------------------ */
+.jp-collection-meta{display:flex;gap:var(--space-3);margin-bottom:var(--stack);font-size:var(--text-xs);color:var(--text-muted)}
+.jp-collection-meta i{font-style:normal;color:var(--text-faint)} /* jp-allow faint-text — meta separator */
+
+/* ledger */
+.jp-ledger-group{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--space-6);padding:var(--space-4) 0;border-top:var(--rule-width) solid var(--border-subtle)}
+.jp-ledger-key{font-family:var(--font-label);font-size:var(--text-xs);color:var(--text-muted);padding-top:var(--space-3)}
+.jp-ledger-item{display:grid;grid-template-columns:58px minmax(0,1fr) auto auto;gap:var(--space-5);align-items:baseline;padding:var(--space-2-5) var(--space-3);margin:0 calc(var(--space-3) * -1);border-radius:var(--radius-chip);text-decoration:none;transition:var(--transition-color)}
+.jp-ledger-item:hover{background:var(--surface-1)}
+.jp-ledger-item>span{min-width:0}
+.jp-ledger-date,.jp-ledger-kind,.jp-ledger-meta{font-family:var(--font-label);font-size:var(--text-xs);color:var(--text-muted);white-space:nowrap}
+.jp-ledger-kind{width:90px}
+.jp-ledger-meta{width:66px;text-align:right}
+.jp-ledger-title{font-size:var(--text-md);color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jp-collection[data-density="dense"] .jp-ledger-item{padding-top:var(--space-2);padding-bottom:var(--space-2)}
+
+/* plates */
+.jp-plates{display:grid;grid-template-columns:repeat(var(--plate-cols,2),minmax(0,1fr));gap:var(--stack-loose) var(--space-7)}
+.jp-plate{display:block;color:inherit;text-decoration:none}
+.jp-plate .jp-figure{margin-bottom:var(--space-4)}
+.jp-plate-head{display:flex;align-items:baseline;gap:var(--space-3)}
+.jp-plate-title{font-family:var(--font-display);font-size:var(--text-xl);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);color:var(--text-primary)}
+.jp-plate-key{margin-left:auto;font-family:var(--font-label);font-size:var(--text-xs);color:var(--text-muted);flex:none}
+.jp-plate-desc{margin:var(--space-2) 0 0;font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--text-muted);max-width:var(--measure-caption)}
+.jp-plate-foot{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-3-5);flex-wrap:wrap}
+.jp-plate-foot .jp-ledger-kind{width:auto}
+.jp-plate:hover .jp-figure-frame{border-color:var(--border-strong)}
+
+/* deck */
+.jp-deck{position:relative}
+.jp-deck-item{display:block;position:relative;background:var(--surface-1);border:var(--border-width) solid var(--border);border-radius:var(--radius-card);color:inherit;text-decoration:none;padding:var(--space-6) var(--space-8) var(--space-7);margin-top:-26px;box-shadow:0 -12px 28px -20px rgba(0,0,0,.9);transition:transform var(--duration-fast) var(--ease-out),border-color var(--duration-fast) ease} /* jp-allow raw-color — mask alpha, not a colour */
+.jp-deck-item:first-child{margin-top:0;padding:var(--space-7) var(--space-8) var(--space-8)}
+.jp-deck-item:hover{border-color:var(--border-strong);transform:translateY(-3px)}
+.jp-deck-head{display:flex;align-items:baseline;gap:var(--space-4);margin-bottom:var(--space-2-5)}
+.jp-deck-item:first-child .jp-deck-head{margin-bottom:var(--space-3-5)}
+.jp-deck-index{font-family:var(--font-label);font-size:var(--text-xs);color:var(--accent-text);flex:none}
+.jp-deck-title{font-family:var(--font-display);font-size:var(--text-xl);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);color:var(--text-primary)}
+.jp-deck-item:first-child .jp-deck-title{font-size:var(--text-2xl)}
+.jp-deck-key{margin-left:auto;font-family:var(--font-label);font-size:var(--text-xs);color:var(--text-muted);flex:none}
+.jp-deck-desc{margin:0;font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--text-muted);max-width:58ch}
+.jp-deck-item:first-child .jp-deck-desc{font-size:var(--text-md);line-height:var(--leading-loose);color:var(--text-secondary);max-width:var(--measure-narrow)}
+.jp-deck-foot{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-4)}
+
+/* Product top bar -------------------------------------------------------
+   A breadcrumb and a right-aligned control group. The breadcrumb is what yields on a
+   phone: the mobile bar already says where you are. */
+.jp-topbar{display:flex;align-items:center;gap:var(--space-4);height:52px;padding:0 var(--space-5);border-bottom:var(--rule-width) solid var(--border-subtle);background:var(--canvas)}
+.jp-topbar-crumbs{min-width:0;overflow:hidden}
+@media (max-width:720px){
+.jp-topbar{gap:var(--space-2);padding:0 var(--space-4)}
+.jp-topbar-crumbs{display:none}
+}
+
+/* Case-study sections ---------------------------------------------------
+   The numbered rail collapses on a phone; the number becomes a label above the body
+   rather than a column beside it. minmax(0,1fr) because a bare 1fr keeps its
+   min-content floor and one long heading pushes the column past the edge. */
+.jp-cs-section{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--space-8);margin-top:var(--space-14)}
+.jp-cs-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:var(--rule-width) solid var(--border);margin-bottom:var(--space-6)}
+.jp-cs-results>*+*{border-left:var(--rule-width) solid var(--border)}
+@media (max-width:720px){
+.jp-cs-section{grid-template-columns:minmax(0,1fr);gap:var(--space-3);margin-top:var(--space-10)}
+.jp-cs-results{grid-template-columns:minmax(0,1fr)}
+.jp-cs-results>*+*{border-left:0;border-top:var(--rule-width) solid var(--border)}
+}
+
+/* Site chrome -----------------------------------------------------------
+   Header and footer for the marketing/content surfaces. Wrapped here so the phone
+   collapse can reach them — inline flex rows with fixed-width columns cannot wrap. */
+.jp-site-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:var(--space-7);padding:var(--space-4) var(--page-pad-x);border-bottom:var(--rule-width) solid var(--border-subtle);background:color-mix(in srgb,var(--canvas) 90%,transparent);backdrop-filter:blur(10px)}
+.jp-site-nav{display:flex;gap:var(--space-5);margin-left:auto;font-size:var(--text-sm)}
+.jp-site-foot-inner{max-width:var(--content-max);margin:0 auto;display:flex;gap:var(--space-10);align-items:flex-start;flex-wrap:wrap}
+.jp-site-foot-col{width:150px}
+.jp-site-foot-legal{max-width:var(--content-max);margin:var(--space-10) auto 0;padding-top:var(--space-4);border-top:var(--rule-width) solid var(--border-subtle);display:flex;gap:var(--space-3);flex-wrap:wrap;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--text-muted)}
+@media (max-width:720px){
+.jp-site-head{gap:var(--space-4);flex-wrap:wrap}
+.jp-site-nav{gap:var(--space-4);order:3;width:100%;margin-left:0;overflow-x:auto;padding-bottom:2px}
+.jp-site-foot-inner{gap:var(--space-6)}
+.jp-site-foot-col{width:calc(50% - var(--space-3))}
+}
+
+/* Docs shell ------------------------------------------------------------ */
+.jp-docs-shell{display:flex;max-width:1320px;margin:0 auto;min-width:0}
+.jp-docs-shell>*{min-width:0}
+@media (max-width:720px){.jp-docs-shell{display:block}}
+
+/* Docs shell rails ------------------------------------------------------ */
+.jp-docs-version{width:118px}
+.jp-docs-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:var(--space-4);height:54px;padding:0 var(--space-6);border-bottom:var(--rule-width) solid var(--border-subtle);background:color-mix(in srgb,var(--canvas) 88%,transparent);backdrop-filter:blur(10px)}
+.jp-docs-head-nav{display:flex;align-items:center;gap:var(--space-4);font-size:var(--text-sm)}
+@media (max-width:720px){
+.jp-docs-head{gap:var(--space-2);padding:0 var(--space-4);min-width:0}
+.jp-docs-head-nav{display:none}
+.jp-docs-head>*{min-width:0}
+}
+@media (max-width:720px){
+.jp-docs-version{display:none}
+}
+.jp-docs-rail{width:220px;flex:none;padding:var(--space-7) var(--space-2) var(--space-10) var(--space-5);position:sticky;top:54px;align-self:flex-start;max-height:calc(100vh - 54px);overflow:auto}
+.jp-docs-toc-rail{width:200px;flex:none;padding:var(--space-8) var(--space-5) var(--space-10) 0;position:sticky;top:54px;align-self:flex-start}
+@media (max-width:1024px){.jp-docs-toc-rail{display:none}}
+@media (max-width:720px){
+.jp-docs-rail{width:100%;position:static;max-height:none;padding:var(--space-4) var(--space-3);border-bottom:var(--rule-width) solid var(--border-subtle)}
+}
+
+/* App shell -------------------------------------------------------------
+   A fixed sidebar next to a content column. Declared here rather than inline so the
+   phone collapse can reach it: below 720px the rail goes away and the product is
+   expected to surface navigation through .jp-mobilebar instead. */
+.jp-app-shell{display:flex;min-height:100vh}
+.jp-app-rail{width:var(--sidebar-width);flex:none;border-right:var(--rule-width) solid var(--border-subtle);padding:var(--space-3-5) var(--space-2-5);display:flex;flex-direction:column;background:var(--canvas)}
+.jp-app-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.jp-app-main>*{min-width:0}
+@media (max-width:720px){
+.jp-app-shell{display:block;min-height:0;overflow-x:clip}
+.jp-app-rail{display:none}
+.jp-app-main{padding-bottom:calc(var(--tap-min) + var(--space-6))}
+}
+
+/* Split shells ----------------------------------------------------------
+   Any two- or three-column page region. Declared here rather than inline so the
+   720px collapse can actually reach it — an inline grid-template-columns outranks
+   a stylesheet media query and silently stays multi-column on a phone. */
+.jp-hero{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:var(--space-16);align-items:stretch;padding:var(--space-14) 0 var(--space-16);border-bottom:var(--rule-width) solid var(--border-subtle)}
+.jp-hero-rail{border-left:var(--rule-width) solid var(--border-subtle);padding:4px 0 0 var(--space-7);align-self:start}
+.jp-split{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--space-14)}
+.jp-split[data-side="wide"]{grid-template-columns:minmax(0,1fr) 380px}
+.jp-split[data-side="narrow"]{grid-template-columns:minmax(0,1fr) 320px;gap:var(--space-3)}
+.jp-docs-shell{display:grid;grid-template-columns:236px minmax(0,1fr) 200px;align-items:start}
+.jp-docs-nav{position:sticky;top:56px;padding:var(--space-6) var(--space-3);border-right:var(--rule-width) solid var(--border-subtle);height:calc(100vh - 56px);overflow:auto}
+.jp-docs-toc{position:sticky;top:56px;padding:var(--space-7) var(--space-5)}
+@media (max-width:1024px){
+.jp-docs-shell{grid-template-columns:236px minmax(0,1fr)}
+.jp-docs-toc{display:none}
+}
+@media (max-width:720px){
+.jp-hero{grid-template-columns:minmax(0,1fr);gap:var(--space-8);padding-top:var(--space-8)}
+.jp-hero-rail{border-left:0;border-top:var(--rule-width) solid var(--border-subtle);padding:var(--space-5) 0 0}
+.jp-split,.jp-split[data-side="wide"],.jp-split[data-side="narrow"]{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}
+.jp-docs-shell{grid-template-columns:minmax(0,1fr)}
+.jp-docs-nav{position:static;height:auto;border-right:0;border-bottom:var(--rule-width) solid var(--border-subtle);overflow:visible}
+}
+
+/* Column utility — an equal-column grid that collapses on its own.
+   Use instead of an inline grid-template-columns anywhere columns can reach a phone. */
+.jp-cols{display:grid;gap:var(--space-3)}
+.jp-cols[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jp-cols[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.jp-cols[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.jp-cols[data-gap="lg"]{gap:var(--space-6)}
+.jp-setting-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--space-6);align-items:start}
+@media (max-width:720px){.jp-setting-row{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}}
+@media (max-width:1024px){
+.jp-cols[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+.jp-cols[data-cols="2"],.jp-cols[data-cols="3"],.jp-cols[data-cols="4"]{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Plan cards ------------------------------------------------------------
+   Cards in a row must align at EVERY internal row, not just at the top. A badge on one
+   card, a two-line name on another, or a longer description would otherwise push that
+   card's button out of line with its neighbours. Subgrid solves it properly: the row
+   track lives on the parent, so each card's badge / name / price / body / action /
+   feature list sit on shared baselines no matter how much content each holds. */
+.jp-plans{display:grid;grid-template-columns:repeat(var(--plan-cols,3),minmax(0,1fr));grid-template-rows:auto auto auto auto auto auto auto;gap:var(--space-3)}
+.jp-plan{display:grid;grid-row:1 / -1;grid-template-rows:subgrid;gap:0;background:var(--surface-1);border:var(--border-width) solid var(--border-subtle);border-radius:var(--radius-card);padding:var(--card-pad)}
+.jp-plan[data-featured="true"]{border-color:var(--accent-border)}
+.jp-plan-flag{display:flex;align-items:center;gap:var(--space-2);min-height:1em;font-family:var(--font-label);font-size:var(--text-2xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--accent-text)}
+.jp-plan-flag::after{content:'';flex:1;height:1px;background:var(--accent-border)}
+.jp-plan-flag:empty::after{display:none}
+.jp-plan-name{font-family:var(--font-display);font-size:var(--text-lg);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);color:var(--text-primary);align-self:end;padding-top:var(--space-2)}
+.jp-plan-price{font-family:var(--font-display);font-size:var(--text-3xl);font-weight:var(--weight-regular);letter-spacing:var(--tracking-tight);color:var(--text-primary);align-self:end;padding-top:var(--space-1)}
+/* The unit gets its own subgrid row so a plan with no unit still reserves the space and
+   every price sits on one shared baseline. Inline, it would wrap in a narrow column and
+   push that one card's price up. */
+.jp-plan-unit{font-size:var(--text-xs);color:var(--text-muted);align-self:start;min-height:1em;padding-top:var(--space-1)}
+.jp-plan-body{font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--text-muted);margin:var(--space-2) 0 0;align-self:start}
+.jp-plan-action{align-self:end;padding:var(--space-4) 0 0}
+.jp-plan-action .jp-btn{width:100%;justify-content:center}
+.jp-plan-features{display:grid;gap:var(--space-2);align-content:start;margin-top:var(--space-4);padding-top:var(--space-3);border-top:var(--rule-width) solid var(--border-subtle)}
+.jp-plan-features div{display:flex;gap:var(--space-2);align-items:flex-start;font-size:var(--text-xs);line-height:var(--leading-normal);color:var(--text-secondary)}
+.jp-plan-features svg,.jp-plan-features i{flex:none;margin-top:2px;color:var(--accent-text)}
+@media (max-width:720px){
+.jp-plans{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+.jp-plan{grid-row:auto;grid-template-rows:none;gap:0}
+}
+
+/* EmptyState ------------------------------------------------------------ */
+.jp-empty{display:grid;justify-items:center;text-align:center;gap:var(--space-3);padding:var(--space-16) var(--space-8);background:var(--surface-3);border:var(--border-width) solid var(--border-subtle);border-radius:var(--radius-card)}
+.jp-empty[data-variant="bare"]{background:none;border:0;padding:var(--space-12) var(--space-8)}
+.jp-empty-icon{color:var(--text-faint);margin-bottom:var(--space-1)} /* jp-allow faint-text — decorative empty-state icon */
+.jp-empty-title{font-size:var(--text-md);color:var(--text-primary)}
+.jp-empty-body{font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--text-muted);max-width:var(--measure-caption)}
+.jp-empty-actions{display:flex;gap:var(--space-2);margin-top:var(--space-2)}
+
+/* Pagination ------------------------------------------------------------ */
+.jp-pagination{display:flex;align-items:center;justify-content:center;gap:var(--space-2);margin-top:var(--stack-loose)}
+.jp-pagination[data-align="split"]{justify-content:space-between}
+.jp-pagination-status{font-family:var(--font-label);font-size:var(--text-xs);color:var(--text-muted)}
+
+@media (max-width:720px){
+.jp-pagehead{flex-direction:column;align-items:flex-start;gap:var(--space-4)}
+.jp-pagehead-aside{margin-left:0}
+.jp-ledger-group{grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
+.jp-ledger-item{grid-template-columns:52px minmax(0,1fr);gap:var(--space-3)}
+.jp-ledger-kind,.jp-ledger-meta{display:none}
+.jp-plates{grid-template-columns:minmax(0,1fr)}
+}

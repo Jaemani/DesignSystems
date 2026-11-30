@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Mobile audit</title>
+<link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;padding:20px 22px;background:var(--canvas);color:var(--text-primary);font-family:var(--font-body)}
+h1{font-size:var(--text-xl);margin:0 0 6px}
+p.n{font-size:12.5px;color:var(--text-muted);margin:0 0 18px;line-height:1.55;max-width:82ch}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{padding:6px 8px;text-align:left;font-family:var(--font-label);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border)}
+td{padding:6px 8px;border-top:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);vertical-align:top}
+td.r{text-align:right}
+tr[data-fail="true"] td{color:var(--danger-text)}
+.sum{display:flex;gap:18px;margin:0 0 16px;font-family:var(--font-mono);font-size:11px}
+.sum b{color:var(--text-primary)}
+#frames{position:absolute;left:-9999px;top:0}
+</style></head><body>
+<h1>Mobile audit · 390px</h1>
+<p class="n">Each page loads in a 390&times;844 frame — iPhone-class. <b>Scrolls X</b> is the decisive test: the frame is asked to scroll sideways and the resulting <code>scrollX</code> is reported, which catches offset overflow that a width check cannot see (a row of small children laid out past the edge scrolls the page while every element measures under the viewport). <b>Past the edge</b> lists elements by right edge, excluding anything inside a <code>.jp-table-wrap</code>, which is supposed to scroll.</p>
+<div id="out">measuring…</div>
+<div id="frames"></div>
+<script>
+const PAGES = [
+  ['ui_kits/console-dashboard/index.html','Console dashboard'],
+  ['ui_kits/docs/index.html','Docs site'],
+  ['ui_kits/case-study/index.html','Case study'],
+  ['ui_kits/site/index.html','Site index'],
+  ['integrations/jekyll/preview.html','Jekyll blog'],
+  ['templates/index-page/IndexPage.dc.html','Template · index'],
+  ['templates/article/Article.dc.html','Template · article'],
+];
+/* guidelines/surfaces/*.html are deliberately fixed at 1240px — they are reference
+   documents for reading at desk width, not responsive pages. Excluded on purpose. */
+const W = 390, H = 844;
+const host = document.getElementById('frames');
+
+function audit(doc, win) {
+  const HOST = /^__om-|^jp-icon$/;
+  const artifact = (el) => {
+    const c = String(el.className || '');
+    if (el.namespaceURI && el.namespaceURI.indexOf('svg') > -1) return true;
+    return c.split(' ').some(n => HOST.test(n));
+  };
+  const de = doc.documentElement;
+  const overflow = Math.max(de.scrollWidth, doc.body.scrollWidth) - W;
+  const tapMin = parseFloat(win.getComputedStyle(de).getPropertyValue('--tap-min')) || 44;
+  /* Controls only. An inline <a> inside a sentence is not a tap target in the
+     44px sense — counting it produces noise that hides the real failures. */
+  const interactive = [...doc.querySelectorAll('button,input,select,summary,[role="button"],label.jp-switch,label.jp-check,.jp-btn,.jp-iconbtn,.jp-tab,.jp-navitem,.jp-mobilebar a,nav a')];
+  const small = interactive.filter(el => {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    if (win.getComputedStyle(el).display === 'contents') return false;
+    return r.height < tapMin - 0.5;
+  });
+  /* The floor below 720px is 11px (--text-2xs), so anything under 11 is the failure —
+     flagging <12 would flag the system's own documented intent. */
+  const text = [...doc.querySelectorAll('p,li,td,span,div,a,label,h1,h2,h3')].filter(el => {
+    if (!el.textContent.trim() || el.children.length) return false;
+    if (artifact(el)) return false;
+    const fs = parseFloat(win.getComputedStyle(el).fontSize);
+    return fs && fs < 10.75;
+  });
+  const inWrap = (el) => !!el.closest('.jp-table-wrap');
+  const past = [...doc.querySelectorAll('*')]
+    .filter(el => !['HTML','BODY'].includes(el.tagName) && !inWrap(el) && !artifact(el))
+    .map(el => ({ el, right: el.getBoundingClientRect().right }))
+    .filter(x => x.right > W + 2)
+    .sort((a, b) => b.right - a.right);
+  const wide = past.filter(x => !past.some(y => y !== x && y.el.contains(x.el) === false && x.el.contains(y.el)));
+  win.scrollTo(500, 0);
+  const scrolled = Math.round(win.scrollX);
+  win.scrollTo(0, 0);
+  return {
+    overflow,
+    small: small.length,
+    smallEx: [...new Set(small.slice(0, 40).map(e => (e.className && String(e.className).split(' ')[0]) || e.tagName.toLowerCase()))].slice(0, 5),
+    tiny: text.length,
+    tinyEx: [...new Set(text.slice(0, 40).map(e => Math.round(parseFloat(win.getComputedStyle(e).fontSize)) + 'px ' + ((e.className && String(e.className).split(' ')[0]) || e.tagName.toLowerCase())))].slice(0, 4),
+    scrolled,
+    wide: wide.length,
+    wideEx: wide.slice(0, 3).map(x => ((x.el.className && String(x.el.className).split(' ')[0]) || x.el.tagName.toLowerCase()) + ' right=' + Math.round(x.right)),
+    height: doc.body.scrollHeight,
+  };
+}
+
+(async () => {
+  const rows = [];
+  for (const [path, label] of PAGES) {
+    const f = document.createElement('iframe');
+    f.style.cssText = 'width:' + W + 'px;height:' + H + 'px;border:0';
+    f.src = '../' + path;
+    host.appendChild(f);
+    await new Promise(r => { f.onload = r; setTimeout(r, 8000); });
+    /* Wait for the document to actually be complete AND to have a body — a fixed
+       timeout races the load and reports a healthy page as broken. */
+    for (let i = 0; i < 60; i++) {
+      const d = f.contentDocument;
+      if (d && d.readyState === 'complete' && d.body && d.body.scrollHeight > 40) break;
+      await new Promise(r => setTimeout(r, 250));
+    }
+    await new Promise(r => setTimeout(r, 1200));
+    let res;
+    try {
+      const d = f.contentDocument;
+      if (!d || !d.body) throw new Error('did not load');
+      res = audit(d, f.contentWindow);
+    } catch (e) { res = { unmeasured: String(e.message || e) }; }
+    rows.push([label, path, res]);
+    f.remove();
+  }
+
+  const bad = rows.filter(([, , r]) => r.unmeasured || r.scrolled > 1 || r.wide || r.small || r.tiny);
+  const unmeasured = rows.filter(([, , r]) => r.unmeasured);
+  document.getElementById('out').innerHTML =
+    '<div class="sum"><span>pages <b>' + rows.length + '</b></span>' +
+    '<span>clean <b style="color:var(--success-text)">' + (rows.length - bad.length) + '</b></span>' +
+    '<span>with findings <b style="color:var(--danger-text)">' + (bad.length - unmeasured.length) + '</b></span>' +
+    (unmeasured.length ? '<span>could not measure <b style="color:var(--warning-text)">' + unmeasured.length + '</b></span>' : '') +
+    '</div>' +
+    '<table><thead><tr><th>Page</th><th class="r">Scrolls X</th><th class="r">Under tap</th><th class="r">&lt;11px</th><th>Past the edge</th></tr></thead><tbody>' +
+    rows.map(([label, , r]) => {
+      const fail = r.unmeasured || r.scrolled > 1 || r.wide || r.small || r.tiny;
+      const detail = r.unmeasured ? 'could not measure — ' + r.unmeasured
+        : [r.wide ? r.wide + ' wide: ' + r.wideEx.join(', ') : '',
+           r.small ? 'tap: ' + r.smallEx.join(', ') : '',
+           r.tiny ? 'type: ' + r.tinyEx.join(', ') : ''].filter(Boolean).join(' · ') || 'clean';
+      return '<tr' + (fail ? ' data-fail="true"' : '') + '><td>' + label + '</td>' +
+        '<td class="r">' + (r.scrolled != null ? (r.scrolled > 1 ? r.scrolled + 'px' : 'no') : '—') + '</td>' +
+        '<td class="r">' + (r.small ?? '—') + '</td>' +
+        '<td class="r">' + (r.tiny ?? '—') + '</td>' +
+        '<td>' + detail + '</td></tr>';
+    }).join('') + '</tbody></table>';
+  window.__mobile = rows;
+})();
+</script>
+</body></html>

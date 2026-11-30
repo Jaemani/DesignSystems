@@ -1,0 +1,26 @@
+/* Breakpoints. Values are documentation — media queries cannot read custom properties,
+   so the same four numbers are written literally everywhere. Never invent a fifth. */
+:root{
+--bp-sm:480px;  /* phone            */
+--bp-md:720px;  /* large phone / small tablet — sidebars collapse here */
+--bp-lg:1024px; /* tablet / small laptop — three-column becomes two */
+--bp-xl:1280px; /* desktop — full layouts */
+--tap-min:44px; /* minimum touch target */
+}
+
+/* Fluid display sizes. Body text never scales — only display and hero type,
+   so a phone gets a proportionate headline instead of a shrunken desktop one. */
+:root{
+--text-3xl:clamp(25px, 3.4vw, 32px);
+--text-4xl:clamp(30px, 4.4vw, 42px);
+--text-5xl:clamp(35px, 5.6vw, 52px);
+--text-6xl:clamp(41px, 7vw, 64px);
+}
+
+/* Page padding shrinks before content does. */
+@media (max-width:720px){
+:root{--page-pad-x:20px;--page-pad-y:28px;--section-gap:28px;--stack-loose:24px}
+/* Type floor. 10/11.5px reads at desktop distance, not at phone distance. */
+:root{--text-2xs:11px;--text-xs:12.5px}
+[data-mode="editorial"]{--page-pad-x:22px;--page-pad-y:32px;--section-gap:32px}
+}

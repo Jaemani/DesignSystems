@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Article" description="Editorial long-form page: serif hero, prose measure, pull quote, prev/next." -->
+<helmet><script src="./ds-base.js"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script><style>body{margin:0;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}a{color:var(--accent-text);text-decoration:none}a:hover{color:var(--accent-hover)}</style></helmet>
+<header style="position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:18px 48px;border-bottom:1px solid var(--border-subtle);background:var(--canvas)">
+<a href="#" style="font-family:var(--font-serif);font-size:20px;font-weight:500;letter-spacing:-0.012em;color:var(--text-primary)">Jaeman&rsquo;s Pages</a>
+<nav style="display:flex;gap:22px;margin-left:auto;font-size:13px">
+<a href="#" style="color:var(--text-muted)">Work</a>
+<a href="#" style="color:var(--text-primary);border-bottom:1px solid var(--accent);padding-bottom:3px">Writing</a>
+<a href="#" style="color:var(--text-muted)">Lab</a>
+<a href="#" style="color:var(--text-muted)">About</a>
+</nav>
+<button class="jp-iconbtn" aria-label="Theme" onClick="{{ toggleTheme }}"><i data-lucide="sun"></i></button>
+</header>
+<article class="jp-page" data-width="prose">
+<header class="jp-pagehead" data-size="lg">
+<div class="jp-pagehead-main">
+<div class="jp-pagehead-eyebrow">Essay</div>
+<h1 class="jp-pagehead-title">Latency is a <em class="jp-em">design</em> material</h1>
+<p class="jp-pagehead-lede">Everything a person feels about your product is downstream of how long it takes to answer them.</p>
+<div class="jp-pagehead-meta"><span>March 14, 2026</span><i>·</i><span>12 min read</span><i>·</i><span>Interfaces</span></div>
+</div>
+</header>
+<div style="display:flex;gap:8px;margin-bottom:36px"><span class="jp-tag">Interfaces</span><span class="jp-tag">Performance</span></div>
+<figure class="jp-figure">
+<div class="jp-figure-frame" style="aspect-ratio:16 / 7"><div class="jp-figure-empty"><span><i data-lucide="image"></i>Cover · 16/7</span></div></div>
+<figcaption>Replace with the cover image. Say what the reader is looking at.</figcaption>
+</figure>
+<div class="jp-prose">
+<p>A response time is not an engineering statistic that happens to be visible. It is the texture of the interface — the thing users describe when they say a product feels heavy, or sharp, or expensive. Every millisecond you spend is spent on their behalf, and they are the only ones qualified to say whether it was worth it.</p>
+<h2>Budgets belong in the design file</h2>
+<p>If a view cannot render in 200ms, that constraint should shape what the view contains, rather than being discovered afterwards and papered over with a spinner. Put the budget next to the type scale, where the decisions are actually made.</p>
+<blockquote>Treat the loading state as a first-class screen, not an apology.</blockquote>
+<p>Three rules have survived every project I have applied them to:</p>
+<ul>
+<li>Measure at p95, never at the mean.</li>
+<li>Budget per view, not per endpoint.</li>
+<li>Ship a skeleton only when the data genuinely cannot arrive first.</li>
+</ul>
+<h2>What changed</h2>
+<p>Moving invalidation to the write path did most of the work; the smaller client did the rest. The numbers are the argument, so here they are without adjectives.</p>
+<table>
+<thead><tr><th>Surface</th><th>Before</th><th>After</th></tr></thead>
+<tbody><tr><td>Cold start</td><td>1.4s</td><td>84ms</td></tr><tr><td>Navigation</td><td>320ms</td><td>40ms</td></tr><tr><td>Bundle</td><td>74kb</td><td>19kb</td></tr></tbody>
+</table>
+<p>None of this required a new framework. It required deciding, once, that the budget was part of the design and not a thing to be recovered later.</p>
+</div>
+<nav style="display:flex;gap:16px;margin-top:72px;padding-top:28px;border-top:1px solid var(--border)">
+<a href="#" style="flex:1;display:grid;gap:8px;color:var(--text-primary)"><span class="jp-sidenav-group" style="margin:0;padding:0">Previous</span><span style="font-family:var(--font-serif);font-size:22px">On type in dense interfaces</span></a>
+<a href="#" style="flex:1;display:grid;gap:8px;text-align:right;color:var(--text-primary)"><span class="jp-sidenav-group" style="margin:0;padding:0">Next</span><span style="font-family:var(--font-serif);font-size:22px">Tokens that survive a redesign</span></a>
+</nav>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1000,&quot;height&quot;:900},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const el = document.documentElement;
+    el.setAttribute('data-theme', this.props.theme ?? 'dark');
+    el.setAttribute('data-mode', 'editorial');
+    const draw = () => window.lucide && window.lucide.createIcons({ attrs: { 'stroke-width': 1.5, width: 15, height: 15 } });
+    draw(); setTimeout(draw, 300); setTimeout(draw, 900);
+  }
+  componentDidUpdate() { document.documentElement.setAttribute('data-theme', this.props.theme ?? 'dark'); }
+  renderVals() {
+    return {
+      toggleTheme: () => {
+        const el = document.documentElement;
+        el.setAttribute('data-theme', el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Spacing" viewport="700x210" name="Breakpoints" subtitle="Four widths, fluid display type, 44px minimum tap target." -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;padding:18px 20px;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}
+.row{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--border-subtle);font-size:12.5px}
+.row:first-of-type{border-top:0}
+.row code{font-family:var(--font-mono);font-size:11px;color:var(--accent-text);width:74px;flex:none}
+.row b{font-family:var(--font-mono);font-size:11px;font-weight:400;color:var(--text-primary);width:62px;flex:none}
+.row span{color:var(--text-secondary)}
+.bar{margin-left:auto;height:6px;border-radius:3px;background:var(--accent-quiet);flex:none}
+.k{font-family:var(--font-label);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
+</style></head><body>
+<div class="k">Breakpoints</div>
+<div class="row"><code>--bp-sm</code><b>480px</b><span>Phone</span><i class="bar" style="width:70px"></i></div>
+<div class="row"><code>--bp-md</code><b>720px</b><span>Sidebars collapse, tab bar appears, table type steps down</span><i class="bar" style="width:110px"></i></div>
+<div class="row"><code>--bp-lg</code><b>1024px</b><span>Three-column docs become two</span><i class="bar" style="width:150px"></i></div>
+<div class="row"><code>--bp-xl</code><b>1280px</b><span>Full desktop layouts</span><i class="bar" style="width:190px"></i></div>
+<div class="row"><code>--tap-min</code><b>44px</b><span>Minimum touch target below 720px</span></div>
+<div class="row" style="margin-top:6px"><code>fluid</code><b>clamp()</b><span>Only 3xl–6xl scale with the viewport; body text never does</span></div>
+</body></html>

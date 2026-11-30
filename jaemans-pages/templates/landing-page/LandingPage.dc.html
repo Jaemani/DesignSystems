@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Landing page" description="Editorial homepage: stated hero, selected work, recent writing, availability." -->
+<helmet><script src="./ds-base.js"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script><style>body{margin:0;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}a{color:inherit;text-decoration:none}</style></helmet>
+<header style="position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:18px 48px;border-bottom:1px solid var(--border-subtle);background:var(--canvas)">
+<a href="#" style="font-family:var(--font-serif);font-size:20px;font-weight:500;letter-spacing:-0.012em;color:var(--text-primary)">Jaeman&rsquo;s Pages</a>
+<nav style="display:flex;gap:22px;margin-left:auto;font-size:13px">
+<a href="#" style="color:var(--text-muted)">Work</a>
+<a href="#" style="color:var(--text-muted)">Writing</a>
+<a href="#" style="color:var(--text-muted)">Lab</a>
+<a href="#" style="color:var(--text-muted)">About</a>
+</nav>
+<button class="jp-iconbtn" aria-label="Theme" onClick="{{ toggleTheme }}"><i data-lucide="sun"></i></button>
+</header>
+<main class="jp-page" data-width="content">
+<section class="jp-hero">
+<div>
+<div class="jp-pagehead-eyebrow">Full-stack &amp; design engineering</div>
+<h1 style="font-family:var(--font-display);font-size:var(--text-5xl);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);line-height:1.06;margin:0 0 20px;max-width:16ch">Design and engineering, practised as <em class="jp-em">one craft</em>.</h1>
+<p style="font-size:17px;line-height:1.62;color:var(--text-secondary);max-width:52ch;margin:0 0 28px;text-wrap:pretty">I build the whole stack — the database, the API, and the interface people actually touch. Currently working on infrastructure tooling in Seoul.</p>
+<div style="display:flex;gap:10px;align-items:center">
+<a class="jp-btn" data-variant="primary" href="#">See selected work</a>
+<a class="jp-btn" data-variant="secondary" href="#">Read the writing</a>
+</div>
+</div>
+<div class="jp-hero-rail">
+<div style="display:flex;align-items:baseline;gap:12px;padding-bottom:14px"><span class="jp-ledger-kind" style="width:auto">Years</span><span style="margin-left:auto;font-family:var(--font-display);font-size:30px;line-height:1">9</span></div>
+<div style="display:flex;align-items:baseline;gap:12px;padding:14px 0;border-top:1px solid var(--border-subtle)"><span class="jp-ledger-kind" style="width:auto">Shipped</span><span style="margin-left:auto;font-family:var(--font-display);font-size:30px;line-height:1">41</span></div>
+<div style="display:flex;align-items:baseline;gap:12px;padding:14px 0;border-top:1px solid var(--border-subtle)"><span class="jp-ledger-kind" style="width:auto">Writing</span><span style="margin-left:auto;font-family:var(--font-display);font-size:30px;line-height:1">128</span></div>
+<div style="display:flex;align-items:baseline;gap:12px;padding-top:14px;border-top:1px solid var(--border-subtle)"><span class="jp-ledger-kind" style="width:auto">Based in</span><span style="margin-left:auto;font-size:15px;color:var(--text-secondary)">Seoul</span></div>
+</div>
+</section>
+
+<section class="jp-section" style="padding-top:48px">
+<div class="jp-section-head"><h2 class="jp-section-title">Selected work</h2><div class="jp-section-aside"><a href="#" style="font-size:13px;color:var(--accent-text)">All 18 projects</a></div></div>
+<div class="jp-plates">
+<a class="jp-plate" href="#">
+<figure class="jp-figure"><div class="jp-figure-frame" style="aspect-ratio:4 / 3"><div class="jp-figure-empty"><span><i data-lucide="image"></i>Screenshot · 4/3</span></div></div></figure>
+<div class="jp-plate-head"><span class="jp-plate-title">Realtime sync engine</span><span class="jp-plate-key">2026</span></div>
+<p class="jp-plate-desc">A CRDT core in Rust with a 19kb client. Zero conflicts across four million writes.</p>
+<div class="jp-plate-foot"><span class="jp-badge" data-tone="success">Shipped</span><span class="jp-ledger-kind">Rust · TypeScript</span></div>
+</a>
+<a class="jp-plate" href="#">
+<figure class="jp-figure"><div class="jp-figure-frame" style="aspect-ratio:4 / 3"><div class="jp-figure-empty"><span><i data-lucide="image"></i>Screenshot · 4/3</span></div></div></figure>
+<div class="jp-plate-head"><span class="jp-plate-title">Deployment console</span><span class="jp-plate-key">2025</span></div>
+<p class="jp-plate-desc">The dashboard this design system was extracted from. Dense tables, one accent, no spinners.</p>
+<div class="jp-plate-foot"><span class="jp-badge" data-tone="success">Shipped</span><span class="jp-ledger-kind">React · Go</span></div>
+</a>
+</div>
+</section>
+
+<section class="jp-section">
+<div class="jp-section-head"><h2 class="jp-section-title">Recent writing</h2><div class="jp-section-aside"><a href="#" style="font-size:13px;color:var(--accent-text)">All 128 entries</a></div></div>
+<div class="jp-collection" data-layout="ledger">
+<div class="jp-ledger-group" style="border-top:0;padding-top:0"><div class="jp-ledger-key">2026</div><div>
+<a class="jp-ledger-item" href="#"><span class="jp-ledger-date">03 · 14</span><span class="jp-ledger-title">Latency is a design material</span><span class="jp-ledger-kind">Essay</span><span class="jp-ledger-meta">12 min</span></a>
+<a class="jp-ledger-item" href="#"><span class="jp-ledger-date">02 · 28</span><span class="jp-ledger-title">On type in dense interfaces</span><span class="jp-ledger-kind">Note</span><span class="jp-ledger-meta">6 min</span></a>
+<a class="jp-ledger-item" href="#"><span class="jp-ledger-date">01 · 09</span><span class="jp-ledger-title">Tokens that survive a redesign</span><span class="jp-ledger-kind">Essay</span><span class="jp-ledger-meta">9 min</span></a>
+</div></div>
+</div>
+</section>
+
+<section class="jp-section jp-split" style="padding-top:16px;border-top:1px solid var(--border-subtle)">
+<div style="padding-top:32px">
+<h2 class="jp-section-title" style="margin-bottom:14px">Currently open to one project</h2>
+<p style="font-size:16px;line-height:1.7;color:var(--text-secondary);max-width:52ch;margin:0 0 20px;text-wrap:pretty">Interface-heavy product work — dashboards, developer tools, anything where the design and the data model have to be decided together.</p>
+<div style="display:flex;gap:10px"><a class="jp-btn" data-variant="primary" href="#">Get in touch</a><a class="jp-btn" data-variant="ghost" href="#">Read the CV</a></div>
+</div>
+<div style="padding-top:32px;display:grid;gap:10px;align-content:start">
+<div class="jp-sidenav-group" style="margin:0;padding:0">Elsewhere</div>
+<a href="#" style="display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--border-subtle);font-size:13px"><i data-lucide="code-xml"></i>GitHub</a>
+<a href="#" style="display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--border-subtle);font-size:13px"><i data-lucide="mail"></i>Email</a>
+<a href="#" style="display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--border-subtle);font-size:13px"><i data-lucide="rss"></i>RSS</a>
+</div>
+</section>
+</main>
+<footer style="border-top:1px solid var(--border-subtle);margin-top:40px;padding:32px 48px">
+<div style="display:flex;align-items:baseline;font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted)"><span>© 2026 Jaeman</span><span style="margin-left:auto">Built with the Pages design system</span></div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1140,&quot;height&quot;:900},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const el = document.documentElement;
+    el.setAttribute('data-theme', this.props.theme ?? 'dark');
+    el.setAttribute('data-mode', 'editorial');
+    const draw = () => window.lucide && window.lucide.createIcons({ attrs: { 'stroke-width': 1.5, width: 15, height: 15 } });
+    draw(); setTimeout(draw, 400); setTimeout(draw, 1000);
+  }
+  componentDidUpdate() { document.documentElement.setAttribute('data-theme', this.props.theme ?? 'dark'); }
+  renderVals() {
+    return {
+      toggleTheme: () => {
+        const el = document.documentElement;
+        el.setAttribute('data-theme', el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

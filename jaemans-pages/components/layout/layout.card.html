@@ -1,0 +1,37 @@
+<!-- @dsCard group="Components" viewport="700x420" name="Layout" subtitle="PageHeader, Section, Collection, Figure, EmptyState, Pagination" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:18px 20px;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}
+.grp{padding:14px 0;border-top:1px solid var(--border-subtle)}
+.grp:first-child{border-top:0;padding-top:0}
+.k{font-family:var(--font-label);font-size:var(--text-2xs);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { PageHeader, Section, Collection, Figure, EmptyState, Pagination, Button, Tabs } = window.JaemanSPagesDesignSystem_1cc71b;
+const notes=[{group:'2026',date:'03 · 14',title:'Latency is a design material',kind:'Essay',meta:'12 min'},
+{group:'2026',date:'02 · 28',title:'On type in dense interfaces',kind:'Note',meta:'6 min'},
+{group:'2025',date:'11 · 22',title:'The case against the spinner',kind:'Note',meta:'4 min'}];
+const work=[{title:'Realtime sync engine',group:'2026',description:'A CRDT core in Rust with a 19kb client.',status:'Shipped',tone:'success',kind:'Rust',imageLabel:'Screenshot'},
+{title:'Deployment console',group:'2025',description:'Dense tables, one accent, no spinners.',status:'Shipped',tone:'success',kind:'React',imageLabel:'Screenshot'}];
+function Demo(){return(<>
+<div className="grp"><div className="k">PageHeader</div>
+<PageHeader eyebrow="Index" title="Projects" lede="Eighteen things built between 2019 and 2026." meta={['18 projects','2019 — 2026']} actions={<Button size="sm" variant="secondary">New</Button>} divider/></div>
+<div className="grp"><div className="k">Section · Figure</div>
+<Section index="01" title="The problem" lede="Cold starts were costing 1.4 seconds.">
+<Figure ratio="16 / 6" label="Console screenshot" caption="Placeholder until real imagery lands."/></Section></div>
+<div className="grp"><div className="k">Collection · ledger</div>
+<Collection layout="ledger" items={notes} meta={['128 entries','2019 — 2026']}/>
+<Pagination status="3 of 128" onMore={()=>{}} moreLabel="Load more"/></div>
+<div className="grp"><div className="k">Collection · plates</div><Collection layout="plates" items={work}/></div>
+<div className="grp"><div className="k">Collection · deck</div>
+<Collection layout="deck" items={[{title:'Streaming diff viewer',group:'2026',kind:'Web',description:'Rendering a 200k-line diff without a virtual list.',tags:['Experiment','Open source'],cta:'Read the write-up'},{title:'Terminal in the browser',group:'2026',kind:'Rust',description:'A pty bridge over WebTransport.'}]}/></div>
+<div className="grp"><div className="k">EmptyState</div>
+<EmptyState icon="search" title="No services match “edge”" actions={<Button variant="secondary" size="sm">Clear filters</Button>}>Three services are hidden by the environment filter.</EmptyState></div>
+</>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script></body></html>

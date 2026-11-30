@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한·영 밀도 후보 — Jaeman's Pages</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+/* Specimen chrome only. Everything inside .stage is plain system classes. */
+.bench{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;padding:var(--space-3) var(--space-6);background:color-mix(in srgb,var(--canvas) 88%,transparent);backdrop-filter:blur(10px);border-bottom:var(--rule-width) solid var(--border-subtle);font-size:13px}
+.bench .grp{display:flex;gap:2px;align-items:center}
+.bench .grp>span{font-size:12px;color:var(--text-muted);margin-right:var(--space-2)}
+.bench button{height:28px;padding:0 10px;border:var(--rule-width) solid var(--border);background:var(--surface-1);color:var(--text-secondary);border-radius:6px;font:inherit;font-size:13px;cursor:pointer}
+.bench button[aria-pressed="true"]{background:var(--accent-quiet);border-color:var(--accent-border);color:var(--accent-text)}
+.bench .note{margin-left:auto;color:var(--text-muted);font-size:12px;font-variant-numeric:tabular-nums}
+.stage{border-bottom:var(--rule-width) solid var(--border-subtle);background:var(--canvas);color:var(--text-primary)}
+.stage .jp-app-shell{min-height:0}
+.ops-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);margin-top:var(--stack);padding-top:var(--stack);border-top:var(--rule-width) solid var(--border-subtle)}
+.ops-steps b{display:block;font-weight:var(--weight-medium);font-size:var(--text-sm)}
+.ops-steps small{display:block;margin-top:2px;font-size:var(--text-xs);color:var(--text-muted)}
+.ops-row{display:flex;gap:var(--space-4);align-items:baseline;justify-content:space-between;padding:var(--row-pad-y,10px) 0;border-top:var(--rule-width) solid var(--border-subtle)}
+.ops-row:first-child{border-top:0}
+.ops-row .t{font-size:var(--text-sm);color:var(--text-primary)}
+.ops-row .m{font-size:var(--text-xs);color:var(--text-muted);margin-top:2px}
+.ops-row .v{font-family:var(--font-mono);font-size:var(--text-sm);white-space:nowrap}
+.ops-meta{font-size:var(--text-xs);color:var(--text-muted)}
+.ops-lede{margin-top:var(--space-1-5);font-size:var(--text-sm);color:var(--text-secondary)}
+.mono{font-family:var(--font-mono)}
+.sub{display:block;font-family:var(--font-mono);font-size:var(--text-2xs);color:var(--text-muted);margin-top:1px}
+.doc{padding:var(--space-10) var(--space-8);max-width:1200px;margin:0 auto}
+.doc h2{font-size:22px;margin:var(--space-10) 0 var(--space-3)}
+.doc p.lead{color:var(--text-secondary);max-width:44em;font-size:15px;line-height:1.7}
+.ramp{width:100%;border-collapse:collapse;font-size:13px;margin-top:var(--space-4)}
+.ramp th,.ramp td{padding:8px 10px;border-top:var(--rule-width) solid var(--border-subtle);text-align:left}
+.ramp th{color:var(--text-muted);font-weight:500}
+.ramp td.n{font-family:var(--font-mono);color:var(--text-secondary)}
+.baseline{display:grid;gap:var(--space-5);margin-top:var(--space-5)}
+.baseline div{position:relative;padding:6px 0;border-bottom:var(--rule-width) dashed var(--border-strong)}
+.baseline .cap{position:absolute;right:0;top:6px;font-family:var(--font-mono);font-size:12px;color:var(--text-muted)}
+@media (max-width:900px){.ops-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<div class="bench" role="toolbar" aria-label="후보 선택">
+  <div class="grp" data-key="density"><span>밀도</span>
+    <button data-v="">원본</button><button data-v="tight">tight</button><button data-v="balanced" aria-pressed="true">balanced</button><button data-v="airy">airy</button></div>
+  <div class="grp" data-key="lang"><span>언어</span>
+    <button data-v="ko" aria-pressed="true">한국어</button><button data-v="en">English</button></div>
+  <div class="grp" data-key="theme"><span>테마</span>
+    <button data-v="dark" aria-pressed="true">dark</button><button data-v="light">light</button></div>
+  <div class="grp" data-key="brand"><span>브랜드</span>
+    <button data-v="" aria-pressed="true">기본</button><button data-v="indigo">indigo</button></div>
+  <div class="grp" data-key="hangul"><span>한글 레이어</span>
+    <button data-v="on" aria-pressed="true">켬</button><button data-v="off">끔 (OS 대체 글꼴)</button></div>
+  <span class="note" id="readout"></span>
+</div>
+
+<!-- The stage: one element carries lang + density + theme + brand, as a real page's <html> would. -->
+<div class="stage" id="stage" lang="ko" data-density="balanced" data-theme="dark">
+<div class="jp-app-shell">
+  <aside class="jp-app-rail">
+    <div style="padding:var(--space-2) var(--space-2-5) var(--space-5);font-weight:500">Pipeline<span style="color:var(--accent-text)">.</span></div>
+    <nav class="jp-sidenav">
+      <div class="jp-sidenav-group" data-i18n="운영|Operations">운영</div>
+      <a class="jp-navitem" data-active="true" href="#" data-i18n="개요|Overview">개요</a>
+      <a class="jp-navitem" href="#" data-i18n="실행 기록|Runs">실행 기록</a>
+      <a class="jp-navitem" href="#"><span data-i18n="수집 소스|Sources">수집 소스</span><span class="jp-navitem-trail">51</span></a>
+      <a class="jp-navitem" href="#" data-i18n="사용량·비용|Usage · cost">사용량·비용</a>
+      <div class="jp-sidenav-group" data-i18n="데이터|Data">데이터</div>
+      <a class="jp-navitem" href="#" data-i18n="처리 단계|Stages">처리 단계</a>
+      <a class="jp-navitem" href="#" data-i18n="품질 지표|Quality">품질 지표</a>
+    </nav>
+  </aside>
+  <div class="jp-app-main">
+    <main class="jp-page" data-width="content">
+      <header class="jp-pagehead" data-size="md">
+        <div class="jp-pagehead-main">
+          <h1 class="jp-pagehead-title" data-i18n="운영 모니터|Operations monitor">운영 모니터</h1>
+          <div class="jp-pagehead-meta"><span class="mono">2026-11-29 03:16 KST</span><span data-i18n="30초마다 갱신|Refreshes every 30s">30초마다 갱신</span></div>
+        </div>
+      </header>
+
+      <section class="jp-section">
+        <div class="jp-card" data-pad="true">
+          <div style="display:flex;justify-content:space-between;gap:var(--space-4);align-items:baseline;flex-wrap:wrap">
+            <h2 style="font-size:var(--text-xl)" data-i18n="11월 29일 정기 실행|Scheduled run · Nov 29">11월 29일 정기 실행</h2>
+            <span class="jp-badge" data-tone="accent" data-i18n="예약 확인 중|Scheduled">예약 확인 중</span>
+          </div>
+          <p class="ops-lede" data-i18n="대상 기간 11-28 · 처리 시작 00:15 · 배포 예정 09:30|Window 11-28 · processing 00:15 · publish 09:30">대상 기간 11-28 · 처리 시작 00:15 · 배포 예정 09:30</p>
+          <div class="ops-steps">
+            <div><b data-i18n="수집|Collect">수집</b><small class="mono">00:22</small></div>
+            <div><b data-i18n="정제|Clean">정제</b><small data-i18n="기록 없음|—">기록 없음</small></div>
+            <div><b data-i18n="집계|Aggregate">집계</b><small data-i18n="기록 없음|—">기록 없음</small></div>
+            <div><b data-i18n="배포|Publish">배포</b><small data-i18n="기록 없음|—">기록 없음</small></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="jp-split" data-side="wide">
+        <section class="jp-section">
+          <div class="jp-section-head"><h2 class="jp-section-title" data-i18n="지금 조치할 일|Needs attention">지금 조치할 일</h2><span class="ops-meta mono">3</span></div>
+          <div class="jp-callout" data-tone="danger">
+            <div>
+              <div class="jp-callout-title" data-i18n="11-28 실행: 레코드 2건이 처리 오류로 빠졌습니다|11-28 run: 2 records dropped by a processing error">11-28 실행: 레코드 2건이 처리 오류로 빠졌습니다</div>
+              <p class="jp-callout-body" data-i18n="주문 이벤트 배치 (10개 파티션) 보류 — SCHEMA_REVIEW_REQUIRED. 제외 건은 검토 기록에 남아 있습니다.|Order events batch (10 partitions) held — SCHEMA_REVIEW_REQUIRED. Excluded items are in the review log.">주문 이벤트 배치 (10개 파티션) 보류 — SCHEMA_REVIEW_REQUIRED. 제외 건은 검토 기록에 남아 있습니다.</p>
+            </div>
+          </div>
+          <div class="jp-card" data-pad="true" style="margin-top:var(--stack-tight)">
+            <div class="ops-row"><div><div class="t" data-i18n="검토 항목 확인이 필요합니다|Open review items">검토 항목 확인이 필요합니다</div><div class="m" data-i18n="최근 배치에 해결되지 않은 검토 항목이 있습니다.|The latest batch has unresolved review items.">최근 배치에 해결되지 않은 검토 항목이 있습니다.</div></div><span class="jp-badge" data-tone="warning" data-i18n="검토|Review">검토</span></div>
+            <div class="ops-row"><div><div class="t" data-i18n="데이터 최신성 확인 1개|1 source past freshness limit">데이터 최신성 확인 1개</div><div class="m" data-i18n="수집은 성공했지만 가장 최근 레코드가 기준보다 오래됐습니다.|Collected fine, but the newest record is older than the limit.">수집은 성공했지만 가장 최근 레코드가 기준보다 오래됐습니다.</div></div><a class="jp-btn" data-variant="link" href="#" data-i18n="경로 보기|View route">경로 보기</a></div>
+          </div>
+        </section>
+        <section class="jp-section">
+          <div class="jp-section-head"><h2 class="jp-section-title" data-i18n="최근 운영 기록|Recent runs">최근 운영 기록</h2></div>
+          <div class="jp-card" data-pad="true">
+            <div class="ops-row"><div><div class="t" data-i18n="최근 전체 배포|Last full publish">최근 전체 배포</div><div class="m mono">2026-11-28 14:30</div></div><span class="v">7/7</span></div>
+            <div class="ops-row"><div><div class="t" data-i18n="상시 수집|Continuous collection">상시 수집</div><div class="m" data-i18n="활성 42 · 등록 51|42 active · 51 registered">활성 42 · 등록 51</div></div><span class="v" style="font-family:var(--font-sans)" data-i18n="주기 초과 0|0 late">주기 초과 0</span></div>
+            <div class="ops-row"><div><div class="t" data-i18n="사용 한도|Plan usage">사용 한도</div><div class="m mono">03:17</div></div><span class="v">5h 0% · 7d 7%</span></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="jp-section">
+        <div class="jp-section-head"><h2 class="jp-section-title" data-i18n="수집 상태|Source status">수집 상태</h2><span class="ops-meta" data-i18n="활성 42 · 대기 3 · 등록 51|42 active · 3 pending · 51 registered">활성 42 · 대기 3 · 등록 51</span></div>
+        <div class="jp-table-wrap jp-card">
+          <table class="jp-table">
+            <thead><tr><th data-i18n="소스 / 식별자|Source / ID">소스 / 식별자</th><th data-i18n="상태|State">상태</th><th data-i18n="최근 점검|Last check">최근 점검</th><th data-i18n="최근 수신|Last item">최근 수신</th><th data-numeric="true" data-i18n="7일 성공 / 실패|7d ok / fail">7일 성공 / 실패</th></tr></thead>
+            <tbody>
+              <tr><td>주문 서비스<span class="sub">orders:stream</span></td><td><span class="jp-badge" data-tone="success" data-i18n="정상|Healthy">정상</span></td><td class="mono">11-29 02:43</td><td class="mono">11-28 21:40</td><td data-numeric="true">147 / 0</td></tr>
+              <tr><td>결제 웹훅<span class="sub">billing:webhook</span></td><td><span class="jp-badge" data-tone="success" data-i18n="정상|Healthy">정상</span></td><td class="mono">11-28 17:31</td><td class="mono">11-24 17:31</td><td data-numeric="true">12 / 0</td></tr>
+              <tr><td>재고 동기화<span class="sub">inventory:sync</span></td><td><span class="jp-badge" data-tone="warning" data-i18n="지연|Late">지연</span></td><td class="mono">11-29 00:33</td><td class="mono">11-27 21:37</td><td data-numeric="true">25 / 1</td></tr>
+              <tr><td>회원 이벤트<span class="sub">accounts:events</span></td><td><span class="jp-badge" data-tone="success" data-i18n="정상|Healthy">정상</span></td><td class="mono">11-29 02:43</td><td class="mono">11-28 17:37</td><td data-numeric="true">147 / 0</td></tr>
+              <tr><td>Status RSS<span class="sub">status:rss</span></td><td><span class="jp-badge" data-tone="success" data-i18n="정상|Healthy">정상</span></td><td class="mono">11-29 03:01</td><td class="mono">11-29 02:58</td><td data-numeric="true">288 / 0</td></tr>
+              <tr><td>공공데이터 API<span class="sub">opendata:api</span></td><td><span class="jp-badge" data-tone="danger" data-i18n="실패|Failing">실패</span></td><td class="mono">11-26 11:30</td><td class="mono">11-10 23:37</td><td data-numeric="true">2 / 5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</div>
+
+<div class="doc" lang="ko">
+  <h2>한 줄 안의 한·영 정렬</h2>
+  <p class="lead">점선은 줄 상자의 바닥입니다. 한글이 라틴 대문자 높이 중앙에 앉고, 숫자와 기호가 같은 기준선에 있으면 맞습니다. 오른쪽 숫자는 실제로 렌더된 글꼴입니다.</p>
+  <div class="baseline" id="baseline">
+    <div style="font-size:32px;font-weight:500;letter-spacing:var(--display-tracking)">2026-11-29 리포트 Report<span class="cap"></span></div>
+    <div style="font-size:22px;font-weight:500">매출·주문 Revenue 4.2M 요청<span class="cap"></span></div>
+    <div style="font-size:15px">API 응답 p95 84ms — 기준 120ms 이하<span class="cap"></span></div>
+    <div style="font-size:13px"><span class="mono">orders:stream · 147 / 0</span> · 수집 완료<span class="cap"></span></div>
+    <div data-mode="editorial" style="font-family:var(--font-display);font-size:36px;font-weight:400;letter-spacing:var(--display-tracking)">지연은 <em class="jp-em">디자인</em> 재료다 · Latency<span class="cap"></span></div>
+  </div>
+
+  <h2>후보별 크기</h2>
+  <p class="lead">같은 역할(role)이 후보마다 몇 px이 되는지. 한국어 페이지는 어떤 후보든 가장 작은 글자가 11.5px 아래로 내려가지 않습니다.</p>
+  <table class="ramp" id="ramp"><thead><tr><th>역할</th><th>쓰는 곳</th><th>속성 없음</th><th>tight</th><th>balanced</th><th>airy</th></tr></thead><tbody></tbody></table>
+</div>
+
+<script>
+const stage=document.getElementById('stage');
+const state={density:'balanced',lang:'ko',theme:'dark',brand:'',hangul:'on'};
+// ?density=&brand=indigo&hangul=off opens a given combination (shareable, and what measure-page.mjs uses).
+new URLSearchParams(location.search).forEach((v,k)=>{if(k in state)state[k]=v});
+document.querySelectorAll('.bench .grp').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===state[g.dataset.key]))));
+const hangulSheet=[...document.styleSheets].find(s=>s.href&&s.href.endsWith('styles.css'));
+function findRule(sheet,file){for(const r of sheet.cssRules){if(r.href&&r.href.includes(file))return r}}
+// Imported sheets ignore .disabled in Chromium, so "off" removes the @import rule and "on" puts it back.
+function toggleHangul(on){
+  if(!hangulSheet)return;
+  const rules=[...hangulSheet.cssRules];const i=rules.findIndex(r=>r.href&&r.href.includes('hangul.css'));
+  if(!on&&i>=0)hangulSheet.deleteRule(i);
+  if(on&&i<0){const j=rules.findIndex(r=>r.href&&r.href.includes('density.css'));hangulSheet.insertRule('@import url("./tokens/hangul.css");',j+1);}
+}
+function apply(){
+  state.density?stage.setAttribute('data-density',state.density):stage.removeAttribute('data-density');
+  stage.setAttribute('lang',state.lang);
+  stage.setAttribute('data-theme',state.theme);document.documentElement.setAttribute('data-theme',state.theme);
+  state.brand?stage.setAttribute('data-brand',state.brand):stage.removeAttribute('data-brand');
+  toggleHangul(state.hangul==='on');
+  stage.querySelectorAll('[data-i18n]').forEach(el=>{const [ko,en]=el.dataset.i18n.split('|');const t=state.lang==='ko'?ko:en;
+    const keep=[...el.children].filter(c=>c.classList.contains('sub')||c.classList.contains('jp-navitem-trail'));
+    if(el.firstElementChild&&!keep.length&&el.children.length)return; el.textContent=t; keep.forEach(k=>el.appendChild(k));});
+  measure();setTimeout(measure,500);
+}
+function measure(){
+  const sizes={};let min=99;
+  stage.querySelectorAll('*').forEach(e=>{if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;
+    const f=parseFloat(getComputedStyle(e).fontSize);sizes[f]=(sizes[f]||0)+1;min=Math.min(min,f)});
+  const acc=getComputedStyle(stage).getPropertyValue('--accent').trim();
+  document.getElementById('readout').textContent=`최소 ${min}px · 크기 ${Object.keys(sizes).length}종 · accent ${acc}`;
+}
+document.querySelectorAll('.bench .grp').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  state[g.dataset.key]=b.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();}));
+
+// Ramp table: read each candidate's real values from the stylesheet.
+const roles=[['--text-2xs','배지 · 표 머리 · 마이크로 라벨'],['--text-xs','메타 · 보조 줄'],['--text-sm','UI 본문 · 표 셀 · 버튼'],['--text-base','본문'],['--text-lg','카드 제목'],['--text-xl','섹션 제목'],['--control-height','버튼 · 입력 높이'],['--card-pad','카드 안쪽 여백'],['--section-gap','섹션 사이'],['--row-pad-y','표 · 목록 행 위아래']];
+const probe=document.createElement('div');probe.setAttribute('lang','ko');document.body.appendChild(probe);
+const tb=document.querySelector('#ramp tbody');
+roles.forEach(([v,use])=>{const tr=document.createElement('tr');tr.innerHTML=`<td class="n">${v}</td><td>${use}</td>`;
+  ['', 'tight','balanced','airy'].forEach(d=>{d?probe.setAttribute('data-density',d):probe.removeAttribute('data-density');
+    const td=document.createElement('td');td.className='n';td.textContent=getComputedStyle(probe).getPropertyValue(v).trim()||'—';tr.appendChild(td)});tb.appendChild(tr)});
+probe.remove();
+document.fonts.ready.then(()=>{apply();
+  document.querySelectorAll('#baseline > div').forEach(d=>{const cap=d.querySelector('.cap');cap.textContent=getComputedStyle(d).fontSize});});
+apply();
+</script>
+</body>
+</html>

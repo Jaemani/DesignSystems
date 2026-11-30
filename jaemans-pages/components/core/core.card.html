@@ -1,0 +1,42 @@
+<!-- @dsCard group="Components" viewport="700x430" name="Core" subtitle="Button, IconButton, Badge, Tag, Card, Kbd" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:18px 20px;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}
+.grp{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--border-subtle)}
+.grp:first-child{border-top:0;padding-top:0}
+.grp>b{font-family:var(--font-label);font-size:var(--text-2xs);font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.r{display:flex;flex-wrap:wrap;gap:9px;align-items:center}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { Button, IconButton, Icon, Badge, Tag, Card, Kbd } = window.JaemanSPagesDesignSystem_1cc71b;
+function Demo(){return(<>
+<div className="grp"><b>Button</b><div className="r">
+<Button variant="primary">Deploy</Button><Button>Preview</Button><Button variant="ghost">Logs</Button><Button variant="danger">Delete</Button><Button variant="link">Read more</Button></div></div>
+<div className="grp"><b>Sizes</b><div className="r">
+<Button size="sm">Small</Button><Button>Medium</Button><Button size="lg">Large</Button>
+<Button variant="primary" iconLeft={<Icon name="rocket" size={14}/>}>With icon</Button>
+<Button loading>Deploying</Button><Button disabled>Disabled</Button></div></div>
+<div className="grp"><b>Icon</b><div className="r">
+<IconButton label="Refresh"><Icon name="refresh-cw" size={15}/></IconButton>
+<IconButton label="Filter" variant="outline"><Icon name="sliders-horizontal" size={15}/></IconButton>
+<IconButton label="Active" variant="outline" active><Icon name="star" size={15}/></IconButton>
+<IconButton label="More" size="sm"><Icon name="ellipsis" size={14}/></IconButton>
+<span style={{display:'flex',gap:14,color:'var(--text-muted)',marginLeft:6}}>
+<Icon name="activity" size={16}/><Icon name="git-branch" size={16}/><Icon name="terminal" size={16}/><Icon name="database" size={16}/><Icon name="globe" size={16}/></span></div></div>
+<div className="grp"><b>Badge</b><div className="r">
+<Badge tone="success" dot>Live</Badge><Badge tone="warning">Degraded</Badge><Badge tone="danger" dot>Failed</Badge>
+<Badge tone="accent">Beta</Badge><Badge>Draft</Badge><Badge variant="outline">v2.4.0</Badge></div></div>
+<div className="grp"><b>Tag</b><div className="r">
+<Tag>TypeScript</Tag><Tag interactive>Systems</Tag><Tag interactive selected>Design</Tag><Tag onRemove={()=>{}}>postgres</Tag><Kbd>⌘</Kbd><Kbd>K</Kbd></div></div>
+<div className="grp"><b>Card</b><div className="r" style={{gap:12,flexWrap:'nowrap'}}>
+<Card pad interactive style={{flex:1}}><div style={{fontSize:'var(--text-sm)',fontWeight:500,marginBottom:5}}>Realtime sync</div><div style={{fontSize:'var(--text-xs)',color:'var(--text-muted)',lineHeight:1.55}}>Interactive — lifts on hover.</div></Card>
+<Card variant="outline" pad style={{flex:1}}><div style={{fontSize:'var(--text-sm)',fontWeight:500,marginBottom:5}}>Outline</div><div style={{fontSize:'var(--text-xs)',color:'var(--text-muted)',lineHeight:1.55}}>No fill, no shadow.</div></Card>
+<Card variant="sunken" pad style={{flex:1}}><div style={{fontSize:'var(--text-sm)',fontWeight:500,marginBottom:5}}>Sunken</div><div style={{fontSize:'var(--text-xs)',color:'var(--text-muted)',lineHeight:1.55}}>Wells and code.</div></Card>
+</div></div>
+</>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script></body></html>

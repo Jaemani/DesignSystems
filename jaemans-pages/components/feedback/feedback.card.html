@@ -1,0 +1,32 @@
+<!-- @dsCard group="Components" viewport="700x420" name="Feedback" subtitle="Callout, Toast, Tooltip, Dialog" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:18px 20px;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}
+.grp{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--border-subtle)}
+.grp:first-child{border-top:0;padding-top:0}
+.grp>b{font-family:var(--font-label);font-size:var(--text-2xs);font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.r{display:flex;flex-wrap:wrap;gap:9px;align-items:center}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { Callout, Toast, Tooltip, Icon, IconButton, Button, Kbd } = window.JaemanSPagesDesignSystem_1cc71b;
+function Demo(){return(<>
+<div className="grp"><b>Callout</b><div className="r" style={{flexDirection:'column',alignItems:'stretch',gap:8}}>
+<Callout icon={<Icon name="info" size={16}/>} title="Tokens are the contract">Change the token, not the component. Every surface follows.</Callout>
+<Callout tone="warning" icon={<Icon name="triangle-alert" size={16}/>}>Rotate keys before moving the domain — existing tokens stop working immediately.</Callout></div></div>
+<div className="grp"><b>Toast</b><div className="r">
+<Toast tone="success" icon={<Icon name="circle-check" size={15}/>} title="Deployed to production" description="edge-cache · 38s" onClose={()=>{}}/>
+<Toast tone="danger" icon={<Icon name="circle-x" size={15}/>} title="Build failed" description="3 type errors in src/api" action={<Button variant="link">View</Button>}/></div></div>
+<div className="grp"><b>Tooltip</b><div className="r" style={{paddingTop:26,gap:22}}>
+<Tooltip content={<span>Command palette <Kbd>⌘K</Kbd></span>}><IconButton label="Command palette" variant="outline"><Icon name="command" size={15}/></IconButton></Tooltip>
+<span style={{position:'relative'}}><span className="jp-tooltip" data-side="top" style={{position:'static',display:'inline-block'}}>Always-on preview of the tooltip chip</span></span></div></div>
+<div className="grp"><b>Dialog</b><div className="r">
+<div className="jp-dialog" style={{maxWidth:440}}>
+<div className="jp-dialog-head"><div style={{flex:1}}><div className="jp-dialog-title">Delete edge-cache?</div><div className="jp-dialog-desc">This removes the service and its 3 environments. It cannot be undone.</div></div></div>
+<div className="jp-dialog-foot"><Button>Cancel</Button><Button variant="danger">Delete</Button></div></div></div></div>
+</>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script></body></html>

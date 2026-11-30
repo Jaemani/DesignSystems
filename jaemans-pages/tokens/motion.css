@@ -1,0 +1,27 @@
+:root{
+--duration-instant:80ms; /* @kind other */
+--duration-fast:120ms; /* @kind other */
+--duration-base:180ms; /* @kind other */
+--duration-slow:280ms; /* @kind other */
+--duration-slower:420ms; /* @kind other */
+/* Everything decelerates. No bounce, no overshoot, no spring. */
+--ease-standard:cubic-bezier(.4,0,.2,1); /* @kind other */
+/* --ease-in-out is an alias of --ease-standard; both names get referenced in the wild. */
+--ease-in-out:cubic-bezier(.4,0,.2,1); /* @kind other */
+--ease-out:cubic-bezier(.22,1,.36,1); /* @kind other */
+--ease-in:cubic-bezier(.5,0,.9,.4); /* @kind other */
+--transition-color:color var(--duration-fast) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard); /* @kind other */
+--transition-transform:transform var(--duration-fast) var(--ease-standard); /* @kind other */
+--transition-panel:opacity var(--duration-base) var(--ease-out),transform var(--duration-base) var(--ease-out); /* @kind other */
+--press-scale:.985; /* @kind other */
+--hover-lift:-1px;
+}
+@media (prefers-reduced-motion:reduce){:root{
+--duration-instant:0ms; /* @kind other */
+--duration-fast:0ms; /* @kind other */
+--duration-base:0ms; /* @kind other */
+--duration-slow:0ms; /* @kind other */
+--duration-slower:0ms; /* @kind other */
+--press-scale:1; /* @kind other */
+--hover-lift:0px;
+}}

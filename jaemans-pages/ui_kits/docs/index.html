@@ -1,0 +1,39 @@
+<!-- @dsCard group="Docs site" viewport="1440x900" name="Docs" subtitle="Three-column documentation: nav, article, table of contents." --> <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Docs — Jaeman's Pages</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;background:var(--canvas)}</style>
+</head><body><div id="root"></div>
+<script type="text/babel" src="DocsShell.jsx"></script>
+<script type="text/babel" src="DocsArticle.jsx"></script>
+<script type="text/babel">
+function DocsApp() {
+  const [theme, setTheme] = React.useState('dark');
+  const [page, setPage] = React.useState('tokens');
+  const [search, setSearch] = React.useState(false);
+  React.useEffect(() => { document.documentElement.setAttribute('data-theme', theme); }, [theme]);
+  React.useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === '/' && e.target.tagName !== 'INPUT') { e.preventDefault(); setSearch(true); }
+      if (e.key === 'Escape') setSearch(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  return (
+    <>
+      <DocsHeader theme={theme} onTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} onSearch={() => setSearch(true)} />
+      <div className="jp-docs-shell">
+        <DocsNav value={page} onChange={setPage} />
+        <DocsArticle />
+        <Toc items={['Installation', 'Core surface tokens', 'Switching theme and mode']} active="Core surface tokens" />
+      </div>
+      <SearchDialog open={search} onClose={() => setSearch(false)} />
+    </>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<DocsApp />);
+</script></body></html>

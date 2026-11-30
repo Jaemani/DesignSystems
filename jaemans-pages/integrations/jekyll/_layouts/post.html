@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-mode="editorial" data-theme="dark">
+  {% include head.html %}
+  <body>
+    {% include site-header.html %}
+    <main class="site-main">
+      <article class="wr-article">
+        <header class="wr-head">
+          <time class="wr-head__date" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}{% if page.categories.size > 0 %}<span class="wr-head__cats"> · {{ page.categories | join: " · " }}</span>{% endif %}</time>
+          <h1>{{ page.title }}</h1>
+          {% if page.description %}<p class="wr-head__dek">{{ page.description }}</p>{% endif %}
+        </header>
+
+        <div class="wr-prose">
+          {{ content }}
+        </div>
+
+        {% if page.motivation %}
+        <aside class="wr-why" aria-labelledby="wr-why-title">
+          <h2 id="wr-why-title">이 글을 쓰게 된 계기</h2>
+          <p>{{ page.motivation }}</p>
+        </aside>
+        {% endif %}
+
+        {% if page.previous or page.next %}
+        <nav class="wr-nav" aria-label="Post navigation">
+          <div class="wr-nav__pair">
+            {% if page.previous %}
+            <a class="wr-nav__item" href="{{ page.previous.url | relative_url }}">
+              <span class="wr-nav__dir">Older · {{ page.previous.date | date: "%Y.%m.%d" }}</span>
+              <span class="wr-nav__title">{{ page.previous.title }}</span>
+            </a>
+            {% endif %}
+            {% if page.next %}
+            <a class="wr-nav__item" href="{{ page.next.url | relative_url }}">
+              <span class="wr-nav__dir">Newer · {{ page.next.date | date: "%Y.%m.%d" }}</span>
+              <span class="wr-nav__title">{{ page.next.title }}</span>
+            </a>
+            {% endif %}
+          </div>
+          <a class="wr-nav__index" href="{{ '/' | relative_url }}">All writing · {{ site.posts.size }} pieces</a>
+        </nav>
+        {% endif %}
+      </article>
+    </main>
+    {% include site-footer.html %}
+  </body>
+</html>

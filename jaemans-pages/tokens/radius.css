@@ -1,0 +1,20 @@
+/* Raw scale below is for role assignment ONLY. Components must use a role
+   (--radius-control / -card / -field / -chip / -media) or they will not square in Editorial. */
+:root{
+--radius-none:0;--radius-xs:3px;--radius-sm:5px;--radius-md:6px;--radius-lg:8px;--radius-xl:12px;--radius-2xl:16px;--radius-pill:999px;
+/* Roles — Console: crisp 6px controls, 8px cards. */
+--radius-control:var(--radius-md);
+--radius-card:var(--radius-lg);
+--radius-field:var(--radius-md);
+--radius-chip:var(--radius-xs);
+--radius-media:var(--radius-lg);
+--border-width:1px;--border-width-strong:1px;--rule-width:1px;
+}
+/* Editorial mode is square: rules and edges do the work instead of corners. */
+[data-mode="editorial"]{
+--radius-control:var(--radius-none);
+--radius-card:var(--radius-none);
+--radius-field:var(--radius-none);
+--radius-chip:var(--radius-none);
+--radius-media:var(--radius-none);
+}

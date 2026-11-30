@@ -1,0 +1,12 @@
+<!-- @dsCard group="Spacing" viewport="700x180" name="Density modes" subtitle="Same components, two densities. Console is compact; Editorial is comfortable." -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css"><style>body{margin:0;padding:16px 18px;background:var(--canvas);color:var(--text-primary);font-family:var(--font-body)}
+.lab{font-family:var(--font-label);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-faint)}
+.mono{font-family:var(--font-mono);font-size:9.5px;color:var(--text-faint)}</style></head><body><div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div><div class="lab" style="margin-bottom:10px">Console (default)</div>
+<div style="display:flex;gap:8px;align-items:center"><button class="jp-btn" data-variant="primary" data-size="sm">28px</button><button class="jp-btn" data-variant="secondary">34px</button><button class="jp-btn" data-variant="ghost" data-size="lg">40px</button></div>
+<div class="mono" style="margin-top:10px">--card-pad 20 · --section-gap 24 · radius 6/8</div></div>
+<div data-mode="editorial" style="padding:14px;background:var(--canvas);border:1px solid var(--border-subtle)"><div class="lab" style="margin-bottom:10px">Editorial</div>
+<div style="display:flex;gap:10px;align-items:center"><button class="jp-btn" data-variant="primary">40px</button><button class="jp-btn" data-variant="secondary">Square</button></div>
+<div class="mono" style="margin-top:10px">--card-pad 24 · --section-gap 40 · radius 0</div></div>
+</div>
+<p style="margin-top:16px;font-size:12.5px;color:var(--text-muted)">Set <code>data-mode="editorial"</code> on any container to switch. Nothing else changes — components read the tokens.</p></body></html>

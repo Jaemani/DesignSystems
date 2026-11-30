@@ -1,0 +1,118 @@
+<!-- @dsCard group="Site" viewport="1280x1400" name="Jekyll blog" subtitle="Real _layouts markup: Ledger index + a post, rendered statically." -->
+<!doctype html>
+<html lang="en" data-mode="editorial" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Jekyll blog preview</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="assets/shared/site.css">
+<link rel="stylesheet" href="assets/css/ledger.css">
+<link rel="stylesheet" href="assets/css/post.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="site-wordmark" href="#">Jaeman&rsquo;s Pages</a>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#">Work</a>
+    <a href="#" aria-current="page">Writing</a>
+    <a href="#">Colophon</a>
+  </nav>
+  <button class="jp-iconbtn jp-theme-toggle" data-size="sm" type="button" aria-label="Switch to light theme">
+    <span class="jp-icon" data-icon="sun" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    </span>
+  </button>
+</header>
+
+<main class="site-main wr-page">
+  <div class="page-head">
+    <div class="page-head__copy">
+      <div class="page-eyebrow">Ledger</div>
+      <h1>Writing</h1>
+      <p class="page-lede">Illustrative rows below — this card exists to show the layout, not to stand in for the real index.</p>
+    </div>
+    <div class="wr-headmeta"><span><b>17</b> pieces</span></div>
+  </div>
+
+  <div class="wr-ledger">
+    <section class="wr-year" aria-labelledby="wr-y-preview-1">
+      <div class="wr-year__marker">
+        <h2 id="wr-y-preview-1">2026</h2>
+        <span class="wr-year__count">3 pieces</span>
+      </div>
+      <div class="wr-entries">
+        <a class="wr-entry" href="#">
+          <time class="wr-entry__date">04.25</time>
+          <span>
+            <span class="wr-entry__title">Example post title, set in the serif</span>
+            <span class="wr-entry__dek">The dek is the post's own auto-excerpt &mdash; the first paragraph, not a hand-written blurb.</span>
+            <span class="wr-entry__cat">AI Agent Engineering &middot; LLM Systems</span>
+          </span>
+        </a>
+        <a class="wr-entry" href="#">
+          <time class="wr-entry__date">03.31</time>
+          <span>
+            <span class="wr-entry__title">A shorter, practical entry</span>
+            <span class="wr-entry__dek">Category rides quietly under the dek in mono &mdash; a fact next to the sentence, not a chip competing with it.</span>
+            <span class="wr-entry__cat">Termux</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </div>
+  <p class="wr-foot">End of ledger &middot; illustrative rows only</p>
+</main>
+
+<main class="site-main" style="margin-top: 64px; border-top: 1px solid var(--border-subtle); padding-top: 48px;">
+  <article class="wr-article">
+    <header class="wr-head">
+      <time class="wr-head__date">2026.04.25 <span class="wr-head__cats">&middot; AI Agent Engineering &middot; LLM Systems</span></time>
+      <h1>Example post title, set in the serif</h1>
+    </header>
+    <div class="wr-prose">
+      <p>Post body renders here from Kramdown. The measure is a fixed 512px, left-aligned to the shared site grid rather than centred &mdash; every other page on the site starts its content at the same left edge.</p>
+      <h2>A section heading</h2>
+      <p>Facts stay in the mono; the argument stays in the serif<sup class="footnote"><a href="#fn-preview">1</a></sup>. That split is the only ornament on the page.</p>
+      <div class="footnotes">
+        <ol>
+          <li id="fn-preview">Kramdown's native footnote markup, styled here &mdash; no custom footnote plugin needed. <a class="footnote-backref" href="#">&#8617;</a></li>
+        </ol>
+      </div>
+    </div>
+    <aside class="wr-why">
+      <h2>이 글을 쓰게 된 계기</h2>
+      <p>Only renders when a post's front matter sets <code>motivation:</code> &mdash; left out entirely otherwise, rather than shown empty.</p>
+    </aside>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <strong>Jaeman&rsquo;s Pages</strong>
+      <p>What is built, what it is for, and whether it is still running.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-link-group">
+        <strong>Sections</strong>
+        <a href="#">Work</a>
+        <a href="#">Writing</a>
+        <a href="#">Colophon</a>
+      </div>
+      <div class="footer-link-group">
+        <strong>Elsewhere</strong>
+        <a href="#">Home</a>
+        <a href="#">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© 2026 Jaeman</span>
+    <span>Pages design system</span>
+  </div>
+</footer>
+
+</body>
+</html>

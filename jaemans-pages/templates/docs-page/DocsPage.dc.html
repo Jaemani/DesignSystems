@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Docs page" description="Three-column documentation: grouped nav, article with code and callouts, on-this-page rail." -->
+<helmet><script src="./ds-base.js"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script><style>body{margin:0;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}a{color:var(--accent-text);text-decoration:none}a:hover{color:var(--accent-hover)}</style></helmet>
+<header style="position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;height:56px;padding:0 24px;border-bottom:1px solid var(--border-subtle);background:color-mix(in srgb,var(--canvas) 88%,transparent);backdrop-filter:blur(10px)">
+<a href="#" style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500;letter-spacing:-0.01em;color:var(--text-primary)"><span>Jaeman<span style="color:var(--accent-text)">.</span>Pages</span><span style="color:var(--text-faint);font-weight:400">/</span><span style="color:var(--text-muted)">Docs</span></a>
+<span class="jp-input-wrap" style="width:260px;margin-left:20px"><span class="jp-input-icon"><i data-lucide="search"></i></span><input class="jp-input" placeholder="Search docs"><kbd class="jp-kbd" style="position:absolute;right:8px;top:50%;transform:translateY(-50%)">/</kbd></span>
+<nav style="margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13px">
+<a href="#" style="color:var(--text-muted)">Guides</a><a href="#" style="color:var(--text-muted)">API</a><a href="#" style="color:var(--text-muted)">Changelog</a>
+<button class="jp-iconbtn" aria-label="Theme" onClick="{{ toggleTheme }}"><i data-lucide="sun"></i></button>
+</nav>
+</header>
+<div class="jp-docs-shell">
+<aside class="jp-docs-nav">
+<div class="jp-sidenav-group">Getting started</div>
+<a class="jp-navitem" href="#">Introduction</a>
+<a class="jp-navitem" href="#">Installation</a>
+<a class="jp-navitem" data-active="true" href="#">Design tokens</a>
+<div class="jp-sidenav-group" style="margin-top:16px">Foundations</div>
+<a class="jp-navitem" href="#">Colour</a>
+<a class="jp-navitem" href="#">Typography</a>
+<a class="jp-navitem" href="#">Spacing</a>
+<a class="jp-navitem" href="#">Motion</a>
+<div class="jp-sidenav-group" style="margin-top:16px">Components</div>
+<a class="jp-navitem" href="#">Button</a>
+<a class="jp-navitem" href="#">Collection</a>
+<a class="jp-navitem" href="#">Table</a>
+</aside>
+<main class="jp-page" data-width="prose" style="margin:0">
+<nav style="display:flex;align-items:center;gap:8px;margin-bottom:18px;font-size:12px;color:var(--text-muted)"><a href="#">Docs</a><span style="color:var(--text-faint)">/</span><a href="#">Getting started</a><span style="color:var(--text-faint)">/</span><span style="color:var(--text-primary)">Design tokens</span></nav>
+<header class="jp-pagehead" data-size="md" data-divider="true">
+<div class="jp-pagehead-main">
+<div class="jp-pagehead-eyebrow">Getting started</div>
+<h1 class="jp-pagehead-title">Design tokens</h1>
+<p class="jp-pagehead-lede">Every value in the system is a CSS custom property. Components read tokens; pages read semantic aliases.</p>
+</div>
+</header>
+<div class="jp-prose">
+<p>Tokens live in three layers. Raw scales define the palette, semantic aliases assign meaning, and density roles adapt both to the current mode. A page touches only the middle layer.</p>
+<h2 id="layers">The three layers</h2>
+<p>Never reach past an alias into a raw scale — that is how a redesign becomes a rewrite.</p>
+<pre><code>--navy-800      /* raw    — tokens/ only */
+--surface-1     /* alias  — components and pages */
+--card-pad      /* role   — changes per mode */</code></pre>
+<div class="jp-callout" data-tone="info"><span class="jp-callout-icon"><i data-lucide="info"></i></span><div><div class="jp-callout-title">One accent per surface</div><p class="jp-callout-body">Console resolves <code>--accent</code> to steel-cyan, Editorial to copper. Setting both on one screen is the most common mistake.</p></div></div>
+<h2 id="modes">Modes</h2>
+<p>Mode is a single attribute on a container. It swaps the display face, the density roles and every radius at once.</p>
+<pre><code>&lt;html data-theme="dark" data-mode="editorial"&gt;</code></pre>
+<h2 id="reference">Reference</h2>
+<table>
+<thead><tr><th>Token</th><th>Console</th><th>Editorial</th></tr></thead>
+<tbody>
+<tr><td><code>--card-pad</code></td><td>20px</td><td>24px</td></tr>
+<tr><td><code>--section-gap</code></td><td>24px</td><td>40px</td></tr>
+<tr><td><code>--radius-card</code></td><td>8px</td><td>0</td></tr>
+<tr><td><code>--measure-prose</code></td><td>68ch</td><td>60ch</td></tr>
+</tbody>
+</table>
+<div class="jp-callout" data-tone="warning"><span class="jp-callout-icon"><i data-lucide="triangle-alert"></i></span><div><div class="jp-callout-title">Do not override roles locally</div><p class="jp-callout-body">If Editorial needs a corner or Console needs more air, change the role in <code>tokens/</code> so every page moves together.</p></div></div>
+</div>
+<nav style="display:flex;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--border)">
+<a href="#" style="flex:1;display:grid;gap:6px"><span class="jp-sidenav-group" style="margin:0;padding:0">Previous</span><span style="font-size:15px;color:var(--text-primary)">Installation</span></a>
+<a href="#" style="flex:1;display:grid;gap:6px;text-align:right"><span class="jp-sidenav-group" style="margin:0;padding:0">Next</span><span style="font-size:15px;color:var(--text-primary)">Colour</span></a>
+</nav>
+</main>
+<aside class="jp-docs-toc">
+<div class="jp-sidenav-group">On this page</div>
+<a href="#layers" style="display:block;padding:5px 0;font-size:12.5px;color:var(--text-primary)">The three layers</a>
+<a href="#modes" style="display:block;padding:5px 0;font-size:12.5px;color:var(--text-muted)">Modes</a>
+<a href="#reference" style="display:block;padding:5px 0;font-size:12.5px;color:var(--text-muted)">Reference</a>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    const el = document.documentElement;
+    el.setAttribute('data-theme', this.props.theme ?? 'dark');
+    el.removeAttribute('data-mode');
+    const draw = () => window.lucide && window.lucide.createIcons({ attrs: { 'stroke-width': 1.5, width: 15, height: 15 } });
+    draw(); setTimeout(draw, 400); setTimeout(draw, 1000);
+  }
+  componentDidUpdate() { this.componentDidMount(); }
+  renderVals() {
+    return {
+      toggleTheme: () => {
+        const el = document.documentElement;
+        el.setAttribute('data-theme', el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

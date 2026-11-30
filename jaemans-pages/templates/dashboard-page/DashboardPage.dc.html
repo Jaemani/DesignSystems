@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Dashboard page" description="Console-mode app screen: sidebar, top bar, stat row, table card." -->
+<helmet><script src="./ds-base.js"></script><script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script><style>body{margin:0;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}a{color:var(--accent-text);text-decoration:none}a:hover{color:var(--accent-hover)}</style></helmet>
+<div style="display:flex;min-height:100vh">
+<aside style="width:236px;flex:none;border-right:1px solid var(--border-subtle);background:var(--surface-3);display:flex;flex-direction:column">
+<div style="height:56px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--border-subtle);font-size:15px;font-weight:500;letter-spacing:-0.01em"><span>Jaeman<span style="color:var(--accent-text)">.</span>Pages</span></div>
+<nav style="padding:16px 12px;display:flex;flex-direction:column;gap:2px">
+<div class="jp-sidenav-group">Workspace</div>
+<a class="jp-navitem" data-active="true" href="#"><i data-lucide="layout-dashboard"></i>Overview</a>
+<a class="jp-navitem" href="#"><i data-lucide="box"></i>Services</a>
+<a class="jp-navitem" href="#"><i data-lucide="git-branch"></i>Deployments</a>
+<a class="jp-navitem" href="#"><i data-lucide="activity"></i>Metrics</a>
+<div class="jp-sidenav-group" style="margin-top:18px">Account</div>
+<a class="jp-navitem" href="#"><i data-lucide="settings"></i>Settings</a>
+<a class="jp-navitem" href="#"><i data-lucide="key-round"></i>Access</a>
+</nav>
+</aside>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column">
+<header style="height:56px;display:flex;align-items:center;gap:12px;padding:0 32px;border-bottom:1px solid var(--border-subtle)">
+<nav style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted)"><a href="#">Workspace</a><span style="color:var(--text-faint)">/</span><span style="color:var(--text-primary)">Overview</span></nav>
+<div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+<span class="jp-input-wrap" style="width:200px"><span class="jp-input-icon"><i data-lucide="search"></i></span><input class="jp-input" placeholder="Search"></span>
+<button class="jp-iconbtn" aria-label="Notifications"><i data-lucide="bell"></i></button>
+<button class="jp-iconbtn" aria-label="Theme" onClick="{{ toggleTheme }}"><i data-lucide="sun"></i></button>
+</div>
+</header>
+<main class="jp-page" data-width="content" style="flex:1">
+<header class="jp-pagehead" data-size="md" data-divider="true">
+<div class="jp-pagehead-main">
+<div class="jp-pagehead-eyebrow">Production</div>
+<h1 class="jp-pagehead-title">Overview</h1>
+<div class="jp-pagehead-meta"><span>12 services</span><i>·</i><span>region icn1</span><i>·</i><span>updated 2m ago</span></div>
+</div>
+<div class="jp-pagehead-aside"><button class="jp-btn" data-variant="secondary">Preview</button><button class="jp-btn" data-variant="primary">Deploy</button></div>
+</header>
+<div class="jp-cols" data-cols="4" style="margin-bottom:24px">
+<div class="jp-stat"><span class="jp-stat-label">Requests</span><span class="jp-stat-value">4.2M<span class="jp-stat-delta" data-trend="up">+12%</span></span><span class="jp-stat-foot">last 7 days</span></div>
+<div class="jp-stat"><span class="jp-stat-label">p95 latency</span><span class="jp-stat-value">84<span style="font-size:var(--text-md);color:var(--text-muted)">ms</span><span class="jp-stat-delta" data-trend="up">−9%</span></span><span class="jp-stat-foot">last 7 days</span></div>
+<div class="jp-stat"><span class="jp-stat-label">Error rate</span><span class="jp-stat-value">0.02<span style="font-size:var(--text-md);color:var(--text-muted)">%</span><span class="jp-stat-delta" data-trend="down">+0.4%</span></span><span class="jp-stat-foot">last 7 days</span></div>
+<div class="jp-stat"><span class="jp-stat-label">Build time</span><span class="jp-stat-value">38<span style="font-size:var(--text-md);color:var(--text-muted)">s</span><span class="jp-stat-delta" data-trend="up">−4s</span></span><span class="jp-stat-foot">last 20 builds</span></div>
+</div>
+<section class="jp-section">
+<div class="jp-section-head"><h2 class="jp-section-title">Services</h2><div class="jp-section-aside"><button class="jp-btn" data-variant="ghost" data-size="sm">Filter</button><button class="jp-btn" data-variant="secondary" data-size="sm">Add service</button></div></div>
+<div class="jp-card"><div class="jp-card-body" style="padding:0">
+<table class="jp-table">
+<thead><tr><th>Service</th><th>Environment</th><th>Status</th><th data-numeric="true">p95</th><th data-numeric="true">Deployed</th></tr></thead>
+<tbody>
+<tr><td>api-gateway</td><td>production</td><td><span class="jp-badge" data-tone="success"><i class="jp-dot"></i>Live</span></td><td data-numeric="true">84ms</td><td data-numeric="true">2m ago</td></tr>
+<tr><td>worker-pool</td><td>production</td><td><span class="jp-badge" data-tone="success"><i class="jp-dot"></i>Live</span></td><td data-numeric="true">126ms</td><td data-numeric="true">14m ago</td></tr>
+<tr><td>edge-cache</td><td>preview</td><td><span class="jp-badge" data-tone="warning"><i class="jp-dot"></i>Building</span></td><td data-numeric="true">—</td><td data-numeric="true">1h ago</td></tr>
+<tr><td>image-proxy</td><td>production</td><td><span class="jp-badge" data-tone="success"><i class="jp-dot"></i>Live</span></td><td data-numeric="true">210ms</td><td data-numeric="true">3h ago</td></tr>
+</tbody>
+</table>
+</div></div>
+</section>
+<section class="jp-section">
+<div class="jp-section-head"><h2 class="jp-section-title">Recent activity</h2></div>
+<div class="jp-card" data-variant="outline"><div class="jp-card-body">
+<div class="jp-empty" data-variant="bare"><span class="jp-empty-icon"><i data-lucide="inbox"></i></span><div class="jp-empty-title">No events in the last hour</div><p class="jp-empty-body">Deployments, rollbacks and alerts appear here as they happen.</p></div>
+</div></div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:860},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;dark&quot;,&quot;light&quot;],&quot;default&quot;:&quot;dark&quot;,&quot;tsType&quot;:&quot;'dark'|'light'&quot;}}">
+class Component extends DCLogic {
+  state = { theme: null };
+  componentDidMount() { this.apply(this.props.theme ?? 'dark'); }
+  componentDidUpdate(prev) { if (prev.theme !== this.props.theme) this.apply(this.props.theme ?? 'dark'); }
+  apply(theme) {
+    const el = document.documentElement;
+    el.setAttribute('data-theme', this.state.theme || theme);
+    el.removeAttribute('data-mode');
+    this.icons();
+  }
+  icons() {
+    const draw = () => window.lucide && window.lucide.createIcons({ attrs: { 'stroke-width': 1.5, width: 15, height: 15 } });
+    draw(); setTimeout(draw, 300); setTimeout(draw, 900);
+  }
+  renderVals() {
+    return {
+      toggleTheme: () => {
+        const el = document.documentElement;
+        const next = el.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        el.setAttribute('data-theme', next);
+        this.setState({ theme: next });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

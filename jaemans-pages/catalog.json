@@ -1,0 +1,826 @@
+{
+  "generated": "2026-11-28T19:45:02.855Z",
+  "title": "Jaeman's Pages",
+  "cards": [
+    {
+      "path": "components/core/core.card.html",
+      "group": "Components",
+      "name": "Core",
+      "subtitle": "Button, IconButton, Badge, Tag, Card, Kbd",
+      "width": 700,
+      "height": 430
+    },
+    {
+      "path": "components/data/charts.card.html",
+      "group": "Components",
+      "name": "Chart",
+      "subtitle": "Line, area, bar, stacked, sparkline, donut, scatter, heatmap — one grid, one readout, one legend.",
+      "width": 700,
+      "height": 620
+    },
+    {
+      "path": "components/data/data.card.html",
+      "group": "Components",
+      "name": "Data",
+      "subtitle": "StatCard, Table",
+      "width": 700,
+      "height": 360
+    },
+    {
+      "path": "components/feedback/dialog.card.html",
+      "group": "Components",
+      "name": "Dialog",
+      "subtitle": "Open state. Tab stays inside; Esc closes and returns focus to the opener.",
+      "width": 700,
+      "height": 300
+    },
+    {
+      "path": "components/feedback/feedback.card.html",
+      "group": "Components",
+      "name": "Feedback",
+      "subtitle": "Callout, Toast, Tooltip, Dialog",
+      "width": 700,
+      "height": 420
+    },
+    {
+      "path": "components/feedback/loading.card.html",
+      "group": "Components",
+      "name": "Skeleton",
+      "subtitle": "Loading state — shape-preserving, never a spinner.",
+      "width": 700,
+      "height": 230
+    },
+    {
+      "path": "components/forms/forms.card.html",
+      "group": "Components",
+      "name": "Forms",
+      "subtitle": "Field, Input, Select, Checkbox, Radio, Switch",
+      "width": 700,
+      "height": 400
+    },
+    {
+      "path": "components/layout/layout.card.html",
+      "group": "Components",
+      "name": "Layout",
+      "subtitle": "PageHeader, Section, Collection, Figure, EmptyState, Pagination",
+      "width": 700,
+      "height": 420
+    },
+    {
+      "path": "components/navigation/navigation.card.html",
+      "group": "Components",
+      "name": "Navigation",
+      "subtitle": "Tabs, Breadcrumb, SideNav",
+      "width": 700,
+      "height": 360
+    },
+    {
+      "path": "guidelines/borders.html",
+      "group": "Brand",
+      "name": "Borders & rules",
+      "subtitle": "Three weights of the same idea. All 1px — only the alpha changes.",
+      "width": 700,
+      "height": 160
+    },
+    {
+      "path": "guidelines/brand-wordmark.html",
+      "group": "Brand",
+      "name": "Wordmark",
+      "subtitle": "No logo mark exists — the name is set in type. Two lockups, nothing else.",
+      "width": 700,
+      "height": 180
+    },
+    {
+      "path": "guidelines/brands.html",
+      "group": "Brand",
+      "name": "Brand variants",
+      "subtitle": "data-brand swaps the accent family only — structure and neutrals never move.",
+      "width": 700,
+      "height": 330
+    },
+    {
+      "path": "guidelines/breakpoints.html",
+      "group": "Spacing",
+      "name": "Breakpoints",
+      "subtitle": "Four widths, fluid display type, 44px minimum tap target.",
+      "width": 700,
+      "height": 210
+    },
+    {
+      "path": "guidelines/color-accent-console.html",
+      "group": "Colors",
+      "name": "Accent — Console",
+      "subtitle": "Steel-cyan #5497B1. One accent per view, used like an indicator light.",
+      "width": 700,
+      "height": 160
+    },
+    {
+      "path": "guidelines/color-accent-editorial.html",
+      "group": "Colors",
+      "name": "Accent — Editorial",
+      "subtitle": "Copper #C98748. Only on writing and case-study surfaces.",
+      "width": 700,
+      "height": 160
+    },
+    {
+      "path": "guidelines/color-charts.html",
+      "group": "Colors",
+      "name": "Data series",
+      "subtitle": "Five-step series for dashboard charts, in fixed order.",
+      "width": 700,
+      "height": 140
+    },
+    {
+      "path": "guidelines/color-navy-scale.html",
+      "group": "Colors",
+      "name": "Navy scale",
+      "subtitle": "The raw spine. Blue-cast at every step — no neutral grey anywhere.",
+      "width": 700,
+      "height": 120
+    },
+    {
+      "path": "guidelines/color-semantic.html",
+      "group": "Colors",
+      "name": "Semantic",
+      "subtitle": "Muted on purpose — they signal, they don't shout.",
+      "width": 700,
+      "height": 150
+    },
+    {
+      "path": "guidelines/color-surfaces-dark.html",
+      "group": "Colors",
+      "name": "Surfaces — dark",
+      "subtitle": "Canvas and the three surface levels. Dark is the default theme.",
+      "width": 700,
+      "height": 130
+    },
+    {
+      "path": "guidelines/color-surfaces-light.html",
+      "group": "Colors",
+      "name": "Surfaces — light",
+      "subtitle": "Cool porcelain, never pure white behind cards.",
+      "width": 700,
+      "height": 130
+    },
+    {
+      "path": "guidelines/color-text-dark.html",
+      "group": "Colors",
+      "name": "Text ramp",
+      "subtitle": "Four steps. Body copy never drops below --text-secondary.",
+      "width": 700,
+      "height": 150
+    },
+    {
+      "path": "guidelines/color-warm-scale.html",
+      "group": "Colors",
+      "name": "Warm neutrals",
+      "subtitle": "Editorial text on navy, and Editorial paper in light mode.",
+      "width": 700,
+      "height": 120
+    },
+    {
+      "path": "guidelines/elevation.html",
+      "group": "Brand",
+      "name": "Elevation",
+      "subtitle": "Two-part shadows: a 1px contact edge plus a wide soft ambient. Never one blurry drop.",
+      "width": 700,
+      "height": 170
+    },
+    {
+      "path": "guidelines/emphasis.html",
+      "group": "Type",
+      "name": "Emphasis",
+      "subtitle": "The one display gesture — italic serif in copper (Editorial), upright in cyan (Console).",
+      "width": 700,
+      "height": 230
+    },
+    {
+      "path": "guidelines/iconography.html",
+      "group": "Brand",
+      "name": "Iconography rules",
+      "subtitle": "Lucide at stroke 1.5. No emoji, no second set. The Icons group holds the 135-glyph inventory.",
+      "width": 700,
+      "height": 170
+    },
+    {
+      "path": "guidelines/icons/actions.html",
+      "group": "Icons",
+      "name": "Actions",
+      "subtitle": "One verb per glyph — never two glyphs for the same verb.",
+      "width": 700,
+      "height": 350
+    },
+    {
+      "path": "guidelines/icons/alternates.html",
+      "group": "Icons",
+      "name": "Picking between near-duplicates",
+      "subtitle": "Lucide ships several glyphs per verb. These are the ones worth a decision.",
+      "width": 700,
+      "height": 330
+    },
+    {
+      "path": "guidelines/icons/code.html",
+      "group": "Icons",
+      "name": "Code & git",
+      "subtitle": "Developer surfaces — diffs, branches, terminals.",
+      "width": 700,
+      "height": 250
+    },
+    {
+      "path": "guidelines/icons/data.html",
+      "group": "Icons",
+      "name": "Data",
+      "subtitle": "Charts, filters, sorting, metrics, time.",
+      "width": 700,
+      "height": 236
+    },
+    {
+      "path": "guidelines/icons/navigation.html",
+      "group": "Icons",
+      "name": "Navigation",
+      "subtitle": "Sidebars, breadcrumbs, back and forward.",
+      "width": 700,
+      "height": 250
+    },
+    {
+      "path": "guidelines/icons/people.html",
+      "group": "Icons",
+      "name": "People",
+      "subtitle": "Accounts, teams, threads.",
+      "width": 700,
+      "height": 160
+    },
+    {
+      "path": "guidelines/icons/resources.html",
+      "group": "Icons",
+      "name": "Resources",
+      "subtitle": "The nouns of a product: services, files, records.",
+      "width": 700,
+      "height": 224
+    },
+    {
+      "path": "guidelines/icons/status.html",
+      "group": "Icons",
+      "name": "Status",
+      "subtitle": "Always paired with a word — colour and glyph are never the only signal.",
+      "width": 700,
+      "height": 224
+    },
+    {
+      "path": "guidelines/icons/system.html",
+      "group": "Icons",
+      "name": "System",
+      "subtitle": "Preferences, keys, themes, docs.",
+      "width": 700,
+      "height": 236
+    },
+    {
+      "path": "guidelines/motion.html",
+      "group": "Brand",
+      "name": "Motion",
+      "subtitle": "Everything decelerates. No bounce, no overshoot, no spring.",
+      "width": 700,
+      "height": 180
+    },
+    {
+      "path": "guidelines/page-anatomy.html",
+      "group": "Layout",
+      "name": "Page anatomy",
+      "subtitle": "The order every page follows: header, sections, collection, pagination.",
+      "width": 700,
+      "height": 300
+    },
+    {
+      "path": "guidelines/radius-scale.html",
+      "group": "Spacing",
+      "name": "Radius",
+      "subtitle": "Crisp, not soft. Controls 6px, cards 8px, nothing above 16 except pills.",
+      "width": 700,
+      "height": 150
+    },
+    {
+      "path": "guidelines/space-anatomy.html",
+      "group": "Spacing",
+      "name": "Card anatomy",
+      "subtitle": "Where the tokens land in a real Console card.",
+      "width": 700,
+      "height": 210
+    },
+    {
+      "path": "guidelines/space-density.html",
+      "group": "Spacing",
+      "name": "Density modes",
+      "subtitle": "Same components, two densities. Console is compact; Editorial is comfortable.",
+      "width": 700,
+      "height": 180
+    },
+    {
+      "path": "guidelines/space-scale.html",
+      "group": "Spacing",
+      "name": "Space scale",
+      "subtitle": "4px grid with 2/6/10 half-steps for dense Console chrome.",
+      "width": 700,
+      "height": 170
+    },
+    {
+      "path": "guidelines/states.html",
+      "group": "Brand",
+      "name": "Interaction states",
+      "subtitle": "Rest, hover, press, focus, disabled — shown side by side (states forced).",
+      "width": 700,
+      "height": 200
+    },
+    {
+      "path": "guidelines/surfaces/app-and-content.html",
+      "group": "Surfaces",
+      "name": "App & content surfaces",
+      "subtitle": "Settings, onboarding, palette, diff, feed, board, changelog, pricing, repo, billing.",
+      "width": 1240,
+      "height": 900
+    },
+    {
+      "path": "guidelines/surfaces/product.html",
+      "group": "Surfaces",
+      "name": "Product surfaces",
+      "subtitle": "Analytics, logs, admin CRUD, status, auth, API reference — built from existing parts only.",
+      "width": 1240,
+      "height": 900
+    },
+    {
+      "path": "guidelines/syntax.html",
+      "group": "Colors",
+      "name": "Code syntax",
+      "subtitle": "Five roles, low chroma — remapped per mode so code never adds a hue.",
+      "width": 700,
+      "height": 260
+    },
+    {
+      "path": "guidelines/type-body.html",
+      "group": "Type",
+      "name": "Body & prose",
+      "subtitle": "14.5px in Console, 16px in Editorial. Measure capped at 68ch / 60ch.",
+      "width": 700,
+      "height": 200
+    },
+    {
+      "path": "guidelines/type-display-console.html",
+      "group": "Type",
+      "name": "Display — Console",
+      "subtitle": "Geist Medium, tracking −3.5%. Product headings and dashboard titles.",
+      "width": 700,
+      "height": 210
+    },
+    {
+      "path": "guidelines/type-display-editorial.html",
+      "group": "Type",
+      "name": "Display — Editorial",
+      "subtitle": "Newsreader Medium. Writing, case studies, anything long-form.",
+      "width": 700,
+      "height": 210
+    },
+    {
+      "path": "guidelines/type-mono.html",
+      "group": "Type",
+      "name": "Mono & labels",
+      "subtitle": "Geist Mono. Every label, every number, every identifier.",
+      "width": 700,
+      "height": 190
+    },
+    {
+      "path": "guidelines/type-weights.html",
+      "group": "Type",
+      "name": "Weights & tracking",
+      "subtitle": "Four weights. 600 is reserved for micro-labels, never for headings.",
+      "width": 700,
+      "height": 170
+    },
+    {
+      "path": "integrations/jekyll/preview.html",
+      "group": "Site",
+      "name": "Jekyll blog",
+      "subtitle": "Real _layouts markup: Ledger index + a post, rendered statically.",
+      "width": 1280,
+      "height": 1400
+    },
+    {
+      "path": "ui_kits/case-study/index.html",
+      "group": "Case study",
+      "name": "Case study",
+      "subtitle": "Editorial mode: serif display, warm text, square corners, copper accent.",
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "path": "ui_kits/console-dashboard/index.html",
+      "group": "Console dashboard",
+      "name": "Dashboard",
+      "subtitle": "Overview, services and settings — the Console mode in full.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "ui_kits/docs/index.html",
+      "group": "Docs site",
+      "name": "Docs",
+      "subtitle": "Three-column documentation: nav, article, table of contents.",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "pages": [
+    {
+      "path": "guidelines/ko-en-candidates.html",
+      "name": "한·영 밀도 후보",
+      "subtitle": "밀도 · 언어 · 테마 · 브랜드를 바꿔 보는 콘솔 화면"
+    },
+    {
+      "path": "guidelines/data-shapes.html",
+      "name": "데이터 모양",
+      "subtitle": "채택하지 않는 모양과 대체 패턴"
+    },
+    {
+      "path": "guidelines/_contrast-sweep.html",
+      "name": "Contrast sweep",
+      "subtitle": "모든 텍스트 토큰 × 표면 × 테마 대비 측정"
+    },
+    {
+      "path": "guidelines/_mobile-audit.html",
+      "name": "Mobile audit",
+      "subtitle": "390px에서 가로 스크롤 · 탭 영역 · 글자 크기 검사"
+    }
+  ],
+  "templates": [
+    {
+      "path": "templates/article/Article.dc.html",
+      "name": "Article",
+      "subtitle": "Editorial long-form page: serif hero, prose measure, pull quote, prev/next.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "templates/dashboard-page/DashboardPage.dc.html",
+      "name": "Dashboard page",
+      "subtitle": "Console-mode app screen: sidebar, top bar, stat row, table card.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "templates/docs-page/DocsPage.dc.html",
+      "name": "Docs page",
+      "subtitle": "Three-column documentation: grouped nav, article with code and callouts, on-this-page rail.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "templates/index-page/IndexPage.dc.html",
+      "name": "Index page",
+      "subtitle": "Collection page in plates, ledger or deck layout — projects, notes, lab, archives.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "templates/landing-page/LandingPage.dc.html",
+      "name": "Landing page",
+      "subtitle": "Editorial homepage: stated hero, selected work, recent writing, availability.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "templates/status-page/StatusPage.dc.html",
+      "name": "Status page",
+      "subtitle": "404, 500 and offline — the states every site needs and no one designs.",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "docs": [
+    {
+      "path": "readme.md",
+      "title": "Jaeman's Pages — Design System",
+      "section": "overview"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "title": "Changelog",
+      "section": "guides"
+    },
+    {
+      "path": "guidelines/brands.md",
+      "title": "Brands — one system, many products",
+      "section": "guides"
+    },
+    {
+      "path": "guidelines/charts.md",
+      "title": "Charts",
+      "section": "guides"
+    },
+    {
+      "path": "guidelines/correction.md",
+      "title": "교정 프로토콜",
+      "section": "guides"
+    },
+    {
+      "path": "guidelines/data-shapes.md",
+      "title": "데이터 모양 — 채택 게이트",
+      "section": "guides"
+    },
+    {
+      "path": "guidelines/extending.md",
+      "title": "Extending the system",
+      "section": "guides"
+    },
+    {
+      "path": "guidelines/finishing.md",
+      "title": "Finishing",
+      "section": "guides"
+    },
+    {
+      "path": "guidelines/interop.md",
+      "title": "Using this system outside React",
+      "section": "guides"
+    },
+    {
+      "path": "guidelines/korean.md",
+      "title": "한·영 혼용 타이포그래피",
+      "section": "guides"
+    },
+    {
+      "path": "guidelines/new-component.md",
+      "title": "Building something the system does not have",
+      "section": "guides"
+    },
+    {
+      "path": "guidelines/rules.md",
+      "title": "Rules",
+      "section": "guides"
+    },
+    {
+      "path": "integrations/jekyll/README.md",
+      "title": "Applying the system to the Jekyll blog (blog.jaemani.com)",
+      "section": "notes"
+    },
+    {
+      "path": "SKILL.md",
+      "title": "SKILL",
+      "section": "guides"
+    },
+    {
+      "path": "templates/README.md",
+      "title": "Templates",
+      "section": "notes"
+    },
+    {
+      "path": "ui_kits/case-study/README.md",
+      "title": "UI kit — Case study (Editorial mode)",
+      "section": "notes"
+    },
+    {
+      "path": "ui_kits/console-dashboard/README.md",
+      "title": "UI kit — Console dashboard",
+      "section": "notes"
+    },
+    {
+      "path": "ui_kits/docs/README.md",
+      "title": "UI kit — Docs site",
+      "section": "notes"
+    }
+  ],
+  "components": [
+    {
+      "name": "Badge",
+      "group": "core",
+      "guide": "components/core/Badge.prompt.md",
+      "types": "components/core/Badge.d.ts"
+    },
+    {
+      "name": "Button",
+      "group": "core",
+      "guide": "components/core/Button.prompt.md",
+      "types": "components/core/Button.d.ts"
+    },
+    {
+      "name": "Card",
+      "group": "core",
+      "guide": "components/core/Card.prompt.md",
+      "types": "components/core/Card.d.ts"
+    },
+    {
+      "name": "Icon",
+      "group": "core",
+      "guide": "components/core/Icon.prompt.md",
+      "types": "components/core/Icon.d.ts"
+    },
+    {
+      "name": "IconButton",
+      "group": "core",
+      "guide": "components/core/IconButton.prompt.md",
+      "types": "components/core/IconButton.d.ts"
+    },
+    {
+      "name": "Kbd",
+      "group": "core",
+      "guide": "components/core/Kbd.prompt.md",
+      "types": "components/core/Kbd.d.ts"
+    },
+    {
+      "name": "Tag",
+      "group": "core",
+      "guide": "components/core/Tag.prompt.md",
+      "types": "components/core/Tag.d.ts"
+    },
+    {
+      "name": "Chart",
+      "group": "data",
+      "guide": "components/data/Chart.prompt.md",
+      "types": "components/data/Chart.d.ts"
+    },
+    {
+      "name": "ChartLegend",
+      "group": "data",
+      "guide": "components/data/ChartLegend.prompt.md",
+      "types": "components/data/ChartLegend.d.ts"
+    },
+    {
+      "name": "Donut",
+      "group": "data",
+      "guide": "components/data/Donut.prompt.md",
+      "types": "components/data/Donut.d.ts"
+    },
+    {
+      "name": "Heatmap",
+      "group": "data",
+      "guide": "components/data/Heatmap.prompt.md",
+      "types": "components/data/Heatmap.d.ts"
+    },
+    {
+      "name": "Scatter",
+      "group": "data",
+      "guide": "components/data/Scatter.prompt.md",
+      "types": "components/data/Scatter.d.ts"
+    },
+    {
+      "name": "StatCard",
+      "group": "data",
+      "guide": "components/data/StatCard.prompt.md",
+      "types": "components/data/StatCard.d.ts"
+    },
+    {
+      "name": "Table",
+      "group": "data",
+      "guide": "components/data/Table.prompt.md",
+      "types": "components/data/Table.d.ts"
+    },
+    {
+      "name": "Callout",
+      "group": "feedback",
+      "guide": "components/feedback/Callout.prompt.md",
+      "types": "components/feedback/Callout.d.ts"
+    },
+    {
+      "name": "Dialog",
+      "group": "feedback",
+      "guide": "components/feedback/Dialog.prompt.md",
+      "types": "components/feedback/Dialog.d.ts"
+    },
+    {
+      "name": "Skeleton",
+      "group": "feedback",
+      "guide": "components/feedback/Skeleton.prompt.md",
+      "types": "components/feedback/Skeleton.d.ts"
+    },
+    {
+      "name": "Toast",
+      "group": "feedback",
+      "guide": "components/feedback/Toast.prompt.md",
+      "types": "components/feedback/Toast.d.ts"
+    },
+    {
+      "name": "Tooltip",
+      "group": "feedback",
+      "guide": "components/feedback/Tooltip.prompt.md",
+      "types": "components/feedback/Tooltip.d.ts"
+    },
+    {
+      "name": "Checkbox",
+      "group": "forms",
+      "guide": "components/forms/Checkbox.prompt.md",
+      "types": "components/forms/Checkbox.d.ts"
+    },
+    {
+      "name": "Field",
+      "group": "forms",
+      "guide": "components/forms/Field.prompt.md",
+      "types": "components/forms/Field.d.ts"
+    },
+    {
+      "name": "Input",
+      "group": "forms",
+      "guide": "components/forms/Input.prompt.md",
+      "types": "components/forms/Input.d.ts"
+    },
+    {
+      "name": "Radio",
+      "group": "forms",
+      "guide": "components/forms/Radio.prompt.md",
+      "types": "components/forms/Radio.d.ts"
+    },
+    {
+      "name": "Select",
+      "group": "forms",
+      "guide": "components/forms/Select.prompt.md",
+      "types": "components/forms/Select.d.ts"
+    },
+    {
+      "name": "Switch",
+      "group": "forms",
+      "guide": "components/forms/Switch.prompt.md",
+      "types": "components/forms/Switch.d.ts"
+    },
+    {
+      "name": "Collection",
+      "group": "layout",
+      "guide": "components/layout/Collection.prompt.md",
+      "types": "components/layout/Collection.d.ts"
+    },
+    {
+      "name": "EmptyState",
+      "group": "layout",
+      "guide": "components/layout/EmptyState.prompt.md",
+      "types": "components/layout/EmptyState.d.ts"
+    },
+    {
+      "name": "Figure",
+      "group": "layout",
+      "guide": "components/layout/Figure.prompt.md",
+      "types": "components/layout/Figure.d.ts"
+    },
+    {
+      "name": "PageHeader",
+      "group": "layout",
+      "guide": "components/layout/PageHeader.prompt.md",
+      "types": "components/layout/PageHeader.d.ts"
+    },
+    {
+      "name": "Pagination",
+      "group": "layout",
+      "guide": "components/layout/Pagination.prompt.md",
+      "types": "components/layout/Pagination.d.ts"
+    },
+    {
+      "name": "Section",
+      "group": "layout",
+      "guide": "components/layout/Section.prompt.md",
+      "types": "components/layout/Section.d.ts"
+    },
+    {
+      "name": "Breadcrumb",
+      "group": "navigation",
+      "guide": "components/navigation/Breadcrumb.prompt.md",
+      "types": "components/navigation/Breadcrumb.d.ts"
+    },
+    {
+      "name": "SideNav",
+      "group": "navigation",
+      "guide": "components/navigation/SideNav.prompt.md",
+      "types": "components/navigation/SideNav.d.ts"
+    },
+    {
+      "name": "Tabs",
+      "group": "navigation",
+      "guide": "components/navigation/Tabs.prompt.md",
+      "types": "components/navigation/Tabs.d.ts"
+    }
+  ],
+  "fonts": [
+    {
+      "path": "assets/fonts/Geist-Italic-Variable.woff2",
+      "file": "Geist-Italic-Variable.woff2",
+      "bytes": 73124
+    },
+    {
+      "path": "assets/fonts/Geist-Variable.woff2",
+      "file": "Geist-Variable.woff2",
+      "bytes": 69652
+    },
+    {
+      "path": "assets/fonts/GeistMono-Variable.ttf",
+      "file": "GeistMono-Variable.ttf",
+      "bytes": 171200
+    },
+    {
+      "path": "assets/fonts/Newsreader-Italic-Variable.ttf",
+      "file": "Newsreader-Italic-Variable.ttf",
+      "bytes": 492812
+    },
+    {
+      "path": "assets/fonts/Newsreader-Variable.ttf",
+      "file": "Newsreader-Variable.ttf",
+      "bytes": 448508
+    },
+    {
+      "path": "assets/fonts/PretendardVariable.woff2",
+      "file": "PretendardVariable.woff2",
+      "bytes": 2057688
+    }
+  ]
+}

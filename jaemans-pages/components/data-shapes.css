@@ -1,0 +1,122 @@
+/* Data shapes — the patterns that replace "join it with · and / into a sentence".
+
+   Every class here exists because an ops page flattened structured data into prose:
+   metrics in parentheses, 136 names in one paragraph, unlabeled numbers stacked in a cell,
+   error history as bold-line + run-on sentence, raw ▶ glyphs as disclosure.
+   guidelines/data-shapes.md says which shape takes which class; data-shapes.html shows each
+   one next to the version it replaces. Tokens only, like every other component file. */
+
+/* ---- Disclosure ---------------------------------------------------------
+   The one way to fold content. Title, count and a one-line summary stay visible when closed,
+   so a folded section still answers "is anything wrong here?".
+   <details class="jp-disclosure">
+     <summary><span class="jp-disclosure-title">…</span><span class="jp-disclosure-count">136</span>
+              <span class="jp-disclosure-summary">…</span></summary>
+     <div class="jp-disclosure-body">…</div>
+   </details> */
+.jp-disclosure{border-top:var(--rule-width) solid var(--border-subtle)}
+.jp-disclosure>summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--space-1-5) var(--space-3);padding:var(--row-pad-y,var(--space-2-5)) 0;cursor:pointer;list-style:none;min-height:var(--control-height)}
+.jp-disclosure>summary::-webkit-details-marker{display:none}
+/* Chevron drawn from two borders so every stack gets the same mark without an icon script.
+   It is geometry, not a glyph from a second icon set. */
+.jp-disclosure>summary::before{content:"";flex:none;align-self:center;width:6px;height:6px;margin:0 var(--space-1) 0 2px;border-right:1.5px solid var(--text-muted);border-bottom:1.5px solid var(--text-muted);transform:rotate(-45deg);transition:transform var(--duration-fast) var(--ease-out)}
+.jp-disclosure[open]>summary::before{transform:rotate(45deg)}
+.jp-disclosure>summary:hover .jp-disclosure-title{color:var(--text-primary)}
+.jp-disclosure-title{font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--text-secondary)}
+.jp-disclosure-count{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.jp-disclosure-summary{flex-basis:100%;margin-left:calc(6px + var(--space-1) + 2px + var(--space-3));font-size:var(--text-xs);color:var(--text-muted)}
+.jp-disclosure-body{padding:0 0 var(--space-4) calc(6px + var(--space-1) + 2px + var(--space-3))}
+.jp-disclosure:last-child{border-bottom:var(--rule-width) solid var(--border-subtle)}
+
+/* ---- Key-value run ------------------------------------------------------
+   Several numbers about one thing, on one line, each with its own label.
+   Replaces "(소음: 제목 1837, 조사 24, 주요 5)".
+   <dl class="jp-kv"><div><dt>제목</dt><dd>1,837</dd></div>…</dl> */
+.jp-kv{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);margin:0}
+.jp-kv>div{display:inline-flex;align-items:baseline;gap:var(--space-1-5)}
+.jp-kv dt{font-size:var(--text-xs);color:var(--text-muted)}
+.jp-kv dd{margin:0;font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-primary);font-variant-numeric:tabular-nums}
+.jp-kv[data-size="sm"] dd{font-size:var(--text-2xs)}
+
+/* ---- Sub-table ----------------------------------------------------------
+   A list of items that share the same metrics, inside a cell or a disclosure. Columns line up,
+   so 5 routes × 3 numbers read as a grid instead of five sentences.
+   <table class="jp-subtable"><thead>…</thead><tbody><tr><td><span class="jp-id">…</span></td>
+   <td data-numeric="true">…</td>…</tr></tbody></table> */
+.jp-subtable{width:100%;border-collapse:collapse;font-size:var(--text-xs)}
+.jp-subtable th{padding:0 var(--space-3) var(--space-1) 0;text-align:left;font-weight:var(--weight-regular);color:var(--text-muted);white-space:nowrap}
+.jp-subtable td{padding:var(--space-1) var(--space-3) var(--space-1) 0;border-top:var(--rule-width) solid var(--border-subtle);color:var(--text-secondary);vertical-align:baseline}
+.jp-subtable tr:first-child td{border-top:0}
+.jp-subtable [data-numeric="true"]{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--text-primary);white-space:nowrap}
+.jp-subtable th[data-numeric="true"]{font-family:var(--font-sans);color:var(--text-muted)}
+
+/* ---- Identifier ---------------------------------------------------------
+   A machine ID shown once, in mono, with an optional human label in front and a note badge after.
+   <span class="jp-id">orders:stream</span> */
+.jp-id{font-family:var(--font-mono);font-size:inherit;color:var(--text-primary);overflow-wrap:anywhere}
+.jp-id-label{color:var(--text-primary)}
+.jp-id-label+.jp-id{display:block;font-size:var(--text-2xs);color:var(--text-muted)}
+
+/* ---- Labeled stack -------------------------------------------------------
+   Several different facts in one cell. Each line carries its label; never "10 / 국내 / 3".
+   <div class="jp-cell-stack"><div><span class="jp-cell-k">게재</span><span class="jp-cell-v">10</span></div>…</div> */
+.jp-cell-stack{display:grid;grid-template-columns:auto auto;justify-content:end;gap:2px var(--space-2);font-size:var(--text-xs)}
+.jp-cell-stack>div{display:contents}
+.jp-cell-k{color:var(--text-muted);text-align:right}
+.jp-cell-v{font-family:var(--font-mono);color:var(--text-primary);text-align:right;font-variant-numeric:tabular-nums}
+.jp-cell-stack[data-align="start"]{justify-content:start}
+.jp-cell-stack[data-align="start"] :is(.jp-cell-k,.jp-cell-v){text-align:left}
+
+/* ---- Tag list -------------------------------------------------------------
+   Many short names. Wraps as chips, grouped, with a hard row budget and a count of the rest.
+   <div class="jp-taglist" data-rows="3"><span class="jp-tag">…</span>…
+     <button class="jp-taglist-more">+124</button></div> */
+.jp-taglist{display:flex;flex-wrap:wrap;gap:var(--space-1-5);align-items:center}
+.jp-taglist .jp-tag{max-width:24ch;overflow:hidden;text-overflow:ellipsis}
+.jp-taglist[data-rows="2"]{max-height:calc(24px * 2 + var(--space-1-5));overflow:hidden}
+.jp-taglist[data-rows="3"]{max-height:calc(24px * 3 + var(--space-1-5) * 2);overflow:hidden}
+.jp-taglist[data-expanded="true"]{max-height:none}
+.jp-taglist-more{height:24px;padding:0 var(--space-2);border:var(--border-width) dashed var(--border);border-radius:var(--radius-chip);background:none;color:var(--text-muted);font:inherit;font-size:var(--text-xs);cursor:pointer}
+.jp-taglist-more:hover{color:var(--text-primary);border-color:var(--border-strong)}
+.jp-taglist-group{display:grid;grid-template-columns:14ch minmax(0,1fr);gap:var(--space-3);padding:var(--space-2) 0;border-top:var(--rule-width) solid var(--border-subtle)}
+.jp-taglist-group:first-child{border-top:0}
+.jp-taglist-group>.jp-taglist-key{font-size:var(--text-xs);color:var(--text-muted);padding-top:3px}
+.jp-tag .jp-dot{width:6px;height:6px;border-radius:var(--radius-pill);background:var(--text-muted);flex:none}
+.jp-tag .jp-dot[data-tone="success"]{background:var(--success)}
+.jp-tag .jp-dot[data-tone="warning"]{background:var(--warning)}
+.jp-tag .jp-dot[data-tone="danger"]{background:var(--danger)}
+
+/* ---- Event ledger --------------------------------------------------------
+   Things that happened, newest first: when · state · what · what became of it.
+   Replaces a bold line that repeats the date plus a sentence joined with "· 이후 …".
+   <ol class="jp-events"><li><time>11-26</time><span class="jp-badge" data-tone="danger">미처리</span>
+   <div><p class="jp-event-title">146개 사건 사유 기록</p><p class="jp-event-note">11-27 전체 발송으로 해소</p></div></li></ol> */
+.jp-events{list-style:none;margin:0;padding:0}
+.jp-events>li{display:grid;grid-template-columns:var(--events-time,7ch) var(--events-state,9ch) minmax(0,1fr);gap:var(--space-1) var(--space-3);align-items:baseline;padding:var(--row-pad-y,var(--space-2-5)) 0;border-top:var(--rule-width) solid var(--border-subtle)}
+.jp-events>li:first-child{border-top:0}
+.jp-events time{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.jp-events .jp-badge{justify-self:start}
+.jp-event-title{font-size:var(--text-sm);color:var(--text-primary)}
+.jp-event-note{margin-top:2px;font-size:var(--text-xs);color:var(--text-muted)}
+.jp-events>li[data-resolved="true"] .jp-event-title{color:var(--text-secondary)}
+
+/* ---- Raw block -----------------------------------------------------------
+   Exception text, log lines, request IDs: verbatim, mono, folded, never inside a sentence. */
+.jp-raw{margin-top:var(--space-2);padding:var(--space-2) var(--space-3);background:var(--code-bg);border-radius:var(--radius-chip);font-family:var(--font-mono);font-size:var(--text-xs);color:var(--code-text);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+
+/* ---- Section budget -------------------------------------------------------
+   One long page is allowed. Each section on it gets a height budget and scrolls inside itself
+   past it, so section 6 is still reachable without crossing a 30,000px table.
+   <div class="jp-budget" data-screens="1">…</div> */
+.jp-budget{max-height:calc(100vh - 160px);overflow:auto;overscroll-behavior:contain;border-radius:var(--radius-card)}
+.jp-budget[data-screens="half"]{max-height:calc(50vh - 40px)}
+.jp-budget[data-screens="2"]{max-height:calc(200vh - 160px)}
+.jp-budget thead th{position:sticky;top:0;background:var(--surface-1);z-index:1}
+
+@media (max-width:720px){
+.jp-events>li{grid-template-columns:auto minmax(0,1fr)}
+.jp-events>li>div{grid-column:1 / -1}
+.jp-taglist-group{grid-template-columns:minmax(0,1fr);gap:var(--space-1)}
+.jp-disclosure-summary,.jp-disclosure-body{margin-left:0;padding-left:0}
+.jp-disclosure>summary{min-height:var(--tap-min)}
+}

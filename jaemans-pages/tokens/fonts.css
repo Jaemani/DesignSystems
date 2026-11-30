@@ -1,0 +1,58 @@
+/* Webfonts. Three families, all variable — one file replaces a whole static weight set.
+
+   The Google Fonts import stays FIRST as a network backup: if a consuming project copies
+   the CSS without assets/fonts/, the CDN faces still resolve. The local @font-face rules
+   below are declared after it and win wherever both match.
+
+   Geist ships woff2 only (upright + italic). Geist Mono and Newsreader ship ttf only — 2–4× larger than woff2. Running those two through a
+   converter and adding a woff2 url() ahead of the ttf is the one size win left. */
+
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap");
+
+/* Latin + Latin Extended-A, punctuation, currency and arrows the UI actually uses.
+   Everything outside this range is never downloaded. */
+@font-face{
+font-family:'Geist';
+src:url('../assets/fonts/Geist-Variable.woff2') format('woff2-variations');
+font-weight:100 900;
+font-style:normal;
+font-display:swap;
+unicode-range:U+0000-00FF,U+0100-017F,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* The real italic. Without it, <em> in Console prose is a synthesised slant. */
+@font-face{
+font-family:'Geist';
+src:url('../assets/fonts/Geist-Italic-Variable.woff2') format('woff2-variations');
+font-weight:100 900;
+font-style:italic;
+font-display:swap;
+unicode-range:U+0000-00FF,U+0100-017F,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+font-family:'Geist Mono';
+src:url('../assets/fonts/GeistMono-Variable.ttf') format('truetype-variations');
+font-weight:100 900;
+font-style:normal;
+font-display:swap;
+unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2199,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* Newsreader carries an optical-size axis: glyphs thin and tighten as the size grows,
+   which is why the display face holds up at 52px and still reads at 16px. The axis is
+   driven automatically by font-optical-sizing below. */
+@font-face{
+font-family:'Newsreader';
+src:url('../assets/fonts/Newsreader-Variable.ttf') format('truetype-variations');
+font-weight:200 800;
+font-style:normal;
+font-display:swap;
+unicode-range:U+0000-00FF,U+0100-017F,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD;
+}
+@font-face{
+font-family:'Newsreader';
+src:url('../assets/fonts/Newsreader-Italic-Variable.ttf') format('truetype-variations');
+font-weight:200 800;
+font-style:italic;
+font-display:swap;
+unicode-range:U+0000-00FF,U+0100-017F,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD;
+}
+html{font-optical-sizing:auto}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-density="balanced">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데이터 모양 — 채택 금지와 대체 패턴</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+/* Specimen frame only. */
+.case{padding:var(--section-gap) 0;border-top:var(--rule-width) solid var(--border-subtle)}
+.case h2{font-size:var(--text-xl)}
+.case .why{margin-top:var(--space-2);max-width:var(--measure-prose);color:var(--text-secondary);font-size:var(--text-sm)}
+.pair{margin-top:var(--stack)}
+.pane{min-width:0}
+.pane-head{display:flex;gap:var(--space-2);align-items:center;margin-bottom:var(--space-2);font-size:var(--text-xs);color:var(--text-muted)}
+/* The "before" panes reproduce the shipped markup's look on purpose — raw sizes are the point.
+   jp-allow raw-size: specimen of the anti-pattern */
+.bad{padding:var(--space-4);border:var(--rule-width) dashed color-mix(in srgb,var(--danger) 40%,transparent);border-radius:var(--radius-card);font-size:11.5px;line-height:1.5;color:var(--text-secondary)}
+.bad b{color:var(--text-primary);font-weight:500}
+.bad .mono{font-family:var(--font-mono)}
+.good{padding:var(--space-4);border:var(--rule-width) solid var(--border-subtle);border-radius:var(--radius-card);background:var(--surface-1)}
+.toolbar{display:flex;gap:var(--space-2);align-items:center;margin-top:var(--space-4)}
+</style>
+</head>
+<body>
+<main class="jp-page" data-width="content">
+  <header class="jp-pagehead" data-size="md">
+    <div class="jp-pagehead-main">
+      <div class="jp-pagehead-eyebrow">가이드라인 · 데이터 모양</div>
+      <h1 class="jp-pagehead-title">뭉개지 않는다</h1>
+      <p class="jp-pagehead-lede">왼쪽은 채택하지 않는 모양, 오른쪽은 같은 데이터를 대체 패턴으로 그린 것입니다. 데이터는 모두 예시입니다. 왼쪽 모양은 디자인 시스템을 쓰는 어떤 화면에서도 채택하지 않습니다.</p>
+      <div class="toolbar"><button class="jp-btn" data-variant="secondary" data-size="sm" id="themeBtn">테마 전환</button></div>
+    </div>
+  </header>
+
+  <!-- 1 -->
+  <section class="case">
+    <h2>1. 같은 지표를 가진 항목 여러 개 → 서브테이블</h2>
+    <p class="why">항목마다 괄호 안에 숫자 세 개가 문장처럼 들어가 있으면 숫자끼리 줄이 맞지 않습니다. 그래서 다섯 줄을 비교하려면 다 읽어야 합니다. 열을 맞추면 큰 값이 바로 보입니다.</p>
+    <div class="jp-cols pair" data-cols="2" data-gap="lg">
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="danger">채택 금지</span>괄호 속 지표</div>
+        <div data-measure-skip class="bad">
+          orders:stream (과다: 요청 18,370, 오류 24, p95 512)<br>
+          billing:webhook (다른 경로와 중복: 요청 6,550, 오류 3, p95 140)<br>
+          inventory:sync (다른 경로와 중복: 요청 6,020, 오류 9, p95 210)<br>
+          accounts:events (다른 경로와 중복: 요청 4,520, 오류 0, p95 96)<br>
+          search:index (다른 경로와 중복: 요청 3,710, 오류 1, p95 188)
+        </div></div>
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="success">패턴</span><code>.jp-subtable</code> · 사유는 배지, 숫자는 열</div>
+        <div class="good">
+          <table class="jp-subtable">
+            <thead><tr><th>식별자</th><th>사유</th><th data-numeric="true">요청</th><th data-numeric="true">오류</th><th data-numeric="true">p95</th></tr></thead>
+            <tbody>
+              <tr><td><span class="jp-id">orders:stream</span></td><td><span class="jp-badge" data-tone="warning">과다</span></td><td data-numeric="true">18,370</td><td data-numeric="true">24</td><td data-numeric="true">512ms</td></tr>
+              <tr><td><span class="jp-id">billing:webhook</span></td><td><span class="jp-badge">중복</span></td><td data-numeric="true">6,550</td><td data-numeric="true">3</td><td data-numeric="true">140ms</td></tr>
+              <tr><td><span class="jp-id">inventory:sync</span></td><td><span class="jp-badge">중복</span></td><td data-numeric="true">6,020</td><td data-numeric="true">9</td><td data-numeric="true">210ms</td></tr>
+              <tr><td><span class="jp-id">accounts:events</span></td><td><span class="jp-badge">중복</span></td><td data-numeric="true">4,520</td><td data-numeric="true">0</td><td data-numeric="true">96ms</td></tr>
+              <tr><td><span class="jp-id">search:index</span></td><td><span class="jp-badge">중복</span></td><td data-numeric="true">3,710</td><td data-numeric="true">1</td><td data-numeric="true">188ms</td></tr>
+            </tbody>
+          </table>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="case">
+    <h2>2. 한 칸에 다른 사실 여러 개 → 라벨 붙은 스택</h2>
+    <p class="why">숫자 · 범위 · 숫자를 라벨 없이 세로로 쌓으면 어느 숫자가 무엇인지 열 제목을 봐도 알 수 없습니다. 쌓아야 한다면 줄마다 라벨을 붙입니다. 라벨을 붙일 공간이 없으면 열을 나눕니다.</p>
+    <div class="jp-cols pair" data-cols="2" data-gap="lg">
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="danger">채택 금지</span>라벨 없는 세로 쌓기</div>
+        <div data-measure-skip class="bad" style="text-align:right;max-width:120px;margin-left:auto"><span class="mono">10</span><br>서울<br><span class="mono">3</span></div></div>
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="success">패턴</span><code>.jp-cell-stack</code></div>
+        <div class="good" style="max-width:200px;margin-left:auto">
+          <div class="jp-cell-stack">
+            <div><span class="jp-cell-k">재시도</span><span class="jp-cell-v">10</span></div>
+            <div><span class="jp-cell-k">리전</span><span class="jp-cell-v" style="font-family:var(--font-sans)">서울</span></div>
+            <div><span class="jp-cell-k">대기열</span><span class="jp-cell-v">3</span></div>
+          </div>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="case">
+    <h2>3. 짧은 이름이 아주 많을 때 → 묶은 태그 목록 + 줄 예산</h2>
+    <p class="why">140개를 한 문단에 이어 쓰면 이름과 식별자(<code>web:…</code>, <code>svc-17</code>)가 섞여도 아무도 알아채지 못합니다. 종류별로 묶고, 그룹마다 두 줄까지만 보여 줍니다. 이름 없이 식별자만 있는 항목은 따로 모아서 그 자체가 고칠 일로 보이게 합니다.</p>
+    <div class="jp-cols pair" data-cols="2" data-gap="lg">
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="danger">채택 금지</span>이름 140개를 한 문단에</div>
+        <div data-measure-skip class="bad"><b>▼ 연결이 없는 등록 항목 (140)</b><br><span id="rawList"></span></div></div>
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="success">패턴</span><code>.jp-disclosure</code> + <code>.jp-taglist-group</code></div>
+        <div class="good">
+          <details class="jp-disclosure" open>
+            <summary><span class="jp-disclosure-title">연결이 없는 등록 항목</span><span class="jp-disclosure-count">140</span><span class="jp-disclosure-summary" id="srcSummary"></span></summary>
+            <div class="jp-disclosure-body" id="srcGroups"></div>
+          </details>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="case">
+    <h2>4. 일어난 일의 이력 → 이벤트 원장</h2>
+    <p class="why">굵은 줄에 날짜가 두 번 나오고, 결과는 문장 끝에 "· 이후 …"로 붙어 있었습니다. 원장은 열 네 개로 고정합니다: 언제 · 상태 · 무엇 · 어떻게 됐나. 예외 문자열은 문장에 넣지 않고 원문 블록에 그대로 둡니다.</p>
+    <div class="jp-cols pair" data-cols="2" data-gap="lg">
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="danger">채택 금지</span>굵은 줄 + 이어 붙인 문장</div>
+        <div data-measure-skip class="bad">
+          <b>2026-11-26 · 2026-11-26 배치 일부 미처리</b><br>146개 레코드의 미해결 사유가 기록돼 있습니다. · 이후 2026-11-27분 전체 실행으로 현재 조치 목록에서 제외<br>
+          <b>2026-11-25 · 2026-11-25 배치 일부 미처리</b><br>52개 레코드의 미해결 사유가 기록돼 있습니다. · 이후 2026-11-27분 전체 실행으로 현재 조치 목록에서 제외<br>
+          <b>2026-11-23 · 2026-11-24 정기 실행 실패</b><br>ValueError: EXEC_EXIT_1: · 이후 2026-11-27분 전체 실행으로 현재 조치 목록에서 제외
+        </div></div>
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="success">패턴</span><code>.jp-events</code> + <code>.jp-raw</code></div>
+        <div class="good">
+          <ol class="jp-events">
+            <li data-resolved="true"><time>11-26</time><span class="jp-badge" data-tone="warning">일부 미처리</span><div><p class="jp-event-title">레코드 146개 미해결 사유 기록</p><p class="jp-event-note">해소 · 11-27 전체 실행</p></div></li>
+            <li data-resolved="true"><time>11-25</time><span class="jp-badge" data-tone="warning">일부 미처리</span><div><p class="jp-event-title">레코드 52개 미해결 사유 기록</p><p class="jp-event-note">해소 · 11-27 전체 실행</p></div></li>
+            <li data-resolved="true"><time>11-23</time><span class="jp-badge" data-tone="danger">실행 실패</span><div><p class="jp-event-title">11-24 정기 실행 실패</p><p class="jp-event-note">해소 · 11-27 전체 실행</p>
+              <details class="jp-disclosure" style="border:0"><summary><span class="jp-disclosure-title">원문</span></summary><div class="jp-disclosure-body"><pre class="jp-raw">ValueError: EXEC_EXIT_1:</pre></div></details></div></li>
+          </ol>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="case">
+    <h2>5. 대상별 상태 → 요약 숫자 + 상태 태그</h2>
+    <p class="why">일곱 채널이 모두 "전송 완료"면 그 문장을 일곱 번 쓸 이유가 없습니다. 요약 숫자 하나와, 상태 점이 붙은 이름 태그로 바꿉니다. 사용자 데이터(채널 이름의 이모지 등)는 태그 안에만 들어가고, UI 문장으로 새어 나오지 않습니다.</p>
+    <div class="jp-cols pair" data-cols="2" data-gap="lg">
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="danger">채택 금지</span>대상마다 반복되는 문장</div>
+        <div data-measure-skip class="bad"><span style="color:var(--link)">2026-11-27 전송 내용</span> · 운영 알림 전송 완료 / 채널 B 전송 완료 / 채널 C 전송 완료 / 채널 D 전송 완료 / 채널 E 전송 완료 / 채널 F 전송 완료 / 채널 G 전송 완료</div></div>
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="success">패턴</span>요약 + <code>.jp-taglist</code></div>
+        <div class="good">
+          <ol class="jp-events">
+            <li><time>11-27</time><span class="jp-badge" data-tone="success">7/7 전송</span><div>
+              <div class="jp-taglist" style="margin-top:2px">
+                <span class="jp-tag"><span class="jp-dot" data-tone="success"></span>운영 알림</span><span class="jp-tag"><span class="jp-dot" data-tone="success"></span>방 B</span><span class="jp-tag"><span class="jp-dot" data-tone="success"></span>방 C</span><span class="jp-tag"><span class="jp-dot" data-tone="success"></span>방 D</span><span class="jp-tag"><span class="jp-dot" data-tone="success"></span>방 E</span><span class="jp-tag"><span class="jp-dot" data-tone="success"></span>방 F</span><span class="jp-tag"><span class="jp-dot" data-tone="success"></span>방 G</span>
+              </div><p class="jp-event-note"><a href="#">전송 내용</a></p></div></li>
+            <li><time>11-26</time><span class="jp-badge" data-tone="success">7/7 전송</span><div><p class="jp-event-note">모든 채널 전송 · <a href="#">전송 내용</a></p></div></li>
+          </ol>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="case">
+    <h2>6. 접기와 빈 항목 → 하나의 접기 컴포넌트, 빈 날은 한 줄</h2>
+    <p class="why">접기 표시를 ▶ ▼ 문자로 직접 쓰면 화면마다 크기와 위치가 달라집니다. 내용 없는 날짜를 하나씩 큰 줄로 세우면 빈 공간이 정보처럼 보입니다. 접기는 <code>.jp-disclosure</code> 하나만 씁니다. 접힌 상태에서도 개수와 요약 한 줄이 보여야 합니다.</p>
+    <div class="jp-cols pair" data-cols="2" data-gap="lg">
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="danger">채택 금지</span>빈 날짜마다 큰 줄</div>
+        <div data-measure-skip class="bad" style="font-size:14px"><b>2026-11-23</b><hr><b>2026-11-22</b><hr><b>2026-11-21</b><br>▶ 단계별 실행 로그</div></div>
+      <div class="pane"><div class="pane-head"><span class="jp-badge" data-tone="success">패턴</span><code>.jp-disclosure</code></div>
+        <div class="good">
+          <details class="jp-disclosure"><summary><span class="jp-disclosure-title">11-21 단계별 실행 로그</span><span class="jp-disclosure-count">12</span><span class="jp-disclosure-summary">수집 → 정제 → 집계 → 배포 · 실패 없음</span></summary><div class="jp-disclosure-body">…</div></details>
+          <details class="jp-disclosure"><summary><span class="jp-disclosure-title">11-22 – 11-23</span><span class="jp-disclosure-summary">기록 없음 (실행 없는 날)</span></summary></details>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="case">
+    <h2>한 페이지에 섹션 여덟 개 — 허용, 단 예산 안에서</h2>
+    <p class="why">한 번 스크롤로 다 보는 구성은 괜찮습니다. 대신 섹션마다 높이 예산이 있습니다. 예산을 넘는 표는 <code>.jp-budget</code> 안에서 따로 스크롤되고, 머리글이 고정됩니다. 그래서 수백 행짜리 표가 있어도 그 아래 섹션까지 한 화면 거리로 닿습니다. 섹션 머리에는 그 섹션의 답(정상 / 지연 / 실패와 개수)을 요약 한 줄로 먼저 둡니다.</p>
+  </section>
+</main>
+
+<script>
+document.getElementById('themeBtn').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='light'?'dark':'light'};
+// Sample data: 60 named items, 44 bare identifiers, 36 web domains — the mix a long registry tends to drift into.
+const named=['주문 서비스','결제 웹훅','재고 동기화','회원 이벤트','검색 인덱스','공지 피드','고객 문의','배송 추적','정산 리포트','쿠폰 발급','리뷰 수집','추천 모델','Status RSS','Changelog API','Public Data API','Weather Feed','Exchange Rates','Release Notes','Community Forum','Docs Search'];
+const raw=[...Array(60)].map((_,k)=>named[k%named.length]+(k>=named.length?' '+(Math.floor(k/named.length)+1):''))
+  .concat([...Array(44)].map((_,k)=>'svc-'+String(k+1).padStart(2,'0')))
+  .concat([...Array(36)].map((_,k)=>'web:'+['example','sample','demo','test'][k%4]+'-'+String(k+1).padStart(2,'0')+'.org')).join(' · ');
+document.getElementById('rawList').textContent=raw;
+const items=raw.split(' · ');
+const groups=[
+  ['웹 도메인',items.filter(x=>x.startsWith('web:')).map(x=>x.slice(4))],
+  ['이름 없는 식별자',items.filter(x=>/^svc-\d+$/.test(x))],
+  ['이름 있는 항목',items.filter(x=>!x.startsWith('web:')&&!/^svc-\d+$/.test(x))],
+];
+document.getElementById('srcSummary').textContent=groups.map(([k,v])=>`${k} ${v.length}`).join(' · ')+' · 이름 없는 식별자는 이름 지정 필요';
+const host=document.getElementById('srcGroups');
+groups.forEach(([k,v])=>{
+  const g=document.createElement('div');g.className='jp-taglist-group';
+  g.innerHTML=`<div class="jp-taglist-key">${k} <span class="jp-disclosure-count">${v.length}</span></div>`;
+  const list=document.createElement('div');list.className='jp-taglist';list.dataset.rows='2';
+  v.forEach(n=>{const t=document.createElement('span');t.className='jp-tag';t.title=n;t.textContent=n;if(k==='웹 도메인'||k==='이름 없는 식별자')t.style.fontFamily='var(--font-mono)';list.appendChild(t)});
+  g.appendChild(list);host.appendChild(g);
+  // "+N" sits after the clipped list and counts what the row budget hides.
+  requestAnimationFrame(()=>{const top=list.getBoundingClientRect().bottom;const hidden=[...list.children].filter(c=>c.getBoundingClientRect().top>=top-2).length;
+    if(hidden){const m=document.createElement('button');m.className='jp-taglist-more';m.textContent=`+${hidden} 모두 보기`;m.onclick=()=>{list.dataset.expanded='true';m.remove()};g.lastChild.after(m);m.style.gridColumn='2';m.style.justifySelf='start'}});
+});
+</script>
+</body>
+</html>

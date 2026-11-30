@@ -1,0 +1,50 @@
+/* Brand template — copy into YOUR project (not into the design system), rename
+   "yourbrand", and replace the values. Link it AFTER styles.css:
+
+     <link rel="stylesheet" href="/ds/styles.css">
+     <link rel="stylesheet" href="/brand.css">
+     <html data-brand="yourbrand">
+
+   A brand is ~12 values per theme and nothing else. Surfaces, text, type, spacing,
+   radius, motion and the other four chart slots are NOT brand — overriding them is
+   what makes a project stop looking like it belongs to this system.
+
+   Pick the hue first, then derive every value below from it:
+   - dark  --accent       mid-lightness, moderate chroma   (oklch ≈ 0.62 0.08 H)
+   - dark  --accent-text  a step lighter, for text on navy (oklch ≈ 0.76 0.07 H)
+   - light --accent       a step darker, for text on white (oklch ≈ 0.47 0.08 H)
+   Keep chroma at or below the shipped brands (≈0.06–0.10). Higher reads loud against
+   the navy and breaks the "restrained" brief.
+
+   Then verify: guidelines/_contrast-sweep.html?brand=yourbrand&css=/brand.css
+   must report 0 below 4.5:1. */
+
+[data-brand="yourbrand"]{
+--accent:#5E9070;--accent-hover:#74A585;--accent-active:#48755A;
+--accent-text:#8FBF9C;                       /* text/links on navy: ≥ 4.5:1 on --surface-3 */
+--accent-quiet:rgba(94,144,112,.15);         /* --accent at .13–.15 */
+--accent-border:rgba(143,191,156,.35);       /* --accent-text at .35 */
+--text-on-accent:#06110A;                    /* on a mid-light accent, dark text reads better than white */
+--accent-emphasis:#8FBF9C;                   /* italic emphasis in Editorial; usually = --accent-text */
+--link:#8FBF9C;--link-hover:#BADEC3;--link-underline:rgba(143,191,156,.4);
+--focus-ring:rgba(94,144,112,.45);--selection-bg:rgba(94,144,112,.30);
+--info:#5E9070;--info-text:#8FBF9C;--info-quiet:rgba(94,144,112,.13);  /* info follows the brand */
+--chart-1:#5E9070;                           /* only slot 1 — the other four stay system */
+}
+
+.light[data-brand="yourbrand"],[data-theme="light"][data-brand="yourbrand"]{
+--accent:#3D6B4C;--accent-hover:#2E5439;--accent-active:#2E5439;
+--accent-text:#3D6B4C;                       /* ≥ 4.5:1 on --surface-3 (#F4F7F9) */
+--accent-quiet:rgba(61,107,76,.09);--accent-border:rgba(61,107,76,.28);
+--text-on-accent:#FFFFFF;
+--accent-emphasis:#3D6B4C;
+--link:#3D6B4C;--link-hover:#26422F;--link-underline:rgba(61,107,76,.35);
+--focus-ring:rgba(61,107,76,.35);--selection-bg:rgba(61,107,76,.20);
+--info:#3D6B4C;--info-text:#3D6B4C;--info-quiet:rgba(61,107,76,.09);
+--chart-1:#3D6B4C;
+}
+
+/* Editorial is copper by design. If the brand must also recolour Editorial, add
+   [data-mode="editorial"][data-brand="yourbrand"] and the light equivalent with the
+   same keys — but first ask whether Editorial should carry the brand at all. Writing
+   usually reads better in the house voice. */

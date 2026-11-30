@@ -1,0 +1,22 @@
+:root{
+/* Two-part shadows: a 1px contact edge plus a wide, soft ambient. Never a single blurry drop. */
+--shadow-0:none;
+--shadow-1:0 1px 2px rgba(0,0,0,.36);
+--shadow-2:0 1px 2px rgba(0,0,0,.40),0 6px 16px -8px rgba(0,0,0,.60);
+--shadow-3:0 1px 2px rgba(0,0,0,.44),0 16px 32px -14px rgba(0,0,0,.70);
+--shadow-4:0 2px 4px rgba(0,0,0,.48),0 32px 64px -24px rgba(0,0,0,.78);
+/* Inset hairline that fakes a lit top edge on raised surfaces in dark mode. */
+--shadow-lip:inset 0 1px 0 rgba(255,255,255,.05);
+--shadow-card:var(--shadow-1);
+--shadow-popover:var(--shadow-3);
+--shadow-modal:var(--shadow-4);
+}
+[data-theme="light"]{
+--shadow-1:0 1px 2px rgba(14,22,33,.06);
+--shadow-2:0 1px 2px rgba(14,22,33,.05),0 8px 20px -12px rgba(14,22,33,.20);
+--shadow-3:0 1px 2px rgba(14,22,33,.06),0 18px 32px -16px rgba(14,22,33,.26);
+--shadow-4:0 2px 4px rgba(14,22,33,.07),0 36px 64px -28px rgba(14,22,33,.30);
+--shadow-lip:inset 0 1px 0 rgba(255,255,255,.9);
+}
+/* Editorial trades elevation for rules — cards sit flat on the page. */
+[data-mode="editorial"]{--shadow-card:none;}

@@ -1,0 +1,104 @@
+/* Korean serif for Editorial headings: Google Fonts slices Noto Serif KR into ~100 small
+   files and the browser fetches only the slices a page's glyphs need. Network backup only
+   in the same sense as tokens/fonts.css — a page that never sets serif Hangul fetches none. */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap");
+
+/* Hangul + Latin in one line — the script layer.
+
+   Why this file exists. Geist, Geist Mono and Newsreader carry no Hangul, so before this
+   layer every Korean glyph fell to whatever the OS had (Apple SD Gothic Neo, AppleMyungjo,
+   Malgun Gothic). Each fallback has different metrics, so the same page looked different
+   per machine and a Korean serif heading sat ~3px high. The size ramp, tracking and
+   leading were also tuned for Latin lowercase, which is far lighter than a Hangul block.
+
+   What it does.
+   1. Pretendard fills Hangul only (unicode-range). Latin stays Geist, so English is
+      unchanged. Pretendard's Latin x-height (0.530) and cap height (0.707) match Geist's
+      (0.530 / 0.710), so the two scripts sit on one baseline with no size-adjust.
+   2. Under :lang(ko), the ramp floor rises, tracking loosens and leading opens.
+      A page declares its language once (<html lang="ko">); nothing else changes.
+   3. Korean editorial headings get Noto Serif KR (Google Fonts, sliced per glyph)
+      instead of an OS serif.
+
+   Measured, not guessed: values come from guidelines/korean.md. */
+
+@font-face{
+font-family:'Pretendard Variable';
+src:url('../assets/fonts/PretendardVariable.woff2') format('woff2-variations');
+font-weight:45 920;
+font-style:normal;
+font-display:swap;
+/* Hangul syllables + jamo + compatibility jamo + CJK punctuation + fullwidth forms.
+   Deliberately NOT Latin: Geist keeps every Latin glyph. */
+unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0-D7FF,U+FF00-FFEF;
+}
+
+:root{
+/* Hangul face appended to every family. A browser walks the stack per glyph, so Latin
+   resolves to the first face and Hangul to Pretendard — in UI, labels and mono alike. */
+--font-hangul:'Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+--font-hangul-serif:'Noto Serif KR','Nanum Myeongjo',serif;
+--font-sans:'Geist','Pretendard Variable',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;
+--font-mono:'Geist Mono','Pretendard Variable',ui-monospace,SFMono-Regular,Menlo,monospace;
+--font-serif:'Newsreader','Noto Serif KR',Georgia,'Times New Roman',serif;
+}
+
+/* ---------------------------------------------------------------------------------
+   Korean pages. Everything below only fires under lang="ko" (or any ancestor with it),
+   so an English page in the same project renders exactly as before.
+   --------------------------------------------------------------------------------- */
+/* Set on the element that carries lang="ko" (normally <html>), not on every descendant:
+   a :lang() selector would re-declare these on each element and stomp a container's
+   own values, such as Editorial's measure. */
+[lang|="ko"]{
+/* Tracking. Latin display at -3.5% is right; Hangul blocks are already square and
+   touch at that setting. -1.5% keeps the display feel without collisions. */
+--tracking-display:-0.015em;
+--tracking-tight:-0.01em;
+--tracking-snug:-0.005em;
+/* A tracked-out label separates syllables into letters. Hangul labels stay closed. */
+--tracking-label:0.02em;
+--display-tracking:var(--tracking-display);
+
+/* Leading. Hangul fills ~0.87em of the em-box (Latin x-height fills 0.53), so lines
+   need more air for the same perceived density. */
+--leading-tight:1.25;
+--leading-snug:1.4;
+--leading-normal:1.6;
+--leading-relaxed:1.75;
+--leading-loose:1.85;
+
+/* Labels, badges and table headers hold Korean WORDS here. In a mono stack the Hangul
+   glyphs resolve to Pretendard but every space resolves to Geist Mono's 0.6em space, so
+   "예약 확인 중" reads as three separate fragments. Labels take the sans face; anything a
+   machine produced stays mono through its own class (.mono, code, [data-numeric]). */
+--font-label:var(--font-sans);
+
+/* Measure. 60–68ch ≈ 42–48 Hangul per line; 34em ≈ 39 — the comfortable band for
+   Korean body copy is 35–45 characters. */
+--measure-prose:36em;
+--measure-narrow:28em;
+
+}
+/* Size floor. Hangul at 10px is a smudge and at 11.5px is hard work; these are the
+   same floor values the system already uses under 720px, applied everywhere.
+   A data-density candidate on the same element sets its own (higher) ramp instead. */
+[lang|="ko"]:not([data-density]){--text-2xs:11.5px;--text-xs:12.5px}
+[lang|="ko"] [data-mode="editorial"],[data-mode="editorial"][lang|="ko"],[lang|="ko"][data-mode="editorial"]{
+--display-tracking:-0.01em;
+--measure-prose:34em;
+}
+
+/* Break Korean at spaces, not mid-word; still let URLs and hashes wrap. */
+/* word-break inherits, so one declaration on the lang element covers every block. */
+[lang|="ko"]{word-break:keep-all;overflow-wrap:break-word}
+:lang(ko) :is(code,kbd,samp,pre){word-break:break-word}
+/* Uppercasing is a Latin gesture; a mixed KO label like "API 상태" stays as written. */
+:lang(ko) .jp-table th[data-numeric="true"]{font-family:var(--font-label)}
+:lang(ko) :is(.jp-label,.jp-stat-label,.jp-ledger-date,.jp-ledger-meta,.jp-navitem-trail){font-variant-numeric:tabular-nums}
+:lang(ko) :is(.jp-label,.jp-badge,.jp-sidenav-group,.jp-table th,.jp-stat-label,.jp-chart-labels,
+.jp-chart-readout-k,.jp-donut-center span,.jp-heatmap-scale,.jp-code-label,.jp-pagehead-eyebrow,
+.jp-figure-empty span,.jp-plan-flag){text-transform:none}
+/* Synthetic italic shears Hangul into something unreadable. Emphasis in Korean is colour
+   + weight; the italic stays on Latin runs only if the author wraps them in lang="en". */
+:lang(ko) .jp-em:not(:lang(en)){font-style:normal;font-weight:var(--weight-medium)}

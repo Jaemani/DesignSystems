@@ -1,0 +1,22 @@
+<!-- @dsCard group="Brand" viewport="700x200" name="Interaction states" subtitle="Rest, hover, press, focus, disabled — shown side by side (states forced)." -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css"><style>body{margin:0;padding:16px 18px;background:var(--canvas);color:var(--text-primary);font-family:var(--font-body)}
+.lab{font-family:var(--font-label);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-faint)}
+.mono{font-family:var(--font-mono);font-size:9.5px;color:var(--text-faint)}</style></head><body><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start">
+<div><div class="lab" style="margin-bottom:9px">Rest</div>
+<button class="jp-btn" data-variant="primary" style=";width:100%;margin-bottom:8px">Deploy</button>
+<button class="jp-btn" data-variant="secondary" style=";width:100%;margin-bottom:8px">Preview</button>
+<input class="jp-input" value="edge-cache" style="" readonly></div><div><div class="lab" style="margin-bottom:9px">Hover</div>
+<button class="jp-btn" data-variant="primary" style="background:var(--accent-hover);width:100%;margin-bottom:8px">Deploy</button>
+<button class="jp-btn" data-variant="secondary" style="background:var(--surface-2);border-color:var(--border-strong);width:100%;margin-bottom:8px">Preview</button>
+<input class="jp-input" value="edge-cache" style="border-color:var(--border-strong)" readonly></div><div><div class="lab" style="margin-bottom:9px">Press</div>
+<button class="jp-btn" data-variant="primary" style="background:var(--accent-active);transform:scale(.985);width:100%;margin-bottom:8px">Deploy</button>
+<button class="jp-btn" data-variant="secondary" style="transform:scale(.985);width:100%;margin-bottom:8px">Preview</button>
+<input class="jp-input" value="edge-cache" style="" readonly></div><div><div class="lab" style="margin-bottom:9px">Focus</div>
+<button class="jp-btn" data-variant="primary" style="box-shadow:0 0 0 3px var(--focus-ring);width:100%;margin-bottom:8px">Deploy</button>
+<button class="jp-btn" data-variant="secondary" style="box-shadow:0 0 0 3px var(--focus-ring);width:100%;margin-bottom:8px">Preview</button>
+<input class="jp-input" value="edge-cache" style="border-color:var(--accent);box-shadow:0 0 0 3px var(--focus-ring)" readonly></div><div><div class="lab" style="margin-bottom:9px">Disabled</div>
+<button class="jp-btn" data-variant="primary" style="opacity:.42;width:100%;margin-bottom:8px">Deploy</button>
+<button class="jp-btn" data-variant="secondary" style="opacity:.42;width:100%;margin-bottom:8px">Preview</button>
+<input class="jp-input" value="edge-cache" style="opacity:.5" readonly></div>
+</div>
+<p style="margin-top:16px;font-size:12.5px;color:var(--text-muted);line-height:1.55">Hover lightens, press darkens and shrinks 1.5%, focus draws a 1px accent border plus a 3px halo. Disabled drops opacity — it never changes colour.</p></body></html>

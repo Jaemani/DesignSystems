@@ -1,0 +1,94 @@
+<!-- @dsCard group="Console dashboard" viewport="1440x900" name="Dashboard" subtitle="Overview, services and settings — the Console mode in full." --> <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Console — Jaeman's Pages</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>html,body{height:100%}body{margin:0;overflow:hidden}
+@media (max-width:720px){html,body{height:auto}body{overflow:visible}}
+#toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:80}</style>
+</head><body><div id="root"></div>
+<script type="text/babel" src="AppShell.jsx"></script>
+<script type="text/babel" src="MobileBar.jsx"></script>
+<script type="text/babel" src="OverviewScreen.jsx"></script>
+<script type="text/babel" src="ServicesScreen.jsx"></script>
+<script type="text/babel" src="SettingsScreen.jsx"></script>
+<script type="text/babel">
+const { Dialog, Toast, Button, Icon, Card } = window.JaemanSPagesDesignSystem_1cc71b;
+
+const LABELS = { overview: 'Overview', services: 'Services', deployments: 'Deployments', logs: 'Logs', writing: 'Writing', projects: 'Projects', settings: 'Settings' };
+
+function Empty({ view }) {
+  return (
+    <>
+      <PageHeader title={LABELS[view]} meta={<span>Not part of this kit</span>} />
+      <Card pad style={{ display: 'grid', placeItems: 'center', padding: 64, textAlign: 'center' }}>
+        <span style={{ color: 'var(--text-faint)', marginBottom: 12 }}><Icon name="square-dashed" size={20} /></span>
+        <div style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>This screen is intentionally left blank.</div>
+        <div style={{ marginTop: 6, fontSize: 'var(--text-xs)', color: 'var(--text-muted)', maxWidth: 340, lineHeight: 1.6 }}>The kit recreates Overview, Services and Settings. Build the rest from those patterns rather than inventing new ones.</div>
+      </Card>
+    </>
+  );
+}
+
+function App() {
+  const [view, setView] = React.useState('overview');
+  const [theme, setTheme] = React.useState('dark');
+  const [dialog, setDialog] = React.useState(false);
+  const [palette, setPalette] = React.useState(false);
+  const [toasts, setToasts] = React.useState([]);
+
+  React.useEffect(() => { document.documentElement.setAttribute('data-theme', theme); }, [theme]);
+  React.useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setPalette((p) => !p); }
+      if (e.key === 'Escape') setPalette(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const push = (t) => { const id = Date.now(); setToasts((s) => [...s, { id, ...t }]); setTimeout(() => setToasts((s) => s.filter((x) => x.id !== id)), 5200); };
+  const deploy = () => { setDialog(false); push({ tone: 'success', title: 'Deployed to production', description: 'edge-cache · 38s · icn1' }); };
+
+  return (
+    <div className="jp-app-shell" style={{ background: 'var(--canvas)' }}>
+      <Sidebar view={view} onView={setView} />
+      <MobileBar view={view} onView={setView} />
+      <div className="jp-app-main">
+        <TopBar
+          crumbs={[{ label: 'jaeman', href: '#' }, { label: 'workspace', href: '#' }, { label: LABELS[view] }]}
+          theme={theme}
+          onTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+          onCommand={() => setPalette(true)}
+        />
+        <main style={{ flex: 1, overflow: 'auto', padding: 'var(--page-pad-y) var(--page-pad-x)' }}>
+          <div style={{ maxWidth: 'var(--content-max)', margin: '0 auto' }}>
+            {view === 'overview' && <OverviewScreen onDeploy={() => setDialog(true)} />}
+            {view === 'services' && <ServicesScreen onDeploy={() => setDialog(true)} />}
+            {view === 'settings' && <SettingsScreen onSaved={() => push({ tone: 'success', title: 'Settings saved', description: 'Applies from the next build.' })} />}
+            {!['overview', 'services', 'settings'].includes(view) && <Empty view={view} />}
+          </div>
+        </main>
+      </div>
+      <Dialog
+        open={dialog}
+        onClose={() => setDialog(false)}
+        title="Deploy edge-cache to production?"
+        description="Promotes build #482 (a3f19c2) from preview. Traffic shifts over 30 seconds; the previous build stays available for rollback."
+        footer={<><Button onClick={() => setDialog(false)}>Cancel</Button><Button variant="primary" iconLeft={<Icon name="rocket" size={14} />} onClick={deploy}>Deploy</Button></>}
+      />
+      <CommandPalette open={palette} onClose={() => setPalette(false)} />
+      <div id="toasts">
+        {toasts.map((t) => (
+          <Toast key={t.id} tone={t.tone} title={t.title} description={t.description}
+            icon={<Icon name={t.tone === 'success' ? 'circle-check' : 'info'} size={15} />}
+            onClose={() => setToasts((s) => s.filter((x) => x.id !== t.id))} />
+        ))}
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script></body></html>

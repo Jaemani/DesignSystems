@@ -1,0 +1,29 @@
+<!-- @dsCard group="Layout" viewport="700x300" name="Page anatomy" subtitle="The order every page follows: header, sections, collection, pagination." -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;padding:18px 20px;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dia{border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden}
+.b{padding:9px 12px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:10px;font-size:12px}
+.b:last-child{border-bottom:0}
+.b em{font-family:var(--font-label);font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);width:96px;flex:none}
+.b span{color:var(--text-secondary)}
+.b i{margin-left:auto;font-family:var(--font-label);font-style:normal;font-size:10px;color:var(--text-faint)}
+.t{font-family:var(--font-label);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:9px}
+</style></head><body>
+<div class="wrap">
+<div><div class="t">Order</div><div class="dia">
+<div class="b"><em>1 · Header</em><span>PageHeader — eyebrow, title, lede, meta, actions</span><i>required</i></div>
+<div class="b"><em>2 · Body</em><span>Section blocks, or one Collection</span><i>--section-gap</i></div>
+<div class="b"><em>3 · Media</em><span>Figure — never a bare &lt;img&gt;</span><i>--radius-media</i></div>
+<div class="b"><em>4 · Empty</em><span>EmptyState wherever the body can be empty</span><i>required</i></div>
+<div class="b"><em>5 · Foot</em><span>Pagination, then prev/next</span><i>optional</i></div>
+</div></div>
+<div><div class="t">Widths</div><div class="dia">
+<div class="b"><em>prose</em><span>680px · articles, docs, settings</span><i>--prose-max</i></div>
+<div class="b"><em>content</em><span>1200px · dashboards, indexes</span><i>--content-max</i></div>
+<div class="b"><em>full</em><span>tables and canvases only</span><i>none</i></div>
+<div class="b"><em>measure</em><span>68ch Console · 60ch Editorial</span><i>--measure-prose</i></div>
+<div class="b"><em>padding</em><span>32/28 Console · 48/44 Editorial</span><i>--page-pad-*</i></div>
+</div></div>
+</div>
+</body></html>

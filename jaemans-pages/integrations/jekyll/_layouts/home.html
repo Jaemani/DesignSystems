@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-mode="editorial" data-theme="dark">
+  {% include head.html %}
+  <body>
+    {% include site-header.html %}
+    <main class="site-main wr-page">
+      <div class="page-head">
+        <div class="page-head__copy">
+          <div class="page-eyebrow">Ledger</div>
+          <h1>Writing</h1>
+          <p class="page-lede">{{ site.description }}</p>
+        </div>
+        {% if site.posts.size > 0 %}
+        <div class="wr-headmeta">
+          <span><b>{{ site.posts.size }}</b> pieces</span>
+        </div>
+        {% endif %}
+      </div>
+
+      {% if site.posts.size > 0 %}
+      <div class="wr-ledger">
+        {% assign grouped = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+        {% for group in grouped %}
+        <section class="wr-year" aria-labelledby="wr-y{{ group.name }}">
+          <div class="wr-year__marker">
+            <h2 id="wr-y{{ group.name }}">{{ group.name }}</h2>
+            <span class="wr-year__count">{{ group.items.size }} piece{% if group.items.size != 1 %}s{% endif %}</span>
+          </div>
+          <div class="wr-entries">
+            {% for post in group.items %}
+            <a class="wr-entry" href="{{ post.url | relative_url }}">
+              <time class="wr-entry__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
+              <span>
+                <span class="wr-entry__title">{{ post.title }}</span>
+                {% if post.excerpt and post.excerpt != empty %}
+                <span class="wr-entry__dek">{{ post.excerpt | strip_html | strip_newlines | truncate: 160 }}</span>
+                {% endif %}
+                {% if post.categories.size > 0 %}
+                <span class="wr-entry__cat">{{ post.categories | join: " · " }}</span>
+                {% endif %}
+              </span>
+            </a>
+            {% endfor %}
+          </div>
+        </section>
+        {% endfor %}
+      </div>
+      <p class="wr-foot">End of ledger · {{ site.posts.size }} of {{ site.posts.size }} shown</p>
+      {% else %}
+      <div class="wr-empty">
+        <p class="wr-empty-mark">&mdash;</p>
+        <p class="wr-empty-text">No entries yet.</p>
+      </div>
+      {% endif %}
+    </main>
+    {% include site-footer.html %}
+  </body>
+</html>

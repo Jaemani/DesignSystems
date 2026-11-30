@@ -1,0 +1,14 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Text ramp" subtitle="Four steps. Body copy never drops below --text-secondary." -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css"><style>body{margin:0;padding:16px 18px;background:var(--canvas);color:var(--text-primary);font-family:var(--font-body)}
+.row{display:flex;gap:10px;align-items:flex-end}
+.chip{flex:1;display:flex;flex-direction:column;gap:6px}
+.chip .box{height:44px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle)}
+.chip .nm{font-size:10.5px;color:var(--text-secondary);letter-spacing:.01em}
+.chip .hx{font-family:var(--font-mono);font-size:9px;color:var(--text-faint)}
+.lab{font-family:var(--font-label);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-faint)}</style></head><body><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+<div><div style="font-size:17px;color:var(--text-primary);margin-bottom:5px">Primary</div><div class="hx" style="font-family:var(--font-mono);font-size:9px;color:var(--text-faint)">--text-primary · #E9EEF3</div></div>
+<div><div style="font-size:17px;color:var(--text-secondary);margin-bottom:5px">Secondary</div><div style="font-family:var(--font-mono);font-size:9px;color:var(--text-faint)">--text-secondary · #B2BECB</div></div>
+<div><div style="font-size:17px;color:var(--text-muted);margin-bottom:5px">Muted</div><div style="font-family:var(--font-mono);font-size:9px;color:var(--text-faint)">--text-muted · #7C8EA1</div></div>
+<div><div style="font-size:17px;color:var(--text-faint);margin-bottom:5px">Faint</div><div style="font-family:var(--font-mono);font-size:9px;color:var(--text-faint)">--text-faint · #5E7387</div></div>
+</div>
+<p style="margin-top:16px;font-size:13px;line-height:1.6;color:var(--text-secondary);max-width:62ch">Headings and values take primary; running copy takes secondary; captions, table labels and metadata take muted. Faint is for rules, separators and placeholder text only — never for anything you expect to be read.</p></body></html>

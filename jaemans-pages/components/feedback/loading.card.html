@@ -1,0 +1,22 @@
+<!-- @dsCard group="Components" viewport="700x230" name="Skeleton" subtitle="Loading state — shape-preserving, never a spinner." -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:18px 20px;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}
+.k{font-family:var(--font-label);font-size:var(--text-2xs);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:9px}
+</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { Skeleton, Card } = window.JaemanSPagesDesignSystem_1cc71b;
+function Demo(){return(<div style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:'18px 20px'}}>
+<div><div className="k">Text</div><Skeleton variant="text" lines={4}/></div>
+<div><div className="k">Media + meta</div><Skeleton variant="block" height={90}/>
+<div style={{display:'flex',gap:10,alignItems:'center',marginTop:12}}><Skeleton variant="circle" width={26} height={26}/><Skeleton variant="line" width={140}/></div></div>
+<div style={{gridColumn:'1 / -1'}}><div className="k">In a card</div>
+<Card pad><Skeleton variant="line" width={110}/><div style={{height:10}}/><Skeleton variant="text" lines={2}/></Card></div>
+</div>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script></body></html>

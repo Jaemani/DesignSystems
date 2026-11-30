@@ -1,0 +1,17 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 200 | xml_escape }}">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
+  <link rel="icon" href="/assets/img/favicons/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/img/favicons/apple-touch-icon.png">
+  {% if site.webmaster_verifications.google %}<meta name="google-site-verification" content="{{ site.webmaster_verifications.google }}">{% endif %}
+  {% if site.webmaster_verifications.naver %}<meta name="naver-site-verification" content="{{ site.webmaster_verifications.naver }}">{% endif %}
+  <link rel="stylesheet" href="/assets/ds/styles.css?v=20260803-1">
+  <link rel="stylesheet" href="/assets/shared/site.css?v=20260803-1">
+  {% if page.layout == "home" %}<link rel="stylesheet" href="/assets/css/ledger.css?v=20260803-1">{% endif %}
+  {% if page.layout == "post" or page.layout == "page" %}<link rel="stylesheet" href="/assets/css/post.css?v=20260803-1">{% endif %}
+  <script defer src="/assets/shared/site.js?v=20260803-1"></script>
+</head>

@@ -1,0 +1,28 @@
+<!-- @dsCard group="Colors" viewport="700x260" name="Code syntax" subtitle="Five roles, low chroma — remapped per mode so code never adds a hue." -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;padding:18px 20px;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.k{font-family:var(--font-label);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
+.roles{display:flex;gap:14px;margin-top:12px;flex-wrap:wrap;font-family:var(--font-mono);font-size:10.5px}
+.roles span{display:flex;align-items:center;gap:5px;color:var(--text-muted)}
+.roles i{width:8px;height:8px;border-radius:2px;display:block}
+</style></head><body>
+<div class="g">
+<div><div class="k">Console</div>
+<div class="jp-code"><div class="jp-code-head"><span class="jp-code-label">TypeScript</span>sync.ts</div><pre><code><span class="tok-c">// invalidate on write, not on read</span>
+<span class="tok-k">export async function</span> <span class="tok-f">commit</span><span class="tok-p">(</span><span class="tok-f">batch</span><span class="tok-p">) {</span>
+  <span class="tok-k">const</span> <span class="tok-f">n</span> <span class="tok-p">=</span> <span class="tok-k">await</span> <span class="tok-f">store</span><span class="tok-p">.</span><span class="tok-f">write</span><span class="tok-p">(</span><span class="tok-f">batch</span><span class="tok-p">,</span> <span class="tok-s">'strict'</span><span class="tok-p">);</span>
+  <span class="tok-k">return</span> <span class="tok-p">{</span> <span class="tok-f">written</span><span class="tok-p">:</span> <span class="tok-f">n</span><span class="tok-p">,</span> <span class="tok-f">ms</span><span class="tok-p">:</span> <span class="tok-n">84</span> <span class="tok-p">};</span>
+<span class="tok-p">}</span></code></pre></div>
+<div class="roles"><span><i style="background:var(--syn-comment)"></i>comment</span><span><i style="background:var(--syn-keyword)"></i>keyword</span><span><i style="background:var(--syn-string)"></i>string</span><span><i style="background:var(--syn-number)"></i>number</span><span><i style="background:var(--syn-name)"></i>name</span></div>
+</div>
+<div data-mode="editorial"><div class="k">Editorial</div>
+<div class="jp-code"><div class="jp-code-head"><span class="jp-code-label">TypeScript</span>sync.ts</div><pre><code><span class="tok-c">// invalidate on write, not on read</span>
+<span class="tok-k">export async function</span> <span class="tok-f">commit</span><span class="tok-p">(</span><span class="tok-f">batch</span><span class="tok-p">) {</span>
+  <span class="tok-k">const</span> <span class="tok-f">n</span> <span class="tok-p">=</span> <span class="tok-k">await</span> <span class="tok-f">store</span><span class="tok-p">.</span><span class="tok-f">write</span><span class="tok-p">(</span><span class="tok-f">batch</span><span class="tok-p">,</span> <span class="tok-s">'strict'</span><span class="tok-p">);</span>
+  <span class="tok-k">return</span> <span class="tok-p">{</span> <span class="tok-f">written</span><span class="tok-p">:</span> <span class="tok-f">n</span><span class="tok-p">,</span> <span class="tok-f">ms</span><span class="tok-p">:</span> <span class="tok-n">84</span> <span class="tok-p">};</span>
+<span class="tok-p">}</span></code></pre></div>
+<div class="roles"><span><i style="background:var(--syn-comment)"></i>comment</span><span><i style="background:var(--syn-keyword)"></i>keyword</span><span><i style="background:var(--syn-string)"></i>string</span><span><i style="background:var(--syn-number)"></i>number</span><span><i style="background:var(--syn-name)"></i>name</span></div>
+</div>
+</div>
+</body></html>

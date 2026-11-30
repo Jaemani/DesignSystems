@@ -1,0 +1,39 @@
+<!-- @dsCard group="Components" viewport="700x400" name="Forms" subtitle="Field, Input, Select, Checkbox, Radio, Switch" -->
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:18px 20px;background:var(--canvas);font-family:var(--font-body);color:var(--text-primary)}
+.grp{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--border-subtle)}
+.grp:first-child{border-top:0;padding-top:0}
+.grp>b{font-family:var(--font-label);font-size:var(--text-2xs);font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+.r{display:flex;flex-wrap:wrap;gap:9px;align-items:center}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { Field, Input, Select, Checkbox, Radio, Switch } = window.JaemanSPagesDesignSystem_1cc71b;
+const { Icon, Kbd } = window.JaemanSPagesDesignSystem_1cc71b;
+function Demo(){return(<>
+<div className="grp"><b>Input</b><div className="r" style={{flexWrap:'nowrap'}}>
+<span style={{flex:1}}><Input placeholder="Search projects…" icon={<Icon name="search" size={14}/>} trailing={<Kbd>/</Kbd>}/></span>
+<span style={{flex:1}}><Input placeholder="Disabled" disabled/></span>
+<span style={{flex:1}}><Input defaultValue="edge cache" invalid/></span></div></div>
+<div className="grp"><b>Field</b><div className="r" style={{flexWrap:'nowrap',alignItems:'flex-start'}}>
+<Field label="Project name" hint="Lowercase, no spaces." style={{flex:1}}><Input defaultValue="edge-cache"/></Field>
+<Field label="Region" error="Pick a region." style={{flex:1}}><Select options={['','icn1 · Seoul','sfo1 · San Francisco','fra1 · Frankfurt']} invalid/></Field></div></div>
+<div className="grp"><b>Choice</b><div className="r" style={{gap:24}}>
+<Checkbox label="Require approval" defaultChecked/>
+<Checkbox label="Notify team"/>
+<Radio name="v" label="Public" defaultChecked/>
+<Radio name="v" label="Private"/></div></div>
+<div className="grp"><b>Detail</b><div className="r" style={{flexWrap:'nowrap',alignItems:'flex-start',gap:28}}>
+<Checkbox label="Protect production" description="Deployments wait for a reviewer." defaultChecked/>
+<span><Switch label="Auto-deploy on push" defaultChecked/><div style={{height:10}}/><Switch label="Email digests"/></span></div></div>
+<div className="grp"><b>Sizes</b><div className="r" style={{flexWrap:'nowrap'}}>
+<span style={{flex:1}}><Input size="sm" placeholder="Small control (28px)"/></span>
+<span style={{flex:1}}><Input placeholder="Default (34px)"/></span>
+<span style={{flex:1}}><Select size="sm" options={['Production','Preview']}/></span></div></div>
+</>);}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script></body></html>
