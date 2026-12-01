@@ -1,6 +1,8 @@
 /* Minimal base layer: resets, document defaults, and the primitives every surface inherits. */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+/* `hidden` must win over component display rules (.jp-ledger-item is display:grid), or script filters silently show everything. */
+[hidden]:not([hidden="until-found"]){display:none!important}
 body{margin:0;background:var(--canvas);color:var(--text-primary);font-family:var(--font-body);font-size:var(--text-base);line-height:var(--leading-normal);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis-weight:none}
 h1,h2,h3,h4,h5,h6{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);line-height:var(--leading-tight);color:var(--text-primary);text-wrap:balance}
 h1{font-size:var(--text-4xl)}h2{font-size:var(--text-2xl)}h3{font-size:var(--text-xl);letter-spacing:var(--tracking-tight)}

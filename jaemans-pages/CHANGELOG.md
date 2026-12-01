@@ -4,6 +4,11 @@ Semver. **Major** — a token renamed or removed, a component prop renamed, a cl
 
 An external copy of this system records its version in `tokens.json → version`. To update a copy: read the entries above that version, then replace `styles.css`, `tokens/`, `components/`, `assets/fonts/`, `guidelines/`, `scripts/` wholesale. Never merge by hand — the project's own overrides belong in its own files (`brand.css`, its components), which this replacement does not touch.
 
+## 2.5.2 — 2026-12-01
+
+**Fixed**
+- `tokens/base.css`: `[hidden]` now wins over component `display` rules. A row with the `hidden` attribute stayed visible whenever its class set `display` (`.jp-ledger-item`, `.jp-ledger-group`, cards, chips), so a script filter on a Collection appeared to do nothing. Found on jaemani.com's writing filter.
+
 ## 2.5.1 — 2026-12-01
 
 **Fixed**
