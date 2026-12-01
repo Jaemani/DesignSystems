@@ -1,4 +1,4 @@
-<!-- @dsCard group="Components" viewport="700x360" name="Navigation" subtitle="Tabs, Breadcrumb, SideNav" -->
+<!-- @dsCard group="Components" viewport="700x420" name="Navigation" subtitle="Tabs, Breadcrumb, SideNav, Menu" -->
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <link rel="stylesheet" href="../../styles.css">
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
@@ -27,6 +27,13 @@ function Demo(){const [v,setV]=React.useState('overview');return(<>
 {value:'logs',label:'Logs',icon:<Icon name="scroll-text" size={15}/>}]},
 {label:'Account',items:[{value:'settings',label:'Settings',icon:<Icon name="settings" size={15}/>}]}]}/>
 </div></div></div>
+<div className="grp"><b>Menu</b><div className="r">
+<details className="jp-menu" data-variant="mono" open><summary aria-label="Language">KO<span className="jp-menu-caret"><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 4.5L6 7.5L9 4.5"/></svg></span></summary>
+<ul className="jp-menu-list" style={{position:'static',marginTop:6}}>
+<li><a href="#" aria-current="true"><span className="jp-menu-check">✓</span><span>한국어</span><span className="jp-menu-key">KO</span></a></li>
+<li><a href="#" lang="en"><span className="jp-menu-check"></span><span>English</span><span className="jp-menu-key">EN</span></a></li>
+<li><a href="#" lang="zh-Hans"><span className="jp-menu-check"></span><span>中文</span><span className="jp-menu-key">CN</span></a></li>
+</ul></details></div></div>
 </>);}
 ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
 </script></body></html>

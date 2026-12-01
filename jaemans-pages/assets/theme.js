@@ -30,6 +30,18 @@
     });
   }
 
+  /* .jp-menu (2.5.0): close an open menu on an outside click or Escape. Delegated on the
+     document, so it works for menus rendered after this script runs. */
+  document.addEventListener('click', function (e) {
+    var open = document.querySelectorAll('details.jp-menu[open]');
+    for (var i = 0; i < open.length; i++) if (!open[i].contains(e.target)) open[i].removeAttribute('open');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var m = document.activeElement && document.activeElement.closest && document.activeElement.closest('details.jp-menu[open]');
+    if (m) { m.removeAttribute('open'); var s = m.querySelector('summary'); if (s) s.focus(); }
+  });
+
   window.jpTheme = {
     get: function () { return root.getAttribute('data-theme'); },
     set: function (t) { apply(t, true); },

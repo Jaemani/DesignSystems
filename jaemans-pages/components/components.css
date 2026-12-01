@@ -185,6 +185,28 @@ select.jp-select:hover{border-color:var(--border-strong)}
 .jp-toast-title{font-size:var(--text-sm);font-weight:var(--weight-medium)}
 .jp-toast-desc{margin-top:3px;font-size:var(--text-xs);line-height:var(--leading-relaxed);color:var(--text-muted)}
 
+/* ---- Menu (2.5.0) ----
+   A drawn dropdown: <details class="jp-menu"><summary>…</summary><ul class="jp-menu-list">…</ul></details>.
+   Use it where a native <select> would open the platform picker (language, sort, view):
+   the list looks the same on every device. Works without script; theme.js closes it on an
+   outside click or Escape. Items are links or buttons; mark the current one aria-current. */
+.jp-menu{position:relative;display:inline-block}
+.jp-menu>summary{list-style:none;display:inline-flex;align-items:center;gap:var(--space-1-5);height:var(--control-height-sm);padding:0 var(--space-2) 0 var(--space-2-5);border:var(--border-width) solid var(--border);border-radius:var(--radius-control);background:var(--surface-1);color:var(--text-secondary);font-size:var(--text-xs);cursor:pointer;user-select:none;transition:var(--transition-color)}
+.jp-menu>summary::-webkit-details-marker{display:none}
+.jp-menu>summary:hover,.jp-menu[open]>summary{border-color:var(--border-strong);color:var(--text-primary)}
+.jp-menu>summary:focus-visible{outline:2px solid var(--focus-ring,var(--accent));outline-offset:2px}
+.jp-menu[data-variant="mono"]>summary{font-family:var(--font-mono);font-size:var(--text-2xs);letter-spacing:.12em}
+.jp-menu-caret{display:inline-flex;color:var(--text-muted);transition:transform var(--duration-fast) var(--ease-out)}
+.jp-menu[open] .jp-menu-caret{transform:rotate(180deg)}
+.jp-menu-list{position:absolute;top:calc(100% + 6px);right:0;z-index:60;min-width:168px;margin:0;padding:var(--space-1);list-style:none;background:var(--surface-2);border:var(--border-width) solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-popover);animation:jp-fade var(--duration-fast) var(--ease-out)}
+.jp-menu[data-align="start"] .jp-menu-list{right:auto;left:0}
+.jp-menu-list>li>a,.jp-menu-list>li>button{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:32px;padding:0 var(--space-2-5);border:0;border-radius:var(--radius-chip);background:none;color:var(--text-secondary);font:inherit;font-size:var(--text-sm);text-align:left;text-decoration:none;cursor:pointer;transition:var(--transition-color)}
+.jp-menu-list>li>a:hover,.jp-menu-list>li>button:hover{background:var(--surface-3);color:var(--text-primary)}
+.jp-menu-list>li>[aria-current="true"],.jp-menu-list>li>[aria-current="page"]{color:var(--text-primary)}
+.jp-menu-key{margin-left:auto;font-family:var(--font-mono);font-size:var(--text-2xs);letter-spacing:.12em;color:var(--text-muted)}
+.jp-menu-check{width:12px;flex:none;color:var(--accent-text)}
+@media (pointer:coarse){.jp-menu>summary{height:var(--tap-min)}.jp-menu-list>li>a,.jp-menu-list>li>button{min-height:var(--tap-min)}}
+
 /* ---- Tooltip ---- */
 .jp-tooltip-wrap{position:relative;display:inline-flex}
 .jp-tooltip{position:absolute;z-index:70;padding:5px 9px;background:var(--surface-2);border:var(--border-width) solid var(--border);border-radius:var(--radius-control);box-shadow:var(--shadow-popover);color:var(--text-primary);font-size:var(--text-xs);white-space:nowrap;pointer-events:none;animation:jp-fade var(--duration-fast) var(--ease-out)}

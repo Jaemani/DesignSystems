@@ -4,6 +4,17 @@ Semver. **Major** — a token renamed or removed, a component prop renamed, a cl
 
 An external copy of this system records its version in `tokens.json → version`. To update a copy: read the entries above that version, then replace `styles.css`, `tokens/`, `components/`, `assets/fonts/`, `guidelines/`, `scripts/` wholesale. Never merge by hand — the project's own overrides belong in its own files (`brand.css`, its components), which this replacement does not touch.
 
+## 2.5.0 — 2026-12-01
+
+**Added**
+- `.jp-menu` (`components/components.css`) and `Menu` (`components/navigation/Menu.jsx`): a drawn dropdown on `<details>`. The list looks the same on every device, unlike `Select`, which opens the platform picker. For language, sort and view choices; `Select` stays the form field. Works without script.
+- `.jp-menu-check`, `.jp-menu-key`: selected-item mark and a mono hint (a language code) on the right.
+- `assets/theme.js` closes an open `.jp-menu` on an outside click or Escape.
+- Navigation card shows the Menu.
+
+**Note**
+- `_ds_bundle.js` is not rebuilt in this release, so `Menu` is not in the bundle yet. The card shows the static markup.
+
 ## 2.4.2 — 2026-12-01
 
 **Fixed**

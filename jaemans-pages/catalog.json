@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T16:45:23.619Z",
+  "generated": "2026-12-01T03:18:21.081Z",
   "title": "Jaeman's Pages",
   "cards": [
     {
@@ -70,9 +70,9 @@
       "path": "components/navigation/navigation.card.html",
       "group": "Components",
       "name": "Navigation",
-      "subtitle": "Tabs, Breadcrumb, SideNav",
+      "subtitle": "Tabs, Breadcrumb, SideNav, Menu",
       "width": 700,
-      "height": 360
+      "height": 420
     },
     {
       "path": "guidelines/borders.html",
@@ -777,6 +777,12 @@
       "group": "navigation",
       "guide": "components/navigation/Breadcrumb.prompt.md",
       "types": "components/navigation/Breadcrumb.d.ts"
+    },
+    {
+      "name": "Menu",
+      "group": "navigation",
+      "guide": "components/navigation/Menu.prompt.md",
+      "types": "components/navigation/Menu.d.ts"
     },
     {
       "name": "SideNav",
