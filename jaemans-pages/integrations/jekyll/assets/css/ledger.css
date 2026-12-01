@@ -25,7 +25,7 @@
   gap: var(--space-1-5);
   margin-left: auto;
   margin-bottom: var(--space-1);
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   font-variant-numeric: tabular-nums;
@@ -72,7 +72,7 @@
 .wr-year__count {
   display: block;
   margin-top: var(--space-3);
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
@@ -105,7 +105,7 @@
 }
 
 .wr-entry__date {
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
@@ -146,7 +146,7 @@
 .wr-entry__cat {
   display: block;
   margin-top: var(--space-2);
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
@@ -157,7 +157,7 @@
   margin-top: var(--space-10);
   padding-top: var(--space-5);
   border-top: var(--rule-width) solid var(--border);
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);

@@ -124,3 +124,7 @@ unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+A960-A97F,U+AC00-D7AF,U+D7B0
 .light[data-mode="editorial"] [lang|="ko"],[data-theme="light"][data-mode="editorial"] [lang|="ko"],.light [data-mode="editorial"] [lang|="ko"],[data-theme="light"] [data-mode="editorial"] [lang|="ko"]{
 --text-secondary:#4C4945;--text-muted:#65615C;--code-text:#4C4945;
 }
+
+/* 2.5.1 — the blog integration (integrations/jekyll) sets its dek, h3 and pull quote in italic.
+   No synthetic italic on Hangul; Latin runs marked lang="en" keep it. */
+:lang(ko) :is(.wr-head__dek,.wr-prose h3,.wr-prose blockquote):not(:lang(en)){font-style:normal}

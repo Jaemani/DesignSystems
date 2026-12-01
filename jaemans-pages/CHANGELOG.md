@@ -4,6 +4,12 @@ Semver. **Major** — a token renamed or removed, a component prop renamed, a cl
 
 An external copy of this system records its version in `tokens.json → version`. To update a copy: read the entries above that version, then replace `styles.css`, `tokens/`, `components/`, `assets/fonts/`, `guidelines/`, `scripts/` wholesale. Never merge by hand — the project's own overrides belong in its own files (`brand.css`, its components), which this replacement does not touch.
 
+## 2.5.1 — 2026-12-01
+
+**Fixed**
+- Blog integration (`integrations/jekyll`): dates, categories, the "why" note, the pager direction and the ledger footer were `--text-faint`, which rule `faint-text` keeps for marks nobody reads. They are `--text-muted` now; list markers and the empty mark stay faint. Found when jaemani.com adopted the ledger and its own lint flagged it.
+- `hangul.css` / `hanzi.css`: the integration's dek, `h3` and pull quote set Korean and Chinese in synthetic italic. They are upright under `lang="ko"` / `lang="zh"`.
+
 ## 2.5.0 — 2026-12-01
 
 **Added**

@@ -25,7 +25,7 @@
     font-family: var(--font-mono);
     font-size: var(--text-2xs);
     line-height: var(--leading-relaxed);
-    color: var(--text-faint);
+    color: var(--text-muted);
     text-align: left;
   }
 }
@@ -42,7 +42,7 @@
 .wr-head__date {
   display: block;
   margin-bottom: var(--space-6);
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   font-variant-numeric: tabular-nums;
@@ -52,7 +52,7 @@
 
 .wr-head__cats {
   margin-left: var(--space-3);
-  color: var(--text-faint);
+  color: var(--text-muted);
 }
 
 .wr-head h1 {
@@ -198,7 +198,7 @@
 
 .wr-prose .footnotes h2,
 .wr-prose .footnotes .sr-only {
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-label);
   font-size: var(--text-2xs);
   font-weight: var(--weight-regular);
@@ -226,7 +226,7 @@
   position: absolute;
   left: 0;
   width: var(--space-6);
-  color: var(--text-faint);
+  color: var(--text-muted);
   counter-increment: wr-note;
   content: counter(wr-note) ".";
   font-family: var(--font-mono);
@@ -236,7 +236,7 @@
 
 .wr-prose .footnote-backref {
   margin-left: var(--space-2);
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
@@ -273,7 +273,7 @@
 .wr-why p {
   max-width: 40ch;
   margin-top: var(--space-3);
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-serif);
   font-size: var(--text-md);
   line-height: var(--leading-loose);
@@ -320,7 +320,7 @@
 .wr-nav__dir {
   display: block;
   margin-bottom: var(--space-3);
-  color: var(--text-faint);
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);

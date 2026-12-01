@@ -54,3 +54,7 @@
 .light[data-mode="editorial"] [lang|="zh"],[data-theme="light"][data-mode="editorial"] [lang|="zh"],.light [data-mode="editorial"] [lang|="zh"],[data-theme="light"] [data-mode="editorial"] [lang|="zh"]{
 --text-secondary:#4C4945;--text-muted:#65615C;--code-text:#4C4945;
 }
+
+/* 2.5.1 — the blog integration (integrations/jekyll) sets its dek, h3 and pull quote in italic.
+   No synthetic italic on Hanzi; Latin runs marked lang="en" keep it. */
+:lang(zh) :is(.wr-head__dek,.wr-prose h3,.wr-prose blockquote):not(:lang(en)){font-style:normal}
